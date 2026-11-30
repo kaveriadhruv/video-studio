@@ -3,7 +3,7 @@ on:
   push:
     paths: ["scripts/**"]
   schedule:
-    - cron: "30 4 * * *"   # daily 10:00 IST fallback
+    - cron: "15 */3 * * *"   # every 3h: retries failed/unfinished videos automatically
   workflow_dispatch:
 concurrency:
   group: videos
