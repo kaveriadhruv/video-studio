@@ -1,0 +1,37 @@
+# Video pipeline settings
+
+channel:
+  name: "Your Channel Name"
+  default_tags: ["animation", "story", "shorts", "gaming", "3d animation"]
+  description_footer: |
+    Narration voice and visuals are AI-generated.
+    #shorts #animation #story
+
+voice:
+  # Free Microsoft neural voices via edge-tts. List: python -m edge_tts --list-voices
+  name: "en-US-AndrewNeural"
+  rate: "+8%"      # speed up a little; shorts feel better fast
+  pitch: "+0Hz"
+
+video:
+  fps: 30
+  short_size: [1080, 1920]   # vertical, for Shorts
+  long_size: [1920, 1080]    # horizontal, for normal videos
+  music_volume: 0.12         # background music level under narration (0 = off)
+  footage_dir: "footage"     # put your own gameplay recordings (.mp4/.mkv/.mov) here
+  music_dir: "music"         # optional royalty-free music (.mp3/.wav)
+
+subtitles:
+  font: "Arial Black"
+  size_short: 92
+  size_long: 72
+  words_per_chunk: 3
+  highlight_color: "&H0000F6FF"  # ASS BGR: yellow
+  text_color: "&H00FFFFFF"
+
+upload:
+  privacy: "private"        # private | unlisted | public. Keep private until you review.
+  category_id: "20"         # 20 = Gaming
+  made_for_kids: false
+  client_secret: "credentials/client_secret.json"
+  token: "credentials/token.json"

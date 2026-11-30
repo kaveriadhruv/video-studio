@@ -1,0 +1,9 @@
+credentials/
+output/
+reference/
+footage/
+test/
+__pycache__/
+*.log
+*.pyc
+old_scripts/

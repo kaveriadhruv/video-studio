@@ -1,0 +1,100 @@
+{
+ "id": "ep004",
+ "title": "Everyone Got Superpowers... I Got BUBBLES",
+ "description": "Every kid in my town gets a superpower at age ten. Mine was the worst one ever... until the day the Ferris wheel broke.",
+ "tags": [
+  "superpower story",
+  "animated story",
+  "3d animation",
+  "storytime",
+  "hero"
+ ],
+ "thumbnail_text": "My superpower is BUBBLES?!",
+ "thumb_shot": 11,
+ "voice": {
+  "name": "en-US-AndrewNeural",
+  "rate": "+6%"
+ },
+ "style": "3D render, blocky online game avatar style, cubic toy-like characters with simple cartoon faces, vibrant colors, cinematic lighting, high detail, vertical composition",
+ "characters": {
+  "jay": "a blocky avatar boy with curly brown hair, yellow skin, light blue t-shirt and white sneakers",
+  "lily": "a small blocky avatar girl with pigtails and a yellow dress"
+ },
+ "shots": [
+  {
+   "text": "In my town, every kid gets a superpower at age ten.",
+   "prompt": "blocky kids with superpowers in a sunny town park: one flying, one lifting a car, one shooting lightning",
+   "motion": "pan_up"
+  },
+  {
+   "text": "My best friend got super speed. My cousin got laser eyes.",
+   "prompt": "a blocky boy running so fast he leaves a blur trail, next to a blocky girl shooting red lasers from her eyes",
+   "motion": "pan_right"
+  },
+  {
+   "text": "And me? I got... bubbles.",
+   "prompt": "{jay} looking disappointed at his hands as a few tiny soap bubbles float out of them",
+   "motion": "zoom_in",
+   "pause": 0.2
+  },
+  {
+   "text": "Tiny. Soapy. Bubbles.",
+   "prompt": "extreme close-up of a few small soap bubbles popping in front of {jay}'s unimpressed face",
+   "motion": "zoom_in"
+  },
+  {
+   "text": "When I got nervous, bubbles came out of my ears.",
+   "prompt": "{jay} giving a class presentation with soap bubbles pouring out of his ears, classmates laughing",
+   "motion": "zoom_out"
+  },
+  {
+   "text": "When I sneezed, the whole classroom filled with foam.",
+   "prompt": "a classroom completely filled with white bubble foam, only heads of blocky students and a shocked teacher sticking out",
+   "motion": "pan_left",
+   "shake": true
+  },
+  {
+   "text": "Everyone called me Bubble Boy.",
+   "prompt": "group of blocky kids laughing and pointing at {jay}, who looks down sadly in a school hallway",
+   "motion": "zoom_in"
+  },
+  {
+   "text": "Then, at the town fair, the giant Ferris wheel broke.",
+   "prompt": "a giant Ferris wheel at a fair sparking and tilting dangerously, blocky crowd screaming below, evening sky",
+   "motion": "pan_up",
+   "shake": true
+  },
+  {
+   "text": "A little girl was falling from the very top!",
+   "prompt": "{lily} falling through the air from the top of a broken Ferris wheel, dramatic angle",
+   "motion": "zoom_in",
+   "shake": true
+  },
+  {
+   "text": "Super speed was too slow. Laser eyes were useless.",
+   "prompt": "the speedy blocky boy and the laser-eyes blocky girl frozen in panic, looking up helplessly",
+   "motion": "pan_right"
+  },
+  {
+   "text": "So I took a deep breath... and blew the biggest bubble of my life.",
+   "prompt": "{jay} blowing an enormous shimmering rainbow soap bubble that grows huge in the sky, heroic pose",
+   "motion": "zoom_out"
+  },
+  {
+   "text": "She landed safely inside it, floating down like a feather.",
+   "prompt": "{lily} safe inside a giant glowing rainbow bubble gently floating down to the ground, smiling",
+   "motion": "pan_down"
+  },
+  {
+   "text": "The whole town went silent... then everyone cheered!",
+   "prompt": "blocky crowd cheering and lifting {jay} on their shoulders, confetti and fair lights everywhere",
+   "motion": "zoom_out"
+  },
+  {
+   "text": "They still call me Bubble Boy. But now, it's a hero's name. What power would you want?",
+   "prompt": "{jay} standing heroically on a rooftop at sunset with giant glowing bubbles floating around him, epic wide shot",
+   "motion": "pan_up"
+  }
+ ],
+ "animate": true
+}

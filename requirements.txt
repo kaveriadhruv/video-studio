@@ -1,0 +1,10 @@
+edge-tts
+pillow
+pyyaml
+google-api-python-client
+google-auth-oauthlib
+google-auth-httplib2
+gradio_client
+kaggle==2.2.5
+huggingface_hub
+six
