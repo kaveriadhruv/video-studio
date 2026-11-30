@@ -59,8 +59,19 @@ async def _tts(text: str, voice: dict, mp3: Path) -> list[dict]:
 
 
 def narrate(text: str, voice: dict, mp3: Path) -> list[dict]:
-    words = asyncio.run(_tts(text, voice, mp3))
+    import time
+    words, err = [], None
+    for attempt in range(6):  # edge-tts sometimes drops the connection (1006); retry with backoff
+        try:
+            words = asyncio.run(_tts(text, voice, mp3))
+            if words:
+                break
+        except Exception as e:
+            err = e
+        time.sleep(3 * (attempt + 1))
     if not words:
+        if err:
+            raise err
         raise RuntimeError("TTS returned no word timings")
     return words
 
