@@ -50,19 +50,34 @@ def main() -> None:
         whoami()
     elif a.cmd == "status":
         status()
-    elif a.cmd == "cloud-run":  # GitHub Actions: render the next unrendered episode
+    elif a.cmd == "cloud-run":  # GitHub Actions: render, check, upload, verify the next unfinished episode
         import datetime
+        from rvp.verify import check_video, check_youtube
         for sp in sorted((ROOT / "scripts").glob("*.json")):
             ep = json.loads(sp.read_text(encoding="utf-8"))
             st = ROOT / "status" / f"{ep['id']}.json"
-            if st.exists() or "shots" not in ep:
+            if "shots" not in ep or (st.exists() and (json.loads(st.read_text()).get("done") or "youtube" in json.loads(st.read_text()))):
                 continue
             out = render(sp)
-            info = {"rendered": datetime.datetime.utcnow().isoformat() + "Z"}
+            info = {"time": datetime.datetime.utcnow().isoformat() + "Z", "title": ep["title"]}
+            info["checks"] = check_video(out / "video.mp4", ROOT / "status" / f"{ep['id']}_frames.jpg")
+            if info["checks"]["problems"]:
+                info["done"] = False
+                st.write_text(json.dumps(info, indent=2))
+                raise SystemExit(f"Quality check failed: {info['checks']['problems']}")
             if (ROOT / "credentials" / "token.json").exists():
                 from rvp.youtube import upload
-                info["youtube"] = upload(out)
+                url = upload(out)
+                info["youtube"] = url
+                info["youtube_check"] = check_youtube(url.rsplit("/", 1)[-1])
+                info["done"] = bool(info["youtube_check"]["ok"])
+            else:
+                info["done"] = False
+                info["note"] = "no YouTube credentials"
             st.write_text(json.dumps(info, indent=2))
+            print(json.dumps(info, indent=2))
+            if not info["done"]:
+                raise SystemExit("YouTube verification failed")
             break
         else:
             print("Nothing to render")
