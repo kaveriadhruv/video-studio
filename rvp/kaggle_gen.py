@@ -52,6 +52,7 @@ def generate(shots: dict, out_dir: Path, timeout_min: int = 90) -> Path:
 def wait_download(out_dir: Path, timeout_min: int = 90) -> Path:
     job = Path(tempfile.gettempdir()) / "video_studio_kaggle"
     t0 = time.time()
+    t_run = None
     while True:
         time.sleep(30)
         try:
@@ -60,6 +61,16 @@ def wait_download(out_dir: Path, timeout_min: int = 90) -> Path:
             print("  status check failed, retrying:", str(e)[-80:])
             continue
         print(f"  [{(time.time() - t0) / 60:4.1f} min] {st.strip()[-60:]}", flush=True)
+        if t_run is None and ("running" in st or "complete" in st):
+            t_run = time.time()
+            import datetime
+            ist = datetime.datetime.utcnow() + datetime.timedelta(hours=5, minutes=30)
+            log = ROOT / "status" / "kaggle_waits.csv"
+            new = not log.exists()
+            with open(log, "a", encoding="utf-8") as f:
+                if new:
+                    f.write("started_ist,queue_minutes\n")
+                f.write(f"{ist:%Y-%m-%d %H:%M},{(t_run - t0) / 60:.1f}\n")
         if "complete" in st:
             break
         if "error" in st or "cancel" in st:
