@@ -1,16 +1,17 @@
 # Blender 3D renderer — status (branch claude/blender-3d-1468fe)
 
 **Works**
-- `rvp/blender/`: headless Blender 4.5 builds blocky characters from the `characters` text, 9 sets
-  (stage, school, bedroom, town, forest/trail/camp, bus, fair), day/sunset/sunrise/night, animated fog,
-  18 actions (walk, jump, sing, wave, hug...), lip flaps on narration timing, camera orbits/dollies/cranes.
-- Eevee, 1080x1920, 30 fps; reuses edge-tts narration + word captions; opt-in via `"renderer": "blender"`.
-- Test episode `scripts/tests/ep005_blender.json`; preview stills of all 15 shots look clean and consistent.
-- Cloud: `.github/workflows/blender-3d.yml` (8 parallel free runners, never uploads). Daily pipeline untouched
-  (`make-videos` push trigger limited to main; daily run skips blender episodes unless `blender.daily: true`).
+- `rvp/blender/`: headless Blender 4.5 builds blocky characters from the `characters` text, 9 sets, day/sunset/
+  sunrise/night, animated fog, 18 actions, lip flaps on narration timing, camera orbits/dollies/cranes.
+- Camera never clips through scenery (set pieces on the camera path are hidden automatically).
+- `rvp/blender/auto.py`: plain daily "shots" (prompt text) get 3D blocks automatically; hand-written
+  `"blender"` blocks give better results (fantasy elements can't be auto-built).
+- Audio (`rvp/audio.py`): Multilingual edge-tts voices, cleaned narration, free procedural music (day/night moods,
+  ducked under voice), synthesized SFX (whoosh, pop, chime, rumble, flutter, sparkle), -14 LUFS, peak <= -2 dBTP.
+- Frame-by-frame review (`rvp/blender/review.py`): flags flat/blocked frames and jumps inside shots; cut sheets.
+- Daily: `video.renderer: blender` is the default. make-videos = plan -> up to 20 parallel shot jobs (~20-60 min)
+  -> existing render/check/upload/ntfy job. Retries 3 times, then falls back to the AI pipeline.
+  Episodes already started on the AI pipeline keep using it.
+- Branch pushes run a dry-run test (scripts/tests/ep005_auto.json): never uploads, never records status.
 
-**In progress**
-- Full local render + first cloud run of ep005_blender (timing + final video pending).
-
-**Left**
-- Quality comparison vs AI version; decide whether to enable for the daily run.
+**In progress**: cloud dry run of the daily pipeline + final ep005_blender render with all fixes.
