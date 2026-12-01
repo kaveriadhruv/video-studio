@@ -616,7 +616,7 @@ def ground(color, size=80, rough=0.9):
 def tree(x, y, rng, s=1.0, night=False):
     new_group()
     trunk = mat("#6b4423", 0.9)
-    leaf = mat(rng.choice(["#2f9e44", "#37b24d", "#2b8a3e", "#40c057"]) if not night else "#1f5130", 0.85)
+    leaf = mat(rng.choice(["#2f9e44", "#37b24d", "#2b8a3e", "#40c057"]) if not night else rng.choice(["#2e8a55", "#2a7a5a", "#357f4a"]), 0.85)
     h = rng.uniform(2.2, 3.4) * s
     box("trunk", (0.5 * s, 0.5 * s, h), (x, y, h / 2), trunk, bevel=0.05)
     sz = rng.uniform(2.0, 2.8) * s
@@ -704,8 +704,8 @@ def set_scene(sc, rng):
         box("poster", (1.0, 0.04, 1.3), (1.5, 3.43, 4.6), mat("#22c55e", 0.6), bevel=0)
         box("lamp", (0.6, 0.6, 1.5), (-0.6, 2.8, 0.75), mat("#f5f5f4", 0.5), bevel=0.1)
     elif name in ("forest", "camp", "trail"):
-        ground("#3f8f3a" if not night else "#173a22")
-        box("path", (2.6, 40, 0.04), (0, 10, 0.02), mat("#b08454" if not night else "#3b2e22", 0.95), bevel=0)
+        ground("#3f8f3a" if not night else "#2c6b3d")
+        box("path", (2.6, 40, 0.04), (0, 10, 0.02), mat("#b08454" if not night else "#7a6048", 0.95), bevel=0)
         k = 0
         while k < 46:
             x, y = rng.uniform(-18, 18), rng.uniform(-6, 26)
@@ -717,7 +717,7 @@ def set_scene(sc, rng):
             x, y = rng.uniform(-10, 10), rng.uniform(-4, 14)
             if abs(x) < 2.0:
                 continue
-            box("bush", (1.0, 1.0, 0.7), (x, y, 0.3), mat("#2f7d32" if not night else "#163d1f", 0.9), bevel=0.25)
+            box("bush", (1.0, 1.0, 0.7), (x, y, 0.3), mat("#2f7d32" if not night else "#2b6e3e", 0.9), bevel=0.25)
         if name == "camp":
             for x, y, c in ((-4.5, 5, "#f97316"), (4.2, 6, "#2563eb"), (-2.8, 9, "#eab308")):
                 bm = bmesh.new()
@@ -788,8 +788,8 @@ def set_world_and_lights(sc, info):
     nt.links.new(sep.outputs["Z"], ramp.inputs["Fac"])
     nt.links.new(ramp.outputs["Color"], bg.inputs["Color"])
     nt.links.new(bg.outputs[0], out.inputs["Surface"])
-    skies = {"day": ("#cfeaff", "#4aa3ff", 1.0), "sunset": ("#ffb36b", "#6a5acd", 0.7),
-             "sunrise": ("#ffcf8a", "#7cb7ff", 0.8), "night": ("#2a3d66", "#0a1020", 1.0)}
+    skies = {"day": ("#cfeaff", "#4aa3ff", 1.0), "sunset": ("#ffb36b", "#6a5acd", 0.9),
+             "sunrise": ("#ffcf8a", "#7cb7ff", 0.9), "night": ("#4a64a8", "#1a2650", 1.4)}  # storybook night: blue, not black
     lo, hi, strength = skies.get(tod, skies["day"])
     if info["indoor"]:
         lo, hi, strength = ("#3a3030", "#1a1515", 0.5) if sc.get("scene") == "stage" else ("#fff4e0", "#e0ecff", 0.6)
@@ -802,7 +802,8 @@ def set_world_and_lights(sc, info):
     if fog:
         f0, f1 = (fog, fog) if not isinstance(fog, list) else fog
         vol = nt.nodes.new("ShaderNodeVolumePrincipled")
-        vol.inputs["Color"].default_value = (*lin("#d6dde8" if not info["night"] else "#9aa6bf"), 1)
+        vol.inputs["Color"].default_value = (*lin("#f2f5ff" if not info["night"] else "#9fb4ff"), 1)
+        f0, f1 = f0 * 0.4, f1 * 0.4  # keep fog light and tinted so shots stay colourful and readable
         nt.links.new(vol.outputs[0], out.inputs["Volume"])
         d = vol.inputs["Density"]
         d.default_value = f0
@@ -840,9 +841,9 @@ def set_world_and_lights(sc, info):
         light("AREA", 900, "#fff4e6", (0, -5, 6), (math.radians(55), 0, 0), 8)
         light("AREA", 300, "#e0f2fe", (-6, 0, 5), (0, math.radians(-60), 0), 5)
     elif info["night"]:
-        light("SUN", 1.6, "#a9bfff", (0, 0, 10), (math.radians(50), math.radians(-20), math.radians(30)), ang=2)
-        light("AREA", 2200, "#dfe6ff", (0, -7, 5), (math.radians(60), 0, 0), 9)  # soft key so faces read
-        light("AREA", 900, "#8fb0ff", (4, 6, 4), (math.radians(-60), 0, math.radians(30)), 5)  # rim
+        light("SUN", 2.4, "#b8c8ff", (0, 0, 10), (math.radians(50), math.radians(-20), math.radians(30)), ang=2)
+        light("AREA", 3600, "#f1f3ff", (0, -7, 5), (math.radians(60), 0, 0), 9)  # bright soft key so faces read
+        light("AREA", 1400, "#9fbcff", (4, 6, 4), (math.radians(-60), 0, math.radians(30)), 5)  # rim
     else:
         sun = {"day": (3.8, "#fff4e0", 50), "sunset": (3.0, "#ffad66", 12), "sunrise": (3.2, "#ffc58a", 16)}.get(tod, (3.8, "#fff4e0", 50))
         light("SUN", sun[0], sun[1], (0, 0, 10), (math.radians(90 - sun[2]), math.radians(10), math.radians(-35)), ang=4)
@@ -1075,6 +1076,7 @@ def setup_render(spec, N, out):
     try:
         scn.view_settings.view_transform = "AgX"
         scn.view_settings.look = "AgX - Punchy"
+        scn.view_settings.exposure = 0.35  # bright, cheerful look by default
     except Exception:
         try:
             scn.view_settings.view_transform = "Standard"
