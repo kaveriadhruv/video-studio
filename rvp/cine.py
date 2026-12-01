@@ -189,10 +189,16 @@ def render_cinematic(episode_path: Path) -> Path:
         motions.append(s.get("motion") or rnd.choice(MOTIONS))
     XF = 0.18  # crossfade seconds
     t0 = time.time()
+    use_depth = cfg["video"].get("depth_parallax", False) and not animate
+    depths = {}
 
     def frame_at(i, T):
         if i not in imgs:
             imgs[i] = load_clip(clip_dir / f"c{i:02d}.mp4", W, H) if animate else prep_image(img_dir / f"s{i:02d}.png", W, H)
+            if use_depth:
+                import numpy as np
+                from .depth import depth_map
+                depths[i] = (np.asarray(imgs[i]), depth_map(imgs[i]))
             for k in list(imgs):
                 if k < i - 1:
                     del imgs[k]
@@ -201,8 +207,13 @@ def render_cinematic(episode_path: Path) -> Path:
         if isinstance(img, list):  # animated clip, stretched to fit the shot
             prog = max(0.0, min(1.0, (T - a) / max(0.1, b - a + XF)))
             return img[min(len(img) - 1, int(prog * (len(img) - 1)))]
-        box = motion_box(motions[i], (T - a) / max(0.1, b - a + XF), img.width, img.height, W, H)
-        fr = img.resize((W, H), Image.BILINEAR, box=box)
+        prog = (T - a) / max(0.1, b - a + XF)
+        box = motion_box(motions[i], prog, img.width, img.height, W, H)
+        if use_depth:
+            from .depth import parallax_frame
+            fr = parallax_frame(depths[i][0], depths[i][1], box, W, H, max(0.0, min(1.0, prog)), motions[i])
+        else:
+            fr = img.resize((W, H), Image.BILINEAR, box=box)
         if ep["shots"][i].get("shake") and T - a < 0.4:
             k = (0.4 - (T - a)) / 0.4 * 18
             fr = fr.transform(fr.size, Image.AFFINE, (1, 0, k * math.sin(T * 70), 0, 1, k * math.cos(T * 55)))

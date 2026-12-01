@@ -32,7 +32,7 @@ def main() -> None:
     r = sub.add_parser("render"); r.add_argument("script"); r.add_argument("--placeholder", action="store_true")
     ra = sub.add_parser("render-all"); ra.add_argument("--placeholder", action="store_true")
     u = sub.add_parser("upload"); u.add_argument("out_dir"); u.add_argument("--privacy")
-    sub.add_parser("whoami"); sub.add_parser("status"); sub.add_parser("cloud-run")
+    sub.add_parser("whoami"); sub.add_parser("status"); sub.add_parser("cloud-run"); sub.add_parser("stats")
     a = ap.parse_args()
 
     if a.cmd == "render":
@@ -50,6 +50,29 @@ def main() -> None:
         whoami()
     elif a.cmd == "status":
         status()
+    elif a.cmd == "stats":  # weekly: YouTube stats per episode -> status/stats.md
+        import datetime
+        from rvp.youtube import get_service
+        yt, rows = get_service(), []
+        for st in sorted((ROOT / "status").glob("ep*.json")):
+            d = json.loads(st.read_text())
+            if not d.get("youtube"):
+                continue
+            vid = d["youtube"].rsplit("/", 1)[-1]
+            it = yt.videos().list(part="statistics,snippet,status", id=vid).execute().get("items", [])
+            if not it:
+                continue
+            s_, sn = it[0]["statistics"], it[0]["snippet"]
+            days = (datetime.datetime.utcnow() - datetime.datetime.fromisoformat(sn["publishedAt"].rstrip("Z"))).days
+            rows.append((st.stem, sn["title"], it[0]["status"]["privacyStatus"], days, int(s_.get("viewCount", 0)),
+                         int(s_.get("likeCount", 0)), int(s_.get("commentCount", 0))))
+        rows.sort(key=lambda r: -r[4])
+        md = ["# YouTube stats (" + datetime.date.today().isoformat() + ")", "",
+              "| ep | title | privacy | days live | views | likes | comments |", "|---|---|---|---|---|---|---|"]
+        md += [f"| {r[0]} | {r[1]} | {r[2]} | {r[3]} | {r[4]} | {r[5]} | {r[6]} |" for r in rows]
+        text = chr(10).join(md) + chr(10)
+        (ROOT / "status" / "stats.md").write_text(text, encoding="utf-8")
+        print(text)
     elif a.cmd == "cloud-run":  # GitHub Actions: render, check, upload, verify the next unfinished episode
         import datetime
         from rvp.verify import check_video, check_youtube

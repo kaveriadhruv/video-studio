@@ -9,6 +9,8 @@ Claude produces this channel's videos: writes episodes, renders, uploads (privat
 - NO REPEATS: before writing, read stories.md and every scripts/*.json. The new story's premise, superpower/gimmick, twist and title must be clearly different from all of them. Vary setting, characters, names and voice too. Append a one-line summary of each new story to stories.md.
 - All output is 1080x1920 (1080p vertical). Never change config.yaml short_size.
 
+- GROWTH: if growth.md exists, read it before writing and follow its guidance (themes, title style, series to continue) while still obeying all rules above.
+
 ## Current format: cinematic (`"shots"` in scripts/epNNN.json, see ep004.json)
 - 14–16 shots, one narration line each; `characters` descriptions are injected via `{key}` in prompts; `style` prefix shared.
 - Render: `python studio.py render scripts/epNNN.json` → images (Hugging Face FLUX free, ~15/day; falls back to Kaggle free GPU, max 2 sessions, user is dhruvkaveria) → motion + narrator + 1-word captions.
