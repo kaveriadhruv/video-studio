@@ -1,0 +1,31 @@
+{
+  "time": "2026-12-01T03:24:49.051377Z",
+  "title": "Everyone Got Superpowers... I Got BUBBLES",
+  "checks": {
+    "width": 1080,
+    "height": 1920,
+    "duration": 46.5,
+    "has_audio": true,
+    "brightness": [
+      142.6,
+      132.7,
+      132.8,
+      94.6,
+      69.1,
+      160.0,
+      146.1,
+      92.4
+    ],
+    "problems": []
+  },
+  "youtube": "https://youtu.be/A_SRfbAQ8-4",
+  "youtube_check": {
+    "found": true,
+    "uploadStatus": "processed",
+    "privacy": "private",
+    "processing": "succeeded",
+    "duration": "PT47S",
+    "ok": true
+  },
+  "done": true
+}
