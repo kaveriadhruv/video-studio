@@ -18,7 +18,7 @@
     ],
     "problems": []
   },
-  "youtube": "https://youtu.be/A_SRfbAQ8-4",
+  "youtube": "https://youtu.be/-3oaZDJlvPs",
   "youtube_check": {
     "found": true,
     "uploadStatus": "processed",
@@ -27,5 +27,6 @@
     "duration": "PT47S",
     "ok": true
   },
-  "done": true
+  "done": true,
+  "note": "replaced faulty animated upload A_SRfbAQ8-4 with clean version"
 }
