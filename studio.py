@@ -76,6 +76,7 @@ def main() -> None:
     elif a.cmd == "cloud-run":  # GitHub Actions: render, check, upload, verify the next unfinished episode
         import datetime
         from rvp.verify import check_video, check_youtube
+        from rvp.notify import notify
         for sp in sorted((ROOT / "scripts").glob("*.json")):
             ep = json.loads(sp.read_text(encoding="utf-8"))
             st = ROOT / "status" / f"{ep['id']}.json"
@@ -87,6 +88,8 @@ def main() -> None:
             if info["checks"]["problems"]:
                 info["done"] = False
                 st.write_text(json.dumps(info, indent=2))
+                notify(f"Problem: {ep['id']}", f"{ep['title']}\nQuality check failed: {', '.join(info['checks']['problems'])}",
+                       priority="high", tags="warning")
                 raise SystemExit(f"Quality check failed: {info['checks']['problems']}")
             if (ROOT / "credentials" / "token.json").exists():
                 from rvp.youtube import upload
@@ -99,7 +102,12 @@ def main() -> None:
                 info["note"] = "no YouTube credentials"
             st.write_text(json.dumps(info, indent=2))
             print(json.dumps(info, indent=2))
-            if not info["done"]:
+            if info["done"]:
+                vid = info["youtube"].rsplit("/", 1)[-1]
+                notify(f"Video ready: {ep['id']}", f"{ep['title']}\nUploaded as private. Tap to review and publish.",
+                       click=f"https://studio.youtube.com/video/{vid}/edit", tags="clapper")
+            else:
+                notify(f"Problem: {ep['id']}", f"{ep['title']}\nUpload/YouTube check failed.", priority="high", tags="warning")
                 raise SystemExit("YouTube verification failed")
             break
         else:

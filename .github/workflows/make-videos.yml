@@ -39,6 +39,7 @@ jobs:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           YT_TOKEN_JSON: ${{ secrets.YT_TOKEN_JSON }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: |
           mkdir -p credentials ~/.kaggle
           printf %s "$KAGGLE_API_TOKEN" > ~/.kaggle/access_token
