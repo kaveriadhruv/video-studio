@@ -5,6 +5,7 @@
   python studio.py upload output/ep001 [--privacy unlisted]
   python studio.py whoami                            check YouTube login
   python studio.py status                            list episodes and their state
+  python studio.py blender scripts/ep005_blender.json [--shots 0-3]   3D Blender render
 """
 import argparse
 import json
@@ -26,12 +27,18 @@ def status() -> None:
         print(f"{ep['id']:<10} {ep.get('format','short'):<6} {st:<40} {ep['title']}")
 
 
+def cfg_blender_daily() -> bool:
+    from rvp.core import load_config
+    return bool(load_config().get("blender", {}).get("daily", False))
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("render"); r.add_argument("script"); r.add_argument("--placeholder", action="store_true")
     ra = sub.add_parser("render-all"); ra.add_argument("--placeholder", action="store_true")
     u = sub.add_parser("upload"); u.add_argument("out_dir"); u.add_argument("--privacy")
+    bl = sub.add_parser("blender"); bl.add_argument("script"); bl.add_argument("--shots"); bl.add_argument("--clips-only", action="store_true")
     sub.add_parser("whoami"); sub.add_parser("status"); sub.add_parser("cloud-run"); sub.add_parser("stats")
     a = ap.parse_args()
 
@@ -42,6 +49,9 @@ def main() -> None:
             ep = json.loads(sp.read_text(encoding="utf-8"))
             if not (ROOT / "output" / ep["id"] / "video.mp4").exists():
                 render(sp, a.placeholder)
+    elif a.cmd == "blender":  # 3D renderer; --shots 0-3 or k/m renders a subset (parallel cloud jobs)
+        from rvp.blender import render_blender
+        render_blender(Path(a.script), a.shots, a.clips_only)
     elif a.cmd == "upload":
         from rvp.youtube import upload
         upload(Path(a.out_dir), a.privacy)
@@ -79,6 +89,8 @@ def main() -> None:
         for sp in sorted((ROOT / "scripts").glob("*.json")):
             ep = json.loads(sp.read_text(encoding="utf-8"))
             st = ROOT / "status" / f"{ep['id']}.json"
+            if ep.get("renderer") == "blender" and not cfg_blender_daily():
+                continue  # 3D renderer is opt-in for the daily run
             if "shots" not in ep or (st.exists() and (json.loads(st.read_text()).get("done") or "youtube" in json.loads(st.read_text()))):
                 continue
             out = render(sp)

@@ -133,6 +133,9 @@ def pick_file(folder: Path, exts: set[str]) -> Path | None:
 def render(episode_path: Path, force_placeholder: bool = False) -> Path:
     cfg = load_config()
     ep = json.loads(episode_path.read_text(encoding="utf-8"))
+    if "shots" in ep and (ep.get("renderer") or cfg["video"].get("renderer")) == "blender":
+        from .blender import render_blender
+        return render_blender(episode_path)
     if "shots" in ep:
         from .cine import render_cinematic
         return render_cinematic(episode_path)

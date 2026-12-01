@@ -38,3 +38,10 @@ upload:
   made_for_kids: false
   client_secret: "credentials/client_secret.json"
   token: "credentials/token.json"
+
+# 3D Blender renderer (opt-in): episodes with "renderer": "blender" use it; see README.
+blender:
+  engine: eevee      # eevee | cycles | workbench
+  samples: 24
+  raytracing: true
+  daily: false       # true = the daily cloud run also renders "renderer": "blender" episodes

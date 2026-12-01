@@ -1,0 +1,86 @@
+name: blender-3d
+# Opt-in 3D renderer test: renders one "renderer": "blender" episode with Blender on free GitHub runners.
+# Shots are split across parallel jobs, then stitched with narration + captions. Never uploads to YouTube.
+on:
+  workflow_dispatch:
+    inputs:
+      script:
+        description: "episode script"
+        default: "scripts/ep005_blender.json"
+      engine:
+        description: "eevee | cycles | workbench"
+        default: "eevee"
+  push:
+    branches: ["claude/blender-3d-*"]
+    paths: ["rvp/blender/**", "scripts/*_blender.json", ".github/workflows/blender-3d.yml"]
+env:
+  SCRIPT: ${{ inputs.script || 'scripts/ep005_blender.json' }}
+  BLENDER_ENGINE: ${{ inputs.engine || 'eevee' }}
+  BLENDER_VER: "4.5.17"
+  PARTS: 8
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Cache Blender
+        id: bc
+        uses: actions/cache@v4
+        with:
+          path: ~/blender
+          key: blender-${{ env.BLENDER_VER }}
+      - name: Install Blender + tools
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -yq ffmpeg xvfb libegl1 libgl1-mesa-dri libglx-mesa0 libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6
+          if [ ! -x ~/blender/blender ]; then
+            curl -sSfL https://download.blender.org/release/Blender4.5/blender-${BLENDER_VER}-linux-x64.tar.xz -o /tmp/b.tar.xz
+            mkdir -p ~/blender && tar -xJf /tmp/b.tar.xz -C ~/blender --strip-components=1
+          fi
+          echo "BLENDER_BIN=$HOME/blender/blender" >> $GITHUB_ENV
+          pip install -q -r requirements.txt
+      - name: Render shots (part ${{ matrix.part }})
+        run: xvfb-run -a -s "-screen 0 1280x720x24" python studio.py blender "$SCRIPT" --shots ${{ matrix.part }}/$PARTS --clips-only
+      - uses: actions/upload-artifact@v4
+        with:
+          name: clips-${{ matrix.part }}
+          path: output/*/blender/b*.mp4
+          if-no-files-found: ignore
+  assemble:
+    needs: shots
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install tools
+        run: |
+          sudo apt-get update -q && sudo apt-get install -yq ffmpeg
+          pip install -q -r requirements.txt
+      - name: Episode id
+        run: echo "EP_ID=$(python -c "import json,sys;print(json.load(open(sys.argv[1]))['id'])" "$SCRIPT")" >> $GITHUB_ENV
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: clips-*
+          path: output/${{ env.EP_ID }}/blender
+          merge-multiple: true
+      - name: Stitch video
+        run: |
+          python studio.py blender "$SCRIPT"
+          python -c "from pathlib import Path;from rvp.verify import check_video;print(check_video(Path('output/$EP_ID/video.mp4'),Path('output/$EP_ID/frames.jpg')))"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: blender-video
+          path: |
+            output/*/video.mp4
+            output/*/thumbnail.jpg
+            output/*/frames.jpg

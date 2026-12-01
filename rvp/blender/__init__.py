@@ -1,0 +1,233 @@
+"""Blender renderer: true 3D blocky characters + sets + camera moves, rendered headless per shot.
+
+Enable per episode with "renderer": "blender" (or video.renderer: blender in config.yaml).
+Each shot may carry a "blender" block (scene, cast actions, camera); see README.
+Narration, captions and muxing reuse the cinematic pipeline (rvp/cine.py, rvp/core.py).
+"""
+from __future__ import annotations
+
+import glob
+import json
+import os
+import re
+import shutil
+import subprocess
+import time
+from pathlib import Path
+
+from ..core import AUDIO_EXT, FONT_FILE, FONTS_DIR_FF, ROOT, build_ass, load_config, pick_file
+
+HERE = Path(__file__).resolve().parent
+
+COLORS = {
+    "red": "#d62d20", "dark red": "#8b1a1a", "orange": "#f97316", "yellow": "#facc15", "gold": "#f5b301",
+    "green": "#16a34a", "lime": "#84cc16", "teal": "#14b8a6", "blue": "#2563eb", "light blue": "#7dd3fc",
+    "navy": "#1e3a8a", "purple": "#7c3aed", "violet": "#8b5cf6", "pink": "#ec4899", "white": "#f8fafc",
+    "black": "#111111", "grey": "#9ca3af", "gray": "#9ca3af", "silver": "#cbd5e1", "brown": "#8b5a2b",
+    "tan": "#d2b48c", "beige": "#e7d3b0", "blonde": "#e8c15a", "blond": "#e8c15a", "ginger": "#c2410c",
+    "denim": "#3b5b92", "cyan": "#22d3ee", "magenta": "#d946ef", "mint": "#6ee7b7",
+}
+SKIN = {"yellow": "#f5c542", "light": "#ffdbac", "pale": "#ffe4c4", "tan": "#e0ac69", "brown": "#a86b3c",
+        "dark": "#6b4226", "olive": "#c8a165", "white": "#ffe9d6", "peach": "#f6c7a0"}
+GARMENT = {  # word -> (param, extras)
+    "hair": ("hair_color", {}), "ponytail": ("hair_color", {"hair": "ponytail"}), "bun": ("hair_color", {"hair": "bun"}),
+    "skin": ("skin", {}), "hoodie": ("shirt", {"hood": True}), "sweater": ("shirt", {}), "shirt": ("shirt", {}),
+    "t-shirt": ("shirt", {}), "tshirt": ("shirt", {}), "jacket": ("shirt", {}), "cardigan": ("shirt", {"cardigan": True}),
+    "dress": ("shirt", {"skirt_same": True}), "top": ("shirt", {}), "coat": ("shirt", {}), "uniform": ("shirt", {}),
+    "skirt": ("skirt", {}), "pants": ("pants", {}), "jeans": ("pants", {}), "shorts": ("pants", {}),
+    "trousers": ("pants", {}), "sneakers": ("shoes", {}), "shoes": ("shoes", {}), "boots": ("shoes", {}),
+    "cap": ("hat_color", {"hat": "cap"}), "helmet": ("hat_color", {"hat": "helmet"}), "glasses": ("glasses_color", {"glasses": True}),
+    "backpack": ("backpack", {}), "vest": ("vest", {}),
+}
+
+
+def parse_character(desc: str) -> dict:
+    """Map a free-text character description to blocky avatar parameters."""
+    d = desc.lower().replace(",", " ").replace(".", " ")
+    words = d.split()
+    p = {"skin": "#f5c542", "shirt": "#3b82f6", "pants": "#1f2937", "shoes": "#f8fafc", "hair": "short",
+         "hair_color": "#4a2c17"}
+    if re.search(r"\b(girl|woman|mom|mother|lady|grandma|she)\b", d):
+        p["hair"] = "long"
+    if re.search(r"\b(teacher|adult|man|woman|dad|father|mom|mother|grandpa|grandma|coach|principal|officer)\b", d):
+        p["scale"] = 1.15
+    if "curly" in words:
+        p["curly"] = True
+    for k in ("spiky", "bald", "bun", "ponytail", "long"):
+        if k in words and (k != "long" or "hair" in words):
+            p["hair"] = "none" if k == "bald" else k
+    if "beard" in words:
+        p["beard"] = True
+    for i, w in enumerate(words):
+        w2 = w.rstrip("s") if w not in GARMENT else w
+        if w not in GARMENT and w2 not in GARMENT:
+            continue
+        param, extra = GARMENT.get(w, GARMENT.get(w2))
+        p.update(extra)
+        col = None
+        for j in range(i - 1, max(-1, i - 5), -1):  # colour word shortly before the garment
+            if words[j] in GARMENT or words[j] in ("and", "with"):
+                break
+            two = " ".join(words[j:j + 2])
+            if param == "skin" and words[j] in SKIN:
+                col = SKIN[words[j]]
+            elif two in COLORS:
+                col = COLORS[two]
+            elif words[j] in COLORS:
+                col = COLORS[words[j]]
+            if col:
+                break
+        if col:
+            p[param] = col
+    if p.pop("skirt_same", False):
+        p["skirt"] = p["shirt"]
+    if p.get("skirt") and "pants" not in d and "jeans" not in d:
+        p["pants"] = p["skin"]
+    if "dog" in words or "puppy" in words:
+        p = {"kind": "dog", "fur": next((COLORS[w] for w in words if w in COLORS), "#c68642")}
+    return p
+
+
+def find_blender(cfg: dict) -> str:
+    cands = [os.environ.get("BLENDER_BIN"), cfg.get("blender", {}).get("bin"), shutil.which("blender")]
+    cands += sorted(glob.glob(os.path.expandvars(r"%LOCALAPPDATA%\Programs\blender\*\blender.exe")))[-1:]
+    cands += ["/opt/blender/blender", "C:/Program Files/Blender Foundation/Blender 4.5/blender.exe"]
+    for c in cands:
+        if c and Path(c).exists():
+            return c
+    raise RuntimeError("Blender not found: set BLENDER_BIN or blender.bin in config.yaml")
+
+
+def build_spec(ep: dict, cfg: dict, spans, words, total, fps: int) -> dict:
+    bcfg = cfg.get("blender", {})
+    chars = {}
+    for k, v in ep.get("characters", {}).items():
+        chars[k] = dict(parse_character(v), **ep.get("blender_cast", {}).get(k, {}))
+    shots = []
+    for i, s in enumerate(ep["shots"]):
+        a = 0.0 if i == 0 else spans[i][0]
+        b = spans[i][1]
+        dur = b - a
+        rel = [(w["start"] - a, w["end"] - a) for w in words if a <= w["start"] < b]
+        shots.append({"index": i, "frames": int(dur * fps) + 8, "words": rel,
+                      "blender": s.get("blender") or {"scene": "town", "cast": {k: {"action": "talk"} for k in list(chars)[:1]}}})
+    return {"size": cfg["video"]["short_size"], "engine": os.environ.get("BLENDER_ENGINE", bcfg.get("engine", "eevee")),
+            "samples": bcfg.get("samples", 24), "raytracing": bcfg.get("raytracing", True),
+            "percent": int(os.environ.get("BLENDER_PERCENT", bcfg.get("percent", 100))),
+            "characters": chars, "shots": shots}
+
+
+def parse_shots(sel: str | None, n: int) -> list[int]:
+    if not sel:
+        return list(range(n))
+    out = []
+    for part in sel.split(","):
+        if "-" in part:
+            x, y = part.split("-")
+            out += range(int(x), int(y) + 1)
+        elif "/" in part:  # "k/m": every m-th shot starting at k (matrix jobs)
+            k, m = map(int, part.split("/"))
+            out += range(k, n, m)
+        else:
+            out.append(int(part))
+    return [i for i in out if i < n]
+
+
+def render_blender(episode_path: Path, shots: str | None = None, clips_only: bool = False) -> Path:
+    from ..cine import voice_track
+    cfg = load_config()
+    ep = json.loads(episode_path.read_text(encoding="utf-8"))
+    W, H = cfg["video"]["short_size"]
+    fps = cfg["video"]["fps"]
+    out_dir = ROOT / "output" / ep["id"]
+    work, clip_dir = out_dir / "work", out_dir / "blender"
+    work.mkdir(parents=True, exist_ok=True)
+    clip_dir.mkdir(parents=True, exist_ok=True)
+    t0 = time.time()
+
+    print("[1/4] Narration (sets shot timing)...")
+    spans, words, total = voice_track(ep, cfg, work)
+    spec = build_spec(ep, cfg, spans, words, total, fps)
+    want = parse_shots(shots, len(ep["shots"]))
+    todo = [s for s in spec["shots"] if s["index"] in want and not (clip_dir / f"b{s['index']:02d}.mp4").exists()]
+    if todo:
+        print(f"[2/4] Blender: rendering {len(todo)} shots ({spec['engine']})...", flush=True)
+        spec["shots"] = todo
+        (work / "blender_spec.json").write_text(json.dumps(spec, indent=1), encoding="utf-8")
+        cmd = [find_blender(cfg), "-b", "--factory-startup", "-noaudio", "-P", str(HERE / "build.py"), "--",
+               str(work / "blender_spec.json"), str(clip_dir)]
+        p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, errors="replace")
+        tail = []
+        for line in p.stdout:
+            tail = (tail + [line])[-40:]
+            if line.startswith("SHOT_DONE") or "Error" in line:
+                print(f"      {line.strip()}  ({time.time() - t0:.0f}s)", flush=True)
+        if p.wait() != 0:
+            raise RuntimeError("Blender failed:\n" + "".join(tail))
+    if clips_only:
+        return out_dir
+    missing = [i for i in range(len(ep["shots"])) if not (clip_dir / f"b{i:02d}.mp4").exists()]
+    if missing:
+        raise RuntimeError(f"missing Blender clips: {missing}")
+
+    print("[3/4] Captions + mux...")
+    cap = dict(cfg)
+    cap["subtitles"] = dict(cfg["subtitles"], words_per_chunk=1, size_short=110)
+    (work / "subs.ass").write_text(build_ass(words, (W, H), cap, True, None, margin_frac=0.30), encoding="utf-8")
+    n = len(ep["shots"])
+    cmd = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error"]
+    for i in range(n):
+        cmd += ["-i", f"blender/b{i:02d}.mp4"]
+    cmd += ["-i", "work/voice.wav"]
+    music = pick_file(ROOT / cfg["video"]["music_dir"], AUDIO_EXT)
+    fc = []
+    for i in range(n):
+        a = 0.0 if i == 0 else spans[i][0]
+        d = spans[i][1] - a
+        fc.append(f"[{i}:v]scale={W}:{H},fps={fps},tpad=stop_mode=clone:stop_duration=2,trim=duration={d:.4f},setpts=PTS-STARTPTS[v{i}]")
+    fc.append("".join(f"[v{i}]" for i in range(n)) + f"concat=n={n}:v=1:a=0[vc]")
+    fc.append(f"[vc]ass=work/subs.ass:fontsdir={FONTS_DIR_FF}[v]")
+    if music:
+        cmd += ["-stream_loop", "-1", "-i", str(music)]
+        fc.append(f"[{n}:a]volume=1.0[a1];[{n + 1}:a]volume={cfg['video']['music_volume']}[a2];"
+                  "[a1][a2]amix=inputs=2:duration=first:dropout_transition=0[a]")
+    else:
+        fc.append(f"[{n}:a]anull[a]")
+    cmd += ["-filter_complex", ";".join(fc), "-map", "[v]", "-map", "[a]", "-t", f"{total:.2f}",
+            "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
+            "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "video.mp4"]
+    p = subprocess.run(cmd, cwd=out_dir, capture_output=True, text=True, errors="replace")
+    if p.returncode:
+        raise RuntimeError(p.stderr[-3000:])
+
+    print("[4/4] Thumbnail + metadata...")
+    from PIL import Image, ImageDraw, ImageFont
+    ti = ep.get("thumb_shot", 0)
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-ss", "1.0", "-i", str(clip_dir / f"b{ti:02d}.mp4"),
+                          "-frames:v", "1", "-vf", f"scale={W}:{H}", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
+                         capture_output=True, check=True).stdout
+    th = Image.frombytes("RGB", (W, H), raw).crop((0, 420, 1080, 420 + 608)).resize((1280, 720), Image.LANCZOS)
+    dr = ImageDraw.Draw(th)
+    font = ImageFont.truetype(FONT_FILE, 96)
+    lines, cur = [], ""
+    for wd in (ep.get("thumbnail_text") or ep["title"]).upper().split():
+        test = (cur + " " + wd).strip()
+        if dr.textlength(test, font=font) > 1180 and cur:
+            lines.append(cur); cur = wd
+        else:
+            cur = test
+    lines.append(cur)
+    for k, line in enumerate(lines[:3]):
+        tw = dr.textlength(line, font=font)
+        dr.text(((1280 - tw) / 2, 20 + k * 108), line, font=font, fill=(255, 230, 0) if k % 2 else (255, 255, 255),
+                stroke_width=9, stroke_fill=(0, 0, 0))
+    th.save(out_dir / "thumbnail.jpg", quality=92)
+    meta = {"title": ep["title"][:100],
+            "description": (ep.get("description", "") + "\n\n" + cfg["channel"]["description_footer"]).strip()[:4900],
+            "tags": list(dict.fromkeys(ep.get("tags", []) + cfg["channel"]["default_tags"]))[:30],
+            "publish_at": ep.get("publish_at"), "duration_s": round(total, 1), "format": "short",
+            "placeholder_background": False, "renderer": "blender"}
+    (out_dir / "metadata.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
+    shutil.copy(episode_path, out_dir / "episode.json")
+    print(f"Done -> {out_dir / 'video.mp4'} ({total:.1f}s, {time.time() - t0:.0f}s)")
+    return out_dir

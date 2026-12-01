@@ -69,3 +69,36 @@ Cast options: `name`, `skin`, `shirt`, `pants`, `accent`, `hair` (`short` `spiky
 
 - YouTube demonetizes "mass-produced / repetitive" content. Keep stories original, vary voices and footage, and mix in videos you play and commentate yourself.
 - The audience is young: keep it clean, and leave "made for kids" off only if the content is genuinely aimed at teens+.
+
+## Optional: 3D Blender renderer (true 3D animation, opt-in)
+
+Instead of AI images, an episode can be rendered as real 3D animation with Blender (free): procedurally built blocky
+characters that walk, jump, wave, sing and talk (mouth flaps on the narration's word timings), stylized sets, lights,
+fog, and camera orbits/dollies. Characters look identical in every shot. Narration, captions and muxing are the same
+as the cinematic pipeline. Code: `rvp/blender/` (`build.py` runs inside Blender, `__init__.py` drives it).
+
+**Enable:** add `"renderer": "blender"` to the episode JSON (example: `scripts/ep005_blender.json`). The daily cloud
+run skips these episodes unless `blender.daily: true` in `config.yaml`. Setting `video.renderer: blender` would make it
+the default for all cinematic episodes.
+
+**Run locally:** install Blender 4.5 LTS (or set `BLENDER_BIN`), then
+`python studio.py blender scripts/ep005_blender.json` (`--shots 0-3` renders a subset; clips cache in `output/<id>/blender/`).
+
+**Cloud:** `.github/workflows/blender-3d.yml` (Actions → blender-3d → Run workflow) renders the shots on 8 parallel free
+runners (Eevee on software OpenGL), stitches the video and attaches it as the `blender-video` artifact. It never uploads.
+
+**Per-shot `"blender"` block** (characters come from the episode's `characters` text: colours, hoodie, skirt, glasses,
+ponytail, curly, cap, etc.; override with `"blender_cast": {"lily": {"shirt": "#7c3aed"}}`):
+
+| field | values |
+|---|---|
+| `scene` | `stage` `school` `bedroom` `town` `forest` `trail` `camp` `bus` `fair` |
+| `time` / `fog` | `day` `sunset` `sunrise` `night`; fog density, or `[start, end]` to animate it (e.g. fog clearing) |
+| `cast` | `{"lily": {"action": "walk", "at": [x, y], "move": [dx, dy], "face": "left"/"back"/deg, "mood": "...", "hold": "..."}}` |
+| `action` | `idle` `talk` `walk` `hike` `run` `jump` `cheer` `wave` `point` `sing` `sing_loud` `sad` `scared` `look_around` `brave` `hug` `clap` `cover_ears`; dog: `idle` `walk` `run` `hide` |
+| `mood` | `happy` `proud` `sad` `scared` `surprised` `determined` |
+| `hold` | `mic` `phone` `flashlight` `trophy` `sign` (text via `sign_text`) |
+| `extras` | crowds: `[{"n": 5, "seed": 77, "kind": "kid"/"adult", "outfit": "rescue", "action": "walk", "at": [x, y], "spread": [sx, sy], "formation": "cluster"/"line"/"file", "move": [dx, dy]}]` (same seed = same kids every shot) |
+| `props` | `birds` `sound_waves` `confetti` `glow_path` `campfire` `rescue_lights` `stars` |
+| camera | `shot`: `close` `medium` `wide` `xwide` `low` `high`; `camera`: `static` `orbit_left` `orbit_right` `orbit_wide` `dolly_in` `dolly_out` `pan_left` `pan_right` `crane_up` `crane_down` `push_low`; `focus` (cast key), `distance`, `angle`, `target`, `target_z`, `shake` |
+| `speaker` | cast key whose mouth moves with the narration |
