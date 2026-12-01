@@ -1,0 +1,32 @@
+{
+  "id": "ep005",
+  "title": "I'm The WORST Singer... But It Saved Everyone",
+  "description": "Lily is the worst singer in school - so loud and off-key that birds fly away. Then the whole class got lost in the foggy forest...",
+  "tags": ["funny story", "animated story", "3d animation", "storytime", "hero"],
+  "thumbnail_text": "WORST singer EVER?!",
+  "thumb_shot": 1,
+  "animate": true,
+  "voice": {"name": "en-US-AvaNeural", "rate": "+6%"},
+  "style": "3D render, blocky online game avatar style, cubic toy-like characters with simple cartoon faces, vibrant colors, cinematic lighting, high detail, vertical composition",
+  "characters": {
+    "lily": "a blocky avatar girl named Lily with a big red curly ponytail, yellow skin, purple hoodie, green skirt and white sneakers",
+    "teacher": "a blocky avatar teacher with grey hair, round glasses and a brown cardigan"
+  },
+  "shots": [
+    {"text": "I'm the worst singer in my whole school.", "prompt": "close-up of {lily} smiling proudly holding a microphone on a small school stage", "motion": "zoom_in"},
+    {"text": "When I sing, birds fly away. Windows shake.", "prompt": "{lily} singing loudly with her mouth wide open, birds flying away in panic, school windows rattling, funny", "motion": "zoom_out", "shake": true},
+    {"text": "My dog hides under the bed.", "prompt": "a blocky cartoon dog hiding under a bed covering its ears with its paws, funny, cozy bedroom", "motion": "pan_right"},
+    {"text": "So they banned me from the school concert.", "prompt": "{teacher} holding a sign that says no singing, {lily} looking sad in a school hallway", "motion": "zoom_in"},
+    {"text": "Then came the class camping trip.", "prompt": "a group of blocky kids with backpacks hiking into a beautiful green forest, {lily} at the back, sunny day", "motion": "pan_up"},
+    {"text": "At night, a thick fog rolled in.", "prompt": "a dark forest at night filled with thick white fog, tents barely visible, mysterious mood", "motion": "zoom_in"},
+    {"text": "We couldn't see anything. We were lost.", "prompt": "blocky kids holding flashlights in thick fog, scared faces, flashlight beams blocked by fog, night forest", "motion": "pan_left", "shake": true},
+    {"text": "No signal. Our flashlights were useless.", "prompt": "close-up of a blocky hand holding a phone showing no signal in a foggy dark forest", "motion": "zoom_in"},
+    {"text": "Everyone was scared.", "prompt": "group of worried blocky kids huddled together in the foggy night forest, {teacher} looking around nervously", "motion": "zoom_out"},
+    {"text": "So I did the one thing I'm bad at.", "prompt": "{lily} standing up bravely in the fog with a determined face, taking a deep breath, dramatic lighting", "motion": "zoom_in"},
+    {"text": "I sang. As loud as I could.", "prompt": "{lily} singing extremely loudly in the foggy forest, visible sound waves pushing the fog away, epic and funny", "motion": "zoom_out", "shake": true},
+    {"text": "Everyone followed my voice through the fog.", "prompt": "a line of blocky kids holding hands following {lily} through the fog, glowing path ahead", "motion": "pan_right"},
+    {"text": "And the rescuers heard me from miles away!", "prompt": "blocky rescue team with bright flashlights running through the forest toward the kids, relieved faces", "motion": "pan_left"},
+    {"text": "Everyone made it home safe.", "prompt": "blocky kids hugging their parents at sunrise near a parked school bus, happy tears", "motion": "zoom_out"},
+    {"text": "Now they call me the loudest hero ever. What's YOUR useless talent?", "prompt": "{lily} on the school stage holding a trophy while the whole school cheers, confetti, happy", "motion": "zoom_in"}
+  ]
+}
