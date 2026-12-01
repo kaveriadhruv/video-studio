@@ -25,6 +25,14 @@ jobs:
           pip install -q -r requirements.txt
           pip install -q torch --index-url https://download.pytorch.org/whl/cpu
           pip install -q transformers opencv-python-headless numpy
+      - name: Restore cached images/clips
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            output/*/images
+            output/*/clips
+          key: media-${{ github.run_id }}
+          restore-keys: media-
       - name: Make next video
         env:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
@@ -38,6 +46,14 @@ jobs:
           printf %s "$HF_TOKEN" > credentials/hf_token.txt
           if [ -n "$YT_TOKEN_JSON" ]; then printf %s "$YT_TOKEN_JSON" > credentials/token.json; printf %s "$YT_CLIENT_SECRET" > credentials/client_secret.json; fi
           python studio.py cloud-run
+      - name: Save cached images/clips
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            output/*/images
+            output/*/clips
+          key: media-${{ github.run_id }}
       - name: Save video
         if: always()
         uses: actions/upload-artifact@v4

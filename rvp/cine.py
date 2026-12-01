@@ -166,8 +166,19 @@ def render_cinematic(episode_path: Path) -> Path:
             get_clips(ep, img_dir, clip_dir)
             if any(not (clip_dir / f"c{i:02d}.mp4").exists() for i in range(len(ep["shots"]))):
                 raise RuntimeError("some clips missing")
-        except Exception as e:  # never lose the day's video: fall back to depth motion
-            print(f"      animation failed ({str(e)[:150]}); using 3D depth motion instead")
+        except Exception as e:
+            # keep retrying full animation (clips are cached between runs); fall back only after the deadline
+            import datetime
+            stf = ROOT / "status" / f"{ep['id']}.json"
+            st = json.loads(stf.read_text()) if stf.exists() else {}
+            now = datetime.datetime.utcnow()
+            first = datetime.datetime.fromisoformat(st.setdefault("first_attempt", now.isoformat()))
+            stf.parent.mkdir(exist_ok=True)
+            stf.write_text(json.dumps(st, indent=2))
+            hours = (now - first).total_seconds() / 3600
+            if hours < cfg["video"].get("animate_deadline_hours", 10):
+                raise RuntimeError(f"animation not finished ({str(e)[:120]}); will resume next run ({hours:.1f}h so far)")
+            print(f"      animation failed for {hours:.1f}h; using 3D depth motion instead")
             animate = False
 
     print("[2/4] Narration + captions...")
