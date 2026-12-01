@@ -15,7 +15,7 @@ voice:
 
 video:
   fps: 30
-  allow_ai_animation: false  # free LTX animation morphs characters; keep off until a better model is tested
+  allow_ai_animation: true   # Wan 2.2 on Kaggle (free); faces stay intact
   depth_parallax: true       # 2.5D depth motion (no morphing)
   short_size: [1080, 1920]   # vertical, for Shorts
   long_size: [1920, 1080]    # horizontal, for normal videos

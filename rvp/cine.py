@@ -51,7 +51,7 @@ def get_images(ep, img_dir: Path):
         kgen(spec, img_dir)
 
 
-CW, CH, CF = 448, 768, 57  # animated clip size / frames (fits free 16GB GPU)
+CW, CH, CF = 480, 832, 33  # Wan 2.2 clip size / frames (fits free 16GB GPU)
 
 
 def get_clips(ep, img_dir: Path, clip_dir: Path):
@@ -70,22 +70,22 @@ def get_clips(ep, img_dir: Path, clip_dir: Path):
     from .kaggle_gen import generate
     for k in range(0, len(shots), 4):  # Kaggle rejects big scripts; 4 images per job
         print(f"      clip batch {k // 4 + 1}/{(len(shots) + 3) // 4}", flush=True)
-        generate({"model": "i2v", "width": CW, "height": CH, "frames": CF, "shots": shots[k:k + 4]}, clip_dir, timeout_min=120)
+        generate({"model": "wan", "width": CW, "height": CH, "frames": CF, "shots": shots[k:k + 4]}, clip_dir, timeout_min=120)
 
 
-def load_clip(path: Path, W: int, H: int) -> list:
-    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(path), "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
-                         capture_output=True, check=True).stdout
-    n = len(raw) // (CW * CH * 3)
-    out = []
-    for k in range(n):
-        fr = Image.frombytes("RGB", (CW, CH), raw[k * CW * CH * 3:(k + 1) * CW * CH * 3])
-        fr = fr.filter(ImageFilter.UnsharpMask(radius=1, percent=50, threshold=2))
-        s = max(W / CW, H / CH)
-        fr = fr.resize((math.ceil(CW * s), math.ceil(CH * s)), Image.LANCZOS)
-        x, y = (fr.width - W) // 2, (fr.height - H) // 2
-        out.append(fr.crop((x, y, x + W, y + H)))
-    return out
+def load_clip(path: Path, W: int, H: int, dur: float | None = None, fps: int = 30) -> list:
+    """Decode a clip to full-size frames; if dur is given, smoothly stretch it to that length (motion interpolation)."""
+    vf = []
+    if dur:
+        cdur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
+                                     str(path)], capture_output=True, text=True).stdout.strip() or 1)
+        vf.append(f"setpts=PTS*{max(1.0, dur / cdur):.4f}")
+        vf.append(f"minterpolate=fps={fps}:mi_mode=mci:mc_mode=aobmc:vsbmc=1")
+    vf += [f"scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos", f"crop={W}:{H}", "unsharp=5:5:0.6"]
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(path), "-vf", ",".join(vf),
+                          "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True, check=True).stdout
+    n = len(raw) // (W * H * 3)
+    return [Image.frombytes("RGB", (W, H), raw[k * W * H * 3:(k + 1) * W * H * 3]) for k in range(n)]
 
 
 def _decode(mp3: Path, wav: Path) -> bytes:
@@ -162,7 +162,13 @@ def render_cinematic(episode_path: Path) -> Path:
     clip_dir = out_dir / "clips"
     if animate:
         print("      animating shots on Kaggle (this takes a while)...")
-        get_clips(ep, img_dir, clip_dir)
+        try:
+            get_clips(ep, img_dir, clip_dir)
+            if any(not (clip_dir / f"c{i:02d}.mp4").exists() for i in range(len(ep["shots"]))):
+                raise RuntimeError("some clips missing")
+        except Exception as e:  # never lose the day's video: fall back to depth motion
+            print(f"      animation failed ({str(e)[:150]}); using 3D depth motion instead")
+            animate = False
 
     print("[2/4] Narration + captions...")
     spans, words, total = voice_track(ep, cfg, work)
@@ -194,7 +200,7 @@ def render_cinematic(episode_path: Path) -> Path:
 
     def frame_at(i, T):
         if i not in imgs:
-            imgs[i] = load_clip(clip_dir / f"c{i:02d}.mp4", W, H) if animate else prep_image(img_dir / f"s{i:02d}.png", W, H)
+            imgs[i] = load_clip(clip_dir / f"c{i:02d}.mp4", W, H, spans[i][1] - spans[i][0] + XF, fps) if animate else prep_image(img_dir / f"s{i:02d}.png", W, H)
             if use_depth:
                 import numpy as np
                 from .depth import depth_map
