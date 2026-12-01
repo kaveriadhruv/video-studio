@@ -5,7 +5,7 @@
   (stage, school, bedroom, town, forest/trail/camp, bus, fair), day/sunset/sunrise/night, animated fog,
   18 actions (walk, jump, sing, wave, hug...), lip flaps on narration timing, camera orbits/dollies/cranes.
 - Eevee, 1080x1920, 30 fps; reuses edge-tts narration + word captions; opt-in via `"renderer": "blender"`.
-- Test episode `scripts/ep005_blender.json`; preview stills of all 15 shots look clean and consistent.
+- Test episode `scripts/tests/ep005_blender.json`; preview stills of all 15 shots look clean and consistent.
 - Cloud: `.github/workflows/blender-3d.yml` (8 parallel free runners, never uploads). Daily pipeline untouched
   (`make-videos` push trigger limited to main; daily run skips blender episodes unless `blender.daily: true`).
 

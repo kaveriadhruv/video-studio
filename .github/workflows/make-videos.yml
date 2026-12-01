@@ -1,16 +1,87 @@
 name: make-videos
 on:
   push:
-    branches: [main]
+    branches: [main, "claude/blender-3d-*"]   # branch pushes = dry-run test (never uploads, never records status)
     paths: ["scripts/**", ".github/workflows/make-videos.yml"]
   schedule:
     - cron: "*/20 * * * *"   # every 20 min: retries failed/unfinished videos automatically
   workflow_dispatch:
 concurrency:
-  group: videos
+  group: videos-${{ github.ref_name }}
   cancel-in-progress: false
+env:
+  # branch test runs render this test episode (plain AI-format shots -> automatic 3D blocks)
+  FORCE_SCRIPT: ${{ github.ref_name != 'main' && 'scripts/tests/ep005_auto.json' || '' }}
+  BLENDER_VER: "4.5.17"
+  PARTS: 20
 jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      script: ${{ steps.p.outputs.script }}
+      id: ${{ steps.p.outputs.id }}
+      blender: ${{ steps.p.outputs.blender }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q pyyaml edge-tts pillow
+      - id: p
+        run: python studio.py plan
+  # 3D episodes: each shot renders on its own free runner (~20-60 min), in parallel
+  shots:
+    needs: plan
+    if: needs.plan.outputs.blender == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Cache Blender
+        uses: actions/cache@v4
+        with:
+          path: ~/blender
+          key: blender-${{ env.BLENDER_VER }}
+      - name: Restore finished shots
+        uses: actions/cache/restore@v4
+        with:
+          path: output/${{ needs.plan.outputs.id }}/blender
+          key: shots-${{ needs.plan.outputs.id }}-${{ matrix.part }}-${{ github.run_id }}
+          restore-keys: shots-${{ needs.plan.outputs.id }}-${{ matrix.part }}-
+      - name: Install Blender + tools
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -yq ffmpeg xvfb libegl1 libgl1-mesa-dri libglx-mesa0 libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6
+          if [ ! -x ~/blender/blender ]; then
+            curl -sSfL https://download.blender.org/release/Blender4.5/blender-${BLENDER_VER}-linux-x64.tar.xz -o /tmp/b.tar.xz
+            mkdir -p ~/blender && tar -xJf /tmp/b.tar.xz -C ~/blender --strip-components=1
+          fi
+          pip install -q -r requirements.txt
+      - name: Render shots
+        env:
+          BLENDER_BIN: /home/runner/blender/blender
+        run: xvfb-run -a -s "-screen 0 1280x720x24" python studio.py blender "${{ needs.plan.outputs.script }}" --shots ${{ matrix.part }}/$PARTS --clips-only
+      - name: Keep finished shots
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: output/${{ needs.plan.outputs.id }}/blender
+          key: shots-${{ needs.plan.outputs.id }}-${{ matrix.part }}-${{ github.run_id }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shots-${{ matrix.part }}
+          path: output/*/blender/b*.mp4
+          if-no-files-found: ignore
   render:
+    needs: [plan, shots]
+    if: always() && needs.plan.outputs.script != ''
     runs-on: ubuntu-latest
     timeout-minutes: 330
     permissions:
@@ -34,12 +105,22 @@ jobs:
             output/*/clips
           key: media-${{ github.run_id }}
           restore-keys: media-
+      - name: Collect 3D shots
+        if: needs.plan.outputs.blender == 'true'
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          pattern: shots-*
+          path: output
+          merge-multiple: true
       - name: Make next video
         env:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           YT_TOKEN_JSON: ${{ secrets.YT_TOKEN_JSON }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          BLENDER_MAX_LOCAL: "0"   # missing 3D shots here = Blender failed -> AI fallback
         run: |
           mkdir -p credentials ~/.kaggle
           printf %s "$KAGGLE_API_TOKEN" > ~/.kaggle/access_token
@@ -64,9 +145,10 @@ jobs:
             output/*/video.mp4
             output/*/thumbnail.jpg
             output/*/metadata.json
+            status/*_frames.jpg
           if-no-files-found: ignore
       - name: Record status
-        if: always()
+        if: always() && github.ref == 'refs/heads/main'
         run: |
           git config user.name "video-bot"
           git config user.email "video-bot@users.noreply.github.com"

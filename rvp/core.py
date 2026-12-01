@@ -137,7 +137,9 @@ def uses_blender(ep: dict, cfg: dict | None = None) -> bool:
     if (ep.get("renderer") or cfg["video"].get("renderer", "ai")) != "blender":
         return False
     stf = ROOT / "status" / f"{ep['id']}.json"
-    return not (stf.exists() and json.loads(stf.read_text()).get("blender_failed"))
+    st = json.loads(stf.read_text()) if stf.exists() else {}
+    # episodes already started on the AI pipeline before the switch keep going there
+    return not (st.get("blender_failed") or (st.get("first_attempt") and st.get("renderer") != "blender"))
 
 
 def render(episode_path: Path, force_placeholder: bool = False) -> Path:
@@ -148,12 +150,18 @@ def render(episode_path: Path, force_placeholder: bool = False) -> Path:
         try:
             from .blender import render_blender
             return render_blender(episode_path)
-        except Exception as e:  # 3D render failed: remember it and fall back to the AI image pipeline
-            print(f"Blender render failed ({str(e)[-300:]}); falling back to AI images")
+        except Exception as e:  # 3D render failed: retry on the next runs (finished shots are cached), then AI images
             st = json.loads(stf.read_text()) if stf.exists() else {}
-            st["blender_failed"] = str(e)[-300:]
+            st["blender_failures"] = st.get("blender_failures", 0) + 1
+            st["blender_error"] = str(e)[-300:]
+            give_up = st["blender_failures"] >= cfg.get("blender", {}).get("max_attempts", 3)
+            if give_up:
+                st["blender_failed"] = True
             stf.parent.mkdir(exist_ok=True)
             stf.write_text(json.dumps(st, indent=2))
+            if not give_up:
+                raise RuntimeError(f"Blender render failed (attempt {st['blender_failures']}), will retry: {str(e)[-300:]}")
+            print(f"Blender failed {st['blender_failures']} times ({str(e)[-200:]}); falling back to AI images")
     if "shots" in ep:
         from .cine import render_cinematic
         return render_cinematic(episode_path)

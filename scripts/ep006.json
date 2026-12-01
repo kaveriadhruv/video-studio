@@ -1,0 +1,115 @@
+{
+ "id": "ep006",
+ "title": "My Town's Rain Falls UP Every Friday (Why?)",
+ "description": "In my town, rain falls upward every Friday and nobody is allowed outside. Then my little brother's kite flew away, and we found the town's secret...",
+ "tags": [
+  "what if story",
+  "animated story",
+  "3d animation",
+  "storytime",
+  "mystery town"
+ ],
+ "thumbnail_text": "Rain falls UP?!",
+ "thumb_shot": 10,
+ "animate": true,
+ "voice": {
+  "name": "en-US-BrianNeural",
+  "rate": "+6%"
+ },
+ "style": "3D render, blocky online game avatar style, cubic toy-like characters with simple cartoon faces, vibrant colors, cinematic lighting, high detail, vertical composition",
+ "characters": {
+  "zara": "a blocky avatar girl named Zara with short teal hair, orange raincoat, yellow skin and blue boots",
+  "pip": "a small blocky avatar boy named Pip with messy brown hair, green striped shirt, yellow skin and a tiny red cape",
+  "mayor": "a blocky avatar mayor with a big white mustache, purple top hat, grey suit and a gold chain"
+ },
+ "shots": [
+  {
+   "text": "In my new town, rain falls UPWARD every Friday.",
+   "prompt": "{zara} standing in a street watching glowing raindrops float upward into grey clouds, amazed, blocky houses",
+   "motion": "zoom_in"
+  },
+  {
+   "text": "Everyone ties down their stuff. Even the dogs wear weights.",
+   "prompt": "a blocky dog wearing little weights on its paws as drops float up, townsfolk tying chairs to fences, funny",
+   "motion": "pan_right"
+  },
+  {
+   "text": "I'm Zara, and I thought it was the silliest rule ever.",
+   "prompt": "{zara} laughing with hands on her hips, hair floating slightly upward",
+   "motion": "zoom_out"
+  },
+  {
+   "text": "My little brother Pip just wanted to play outside.",
+   "prompt": "{pip} pressing his nose to a window looking at floating raindrops, wistful",
+   "motion": "zoom_in"
+  },
+  {
+   "text": "But our grumpy mayor said, Never go out on Fridays!",
+   "prompt": "{mayor} wagging a finger from a town hall balcony, stern face, bright flags tied down",
+   "motion": "pan_left"
+  },
+  {
+   "text": "One Friday, Pip's kite got loose and flew out the door.",
+   "prompt": "a red kite tumbling out an open door into the floating rain, {pip} reaching after it, dramatic",
+   "motion": "zoom_in",
+   "shake": true
+  },
+  {
+   "text": "Pip ran after it. The rain lifted his shoes off the ground!",
+   "prompt": "{pip} floating a few feet above the street clinging to a lamp post, shocked, drops rising around him",
+   "motion": "zoom_out",
+   "shake": true
+  },
+  {
+   "text": "I grabbed his hand, but we both started floating up.",
+   "prompt": "{zara} holding {pip}'s hand as both drift up past rooftops, scared faces, cloudy sky",
+   "motion": "pan_up",
+   "shake": true
+  },
+  {
+   "text": "The whole town stared at us rising into the clouds.",
+   "prompt": "blocky townspeople on the ground pointing up in shock, mayor dropping his hat",
+   "motion": "pan_up"
+  },
+  {
+   "text": "Then we popped through the clouds. And I gasped.",
+   "prompt": "{zara} and {pip} above the clouds, golden sunrise-colored sky, awestruck",
+   "motion": "zoom_in"
+  },
+  {
+   "text": "A giant floating garden, full of glowing flowers!",
+   "prompt": "a huge floating island garden above the clouds with glowing blue and pink flowers and tiny waterfalls, magical",
+   "motion": "pan_right"
+  },
+  {
+   "text": "The upward rain waters it. It's the town's secret.",
+   "prompt": "glowing raindrops drifting up to water the flowers, {zara} touching a petal, wonder",
+   "motion": "zoom_out"
+  },
+  {
+   "text": "The flowers drop sparkly seeds that fall as gentle snow.",
+   "prompt": "sparkly seeds drifting down toward the town like gentle snow, kids below catching them",
+   "motion": "pan_left"
+  },
+  {
+   "text": "Every seed grows into a tree that gives the town fruit.",
+   "prompt": "blocky town square full of colorful fruit trees, townsfolk picking fruit, happy",
+   "motion": "zoom_out"
+  },
+  {
+   "text": "The mayor never told anyone, so nobody would climb up and trample it.",
+   "prompt": "{mayor} smiling sheepishly with a watering can beside {zara}, garden behind",
+   "motion": "zoom_in"
+  },
+  {
+   "text": "He made us garden helpers, and Pip finally flew his kite.",
+   "prompt": "{pip} flying his red kite above the floating garden, laughing, {zara} cheering",
+   "motion": "pan_up"
+  },
+  {
+   "text": "Now Fridays are my favorite day. What weird rule would YOU want in your town?",
+   "prompt": "{zara} and {pip} waving from the floating garden over a cheerful town, sunset",
+   "motion": "zoom_out"
+  }
+ ]
+}

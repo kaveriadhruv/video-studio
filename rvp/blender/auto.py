@@ -44,7 +44,8 @@ HOLD = [("mic", ("microphone", "\\bmic\\b")), ("phone", ("phone",)), ("flashligh
         ("trophy", ("trophy", "award", "medal")), ("sign", ("sign\\b",))]
 CAMERA = {"zoom_in": "dolly_in", "zoom_out": "dolly_out", "pan_left": "orbit_left", "pan_right": "orbit_right",
           "pan_up": "crane_up", "pan_down": "crane_down"}
-GROUP = ("kids", "children", "students", "class", "group", "friends", "crowd", "everyone", "team", "classmates", "people")
+GROUP = ("kids", "children", "students", "class", "group", "friends", "crowd", "everyone", "team", "classmates", "people",
+         "townspeople", "townsfolk", "villagers", "audience", "everybody", "fans", "neighbors")
 ADULTS = ("parents", "adults", "rescue", "rescuers", "firefighters", "police", "teachers", "family")
 
 
@@ -99,15 +100,18 @@ def auto_block(ep: dict, i: int) -> dict:
     if action == "hug" and n == 1:
         cast[keys[0]]["face"] = "back"
     if _has(p, "dog", "puppy") and "dog" not in cast:
-        dog = {"action": "hide" if _has(p, "hid", "under") else ("run" if action == "run" else "idle"), "at": [1.6 if n else 0, 0.3 if n else 0]}
+        hide = _has(p, "hid", "under")
+        dog = {"action": "hide" if hide else ("run" if action == "run" else "idle"), "at": [1.6 if n or hide else 0, 0.25 if n or hide else 0]}
         cast["dog"] = dog
+        if hide and not n:  # low shot of the dog under the bed
+            b.update(shot="low", distance=0.75, target_z=-0.6, angle=-15, focus="dog", camera="push_low")
     b["cast"] = cast
     extras = []
     hugs = action == "hug" and _has(p, *GROUP) and _has(p, *ADULTS)
     if hugs:  # kids hugging grown-ups: pairs facing each other
         extras = [{"n": 3, "seed": 77, "action": "hug", "mood": "happy", "at": [0, 1.0], "spread": [2.6, 0], "formation": "line", "face": "back"},
                   {"n": 3, "seed": 9, "kind": "adult", "action": "hug", "mood": "happy", "at": [0, 1.7], "spread": [2.6, 0], "formation": "line", "face": 0}]
-    elif _has(p, *GROUP):
+    elif _has(p, *[w for w in GROUP if not (w == "team" and _has(p, *ADULTS))]):
         g = {"n": 4, "seed": 77, "action": action if action in ("walk", "run", "scared", "cheer", "clap", "look_around", "jump") else "idle",
              "mood": mood, "at": [0, 2.0], "spread": [2.4, 0.8]}
         if action in ("walk", "run"):
@@ -144,8 +148,10 @@ def auto_block(ep: dict, i: int) -> dict:
         if m:
             b["sign_text"] = m.group(1).strip().upper().replace(" ", "\n", 1)
     # camera
-    b["camera"] = CAMERA.get(s.get("motion", ""), ["orbit_left", "static", "orbit_right", "dolly_in"][i % 4])
-    if _has(p, "close-up", "close up", "closeup"):
+    b.setdefault("camera", CAMERA.get(s.get("motion", ""), ["orbit_left", "static", "orbit_right", "dolly_in"][i % 4]))
+    if "shot" in b:
+        pass
+    elif _has(p, "close-up", "close up", "closeup"):
         b["shot"] = "close"
     elif _has(p, "wide", "landscape", "aerial", "group of", "whole", "line of") or (not cast and extras) or not (cast or extras):
         b["shot"] = "wide"
@@ -155,10 +161,16 @@ def auto_block(ep: dict, i: int) -> dict:
         b["shot"] = "xwide"
         b["target"] = [0, 6]
         b["camera"] = "crane_down" if b["camera"] == "static" else b["camera"]
-    if n > 1:
-        b["distance"] = 1.3
-    if keys:
+    if hugs:
+        b["angle"] = 40
+    if keys and "shot" in b and b.get("focus") != "dog":
         b["focus"] = keys[0]
+    if n > 1:
+        b["distance"] = 1.45
+        b.pop("focus", None)  # frame the whole group
+    if keys and hold == "phone" and b["shot"] == "close":
+        b.update(distance=1.15, target_z=-0.4, target_dx=-0.2)
+    if keys:
         if re.search(r"\b(i|i'm|my|me)\b", s.get("text", "").lower()) and action in (None, "talk", "sing", "sing_loud", "cheer", "brave", "point", "wave"):
             b["speaker"] = keys[0]
     if s.get("shake"):

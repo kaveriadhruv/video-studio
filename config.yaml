@@ -46,3 +46,4 @@ blender:
   samples: 10        # 8-10 looks the same as 24 after encoding; ~18 s/frame on a free runner
   raytracing: false
   max_local_shots: 99  # cloud sets BLENDER_MAX_LOCAL: more missing clips than this = use the AI fallback
+  max_attempts: 3      # failed Blender runs before an episode falls back to the AI pipeline
