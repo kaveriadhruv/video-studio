@@ -1,0 +1,31 @@
+{
+  "time": "2026-12-01T14:50:51.638949Z",
+  "title": "I'm The WORST Singer... But It Saved Everyone",
+  "checks": {
+    "width": 1080,
+    "height": 1920,
+    "duration": 42.006,
+    "has_audio": true,
+    "brightness": [
+      114.9,
+      116.1,
+      111.5,
+      100.0,
+      57.3,
+      129.6,
+      86.9,
+      98.4
+    ],
+    "problems": []
+  },
+  "youtube": "https://youtu.be/GpSElv9G4o0",
+  "youtube_check": {
+    "found": true,
+    "uploadStatus": "processed",
+    "privacy": "private",
+    "processing": "succeeded",
+    "duration": "PT43S",
+    "ok": true
+  },
+  "done": true
+}
