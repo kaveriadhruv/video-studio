@@ -34,7 +34,7 @@ def parallax_frame(img_np: np.ndarray, depth: np.ndarray, box, W: int, H: int, t
     mx, my = np.meshgrid(xs, ys)
     d = cv2.remap(depth, mx, my, cv2.INTER_LINEAR)
     e = t * t * (3 - 2 * t) - 0.5  # -0.5 .. 0.5
-    amp = 0.035 * W
+    amp = 0.06 * W
     dx = dy = 0.0
     if motion in ("pan_left", "pan_right", "zoom_in", "zoom_out"):
         dx = (1 if motion != "pan_left" else -1) * amp * e
@@ -42,7 +42,7 @@ def parallax_frame(img_np: np.ndarray, depth: np.ndarray, box, W: int, H: int, t
         dy = (1 if motion == "pan_down" else -1) * amp * e
     # near pixels shift more; plus a slight "push-in" on near objects
     cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
-    push = 1 + 0.04 * (t if motion != "zoom_out" else 1 - t) * d
+    push = 1 + 0.07 * (t if motion != "zoom_out" else 1 - t) * d
     sx = cx + (mx - cx) / push - dx * d
     sy = cy + (my - cy) / push - dy * d
     out = cv2.remap(img_np, sx, sy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)

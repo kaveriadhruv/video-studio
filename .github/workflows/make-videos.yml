@@ -23,6 +23,8 @@ jobs:
         run: |
           sudo apt-get update -q && sudo apt-get install -yq ffmpeg
           pip install -q -r requirements.txt
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q transformers opencv-python-headless numpy
       - name: Make next video
         env:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
