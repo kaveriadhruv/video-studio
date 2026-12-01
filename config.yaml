@@ -42,6 +42,6 @@ upload:
 # 3D Blender renderer (opt-in): episodes with "renderer": "blender" use it; see README.
 blender:
   engine: eevee      # eevee | cycles | workbench
-  samples: 24
-  raytracing: true
+  samples: 10        # 8-10 looks the same as 24 after encoding; ~18 s/frame on a free runner
+  raytracing: false
   daily: false       # true = the daily cloud run also renders "renderer": "blender" episodes

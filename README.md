@@ -84,8 +84,8 @@ the default for all cinematic episodes.
 **Run locally:** install Blender 4.5 LTS (or set `BLENDER_BIN`), then
 `python studio.py blender scripts/ep005_blender.json` (`--shots 0-3` renders a subset; clips cache in `output/<id>/blender/`).
 
-**Cloud:** `.github/workflows/blender-3d.yml` (Actions → blender-3d → Run workflow) renders the shots on 8 parallel free
-runners (Eevee on software OpenGL), stitches the video and attaches it as the `blender-video` artifact. It never uploads.
+**Cloud:** `.github/workflows/blender-3d.yml` (Actions → blender-3d → Run workflow) renders the shots on up to 20 parallel free
+runners (Eevee on software OpenGL, ~18 s/frame, one runner per shot ≈ 30–45 min), stitches the video and attaches it as the `blender-video` artifact. It never uploads.
 
 **Per-shot `"blender"` block** (characters come from the episode's `characters` text: colours, hoodie, skirt, glasses,
 ponytail, curly, cap, etc.; override with `"blender_cast": {"lily": {"shirt": "#7c3aed"}}`):
