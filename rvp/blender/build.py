@@ -1108,6 +1108,14 @@ def build_shot(spec, shot, out):
             scn.render.filepath = out.replace(".mp4", "_%d.png" % int(fr * 100))
             bpy.ops.render.render(write_still=True)
         return
+    import time as _t
+    t0 = [_t.time()]
+
+    def _tick(scene, *_):
+        now = _t.time()
+        print("FRAME %d/%d %.1fs" % (scene.frame_current, N, now - t0[0]), flush=True)
+        t0[0] = now
+    bpy.app.handlers.render_post.append(_tick)
     bpy.ops.render.render(animation=True)
 
 

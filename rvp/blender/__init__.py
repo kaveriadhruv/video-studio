@@ -111,8 +111,14 @@ def build_spec(ep: dict, cfg: dict, spans, words, total, fps: int) -> dict:
         rel = [(w["start"] - a, w["end"] - a) for w in words if a <= w["start"] < b]
         shots.append({"index": i, "frames": int(dur * fps) + 8, "words": rel,
                       "blender": s.get("blender") or {"scene": "town", "cast": {k: {"action": "talk"} for k in list(chars)[:1]}}})
-    return {"size": cfg["video"]["short_size"], "engine": os.environ.get("BLENDER_ENGINE", bcfg.get("engine", "eevee")),
-            "samples": bcfg.get("samples", 24), "raytracing": bcfg.get("raytracing", True),
+    mx = int(os.environ.get("BLENDER_MAXFRAMES", 0))  # benchmarking only
+    if mx:
+        for s in shots:
+            s["frames"] = min(s["frames"], mx)
+    env = os.environ.get
+    return {"size": cfg["video"]["short_size"], "engine": env("BLENDER_ENGINE", bcfg.get("engine", "eevee")),
+            "samples": int(env("BLENDER_SAMPLES", bcfg.get("samples", 24))),
+            "raytracing": env("BLENDER_RAYTRACING", str(bcfg.get("raytracing", True))).lower() == "true",
             "percent": int(os.environ.get("BLENDER_PERCENT", bcfg.get("percent", 100))),
             "characters": chars, "shots": shots}
 
@@ -160,7 +166,7 @@ def render_blender(episode_path: Path, shots: str | None = None, clips_only: boo
         tail = []
         for line in p.stdout:
             tail = (tail + [line])[-40:]
-            if line.startswith("SHOT_DONE") or "Error" in line:
+            if line.startswith(("SHOT_DONE", "FRAME")) or "Error" in line:
                 print(f"      {line.strip()}  ({time.time() - t0:.0f}s)", flush=True)
         if p.wait() != 0:
             raise RuntimeError("Blender failed:\n" + "".join(tail))
