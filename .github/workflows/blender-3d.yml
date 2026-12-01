@@ -56,6 +56,7 @@ jobs:
           if-no-files-found: ignore
   assemble:
     needs: shots
+    if: always()
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -84,3 +85,10 @@ jobs:
             output/*/video.mp4
             output/*/thumbnail.jpg
             output/*/frames.jpg
+      - name: Phone alert
+        if: always()
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          [ -n "$NTFY_TOPIC" ] || exit 0
+          curl -s -H "Title: Blender test video: ${{ job.status }}"             -H "Click: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"             -d "Blender 3D render finished. Open GitHub to see the result." "https://ntfy.sh/$NTFY_TOPIC"
