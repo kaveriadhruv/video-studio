@@ -53,7 +53,10 @@ def upload(out_dir: Path, privacy: str | None = None) -> str:
     title = meta["title"]
     if meta["format"] == "short" and "#shorts" not in title.lower() and len(title) < 92:
         title += " #shorts"
-    body = {"snippet": {"title": title, "description": meta["description"], "tags": meta["tags"],
+    import re as _re
+    extra = [ "#" + _re.sub(r"[^A-Za-z0-9]", "", t) for t in meta["tags"][:2] if t ]
+    desc = meta["description"].rstrip() + ("\n" + " ".join(extra) if extra else "")
+    body = {"snippet": {"title": title, "description": desc, "tags": meta["tags"],
                         "categoryId": cfg["category_id"]}, "status": status}
 
     yt = get_service()
