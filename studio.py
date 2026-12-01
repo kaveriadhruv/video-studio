@@ -123,6 +123,9 @@ def main() -> None:
             info.update({"time": datetime.datetime.utcnow().isoformat() + "Z", "title": ep["title"],
                          "renderer": json.loads((out / "metadata.json").read_text()).get("renderer", "ai")})
             info["checks"] = check_video(out / "video.mp4", ROOT / "status" / f"{ep['id']}_frames.jpg")
+            rv = json.loads((out / "metadata.json").read_text()).get("review")
+            if rv:  # 3D frame-by-frame review: reported, not blocking
+                info["checks"]["warnings"] = rv["problems"]
             if info["checks"]["problems"]:
                 info["done"] = False
                 st.write_text(json.dumps(info, indent=2))

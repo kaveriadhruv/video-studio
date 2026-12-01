@@ -213,6 +213,12 @@ def render_blender(episode_path: Path, shots: str | None = None, clips_only: boo
     if p.returncode:
         raise RuntimeError(p.stderr[-3000:])
 
+    cuts = [spans[i][0] for i in range(1, n)]
+    (work / "cuts.json").write_text(json.dumps(cuts), encoding="utf-8")
+    from .review import review
+    rv = review(out_dir / "video.mp4", cuts, fps, out_dir / "review")
+    print(f"      frame review: {rv}")
+
     print("[4/4] Thumbnail + metadata...")
     from PIL import Image, ImageDraw, ImageFont
     ti = ep.get("thumb_shot", 0)
@@ -239,7 +245,7 @@ def render_blender(episode_path: Path, shots: str | None = None, clips_only: boo
             "description": (ep.get("description", "") + "\n\n" + cfg["channel"]["description_footer"]).strip()[:4900],
             "tags": list(dict.fromkeys(ep.get("tags", []) + cfg["channel"]["default_tags"]))[:30],
             "publish_at": ep.get("publish_at"), "duration_s": round(total, 1), "format": "short",
-            "placeholder_background": False, "renderer": "blender"}
+            "placeholder_background": False, "renderer": "blender", "review": rv}
     (out_dir / "metadata.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
     shutil.copy(episode_path, out_dir / "episode.json")
     print(f"Done -> {out_dir / 'video.mp4'} ({total:.1f}s, {time.time() - t0:.0f}s)")

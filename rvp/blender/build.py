@@ -881,19 +881,26 @@ def scene_props(sc, rigs, N):
             bsdf.inputs["Base Color"].default_value = (*lin("#7dd3fc"), 1)
             bsdf.inputs["Emission Color"].default_value = (*lin("#7dd3fc"), 1)
             bsdf.inputs["Emission Strength"].default_value = 4
-            # opaque + no shadows: transparent blending made these shots ~3x slower to render
+            try:  # dithered alpha is cheap in Eevee (blended transparency made shots ~3x slower)
+                ring_m.surface_render_method = "DITHERED"
+            except Exception:
+                pass
             for k in range(5):
                 bpy.ops.mesh.primitive_torus_add(major_radius=0.5, minor_radius=0.022, major_segments=48, minor_segments=6,
                                                  rotation=(math.pi / 2, 0, 0))
                 rg = bpy.context.active_object
-                rg.data.materials.append(ring_m)
+                rm = ring_m.copy()  # own material so each ring fades out on its own
+                rg.data.materials.append(rm)
+                alpha = rm.node_tree.nodes["Principled BSDF"].inputs["Alpha"]
                 rg.parent = src.neck
                 rg.visible_shadow = False
                 for f in range(1, N + 1):
                     tt = ((f - 1) / FPS + k * 0.32) % 1.6  # ripples around the head: the face stays visible
                     sc_ = 1.6 + tt * 2.4
                     key(rg, "location", (0, -0.7 - tt * 0.6, 0.4), f)
-                    key(rg, "scale", (sc_, sc_, sc_) if tt < 1.5 else (0.001, 0.001, 0.001), f)
+                    key(rg, "scale", (sc_, sc_, sc_), f)
+                    alpha.default_value = max(0.0, min(1.0, tt / 0.15, (1.55 - tt) / 0.6))  # fade in, then out
+                    alpha.keyframe_insert("default_value", frame=f)
         elif t == "confetti":
             rng = random.Random(9)
             cols = ["#ef4444", "#facc15", "#22c55e", "#3b82f6", "#ec4899", "#f97316"]
