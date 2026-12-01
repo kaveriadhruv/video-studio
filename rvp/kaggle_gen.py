@@ -27,7 +27,7 @@ def generate(shots: dict, out_dir: Path, timeout_min: int = 90) -> Path:
     job = Path(tempfile.gettempdir()) / "video_studio_kaggle"
     shutil.rmtree(job, ignore_errors=True)
     job.mkdir(parents=True)
-    code = (ROOT / "rvp" / {"flux": "kaggle_flux_template.py", "i2v": "kaggle_i2v_template.py", "wan": "kaggle_wan_template.py"}.get(shots.get("model"), "kaggle_gen_template.py")).read_text(encoding="utf-8")
+    code = (ROOT / "rvp" / {"flux": "kaggle_flux_template.py", "i2v": "kaggle_i2v_template.py", "wan": "kaggle_wan_template.py", "kontext": "kaggle_kontext_template.py"}.get(shots.get("model"), "kaggle_gen_template.py")).read_text(encoding="utf-8")
     code = code.replace("SHOTS_JSON", json.dumps(shots))
     if "HF_TOKEN_VALUE" in code:
         from .hf_gen import _token
