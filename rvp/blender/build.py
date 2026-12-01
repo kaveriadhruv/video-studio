@@ -14,6 +14,8 @@ import bpy
 from mathutils import Vector
 
 SPEC = {}
+SET = {"on": False, "grp": 0, "objs": [], "sticky": False, "keep": False}  # scenery objects (for keeping the camera's view clear)
+CAMPATH = []
 MATS = {}
 FPS = 30
 
@@ -51,7 +53,59 @@ def mat(color, rough=0.6, emit=0.0, metal=0.0, alpha=1.0):
 
 def link(ob):
     bpy.context.scene.collection.objects.link(ob)
+    if SET["on"] and not SET["keep"]:
+        if not SET["sticky"]:
+            SET["grp"] += 1
+        ob["grp"] = SET["grp"]
+        SET["objs"].append(ob)
     return ob
+
+
+def new_group(on=True):
+    SET["grp"] += 1
+    SET["sticky"] = on
+
+
+def clear_camera_view(pad=0.45):
+    """Hide scenery the camera passes through or that blocks its view of the subject (whole tree/house groups)."""
+    bpy.context.view_layer.update()
+    boxes = []
+    for ob in SET["objs"]:
+        if ob.type not in ("MESH", "FONT", "CURVE") or ob.name.startswith(("ground", "path", "road", "floor", "tile", "walk", "dash")):
+            continue
+        pts = [ob.matrix_world @ Vector(c) for c in ob.bound_box]
+        lo = [min(p[i] for p in pts) for i in range(3)]
+        hi = [max(p[i] for p in pts) for i in range(3)]
+        boxes.append((ob, lo, hi))
+    hide = set()
+    for cam, tgt in CAMPATH[::2]:
+        for ob, lo, hi in boxes:
+            if ob["grp"] in hide:
+                continue
+            inside = all(lo[i] - pad <= cam[i] <= hi[i] + pad for i in range(3))
+            if inside or _seg_hits_box(cam, tgt, lo, hi):
+                hide.add(ob["grp"])
+    for ob in SET["objs"]:
+        if ob.get("grp") in hide and ob["grp"] > 0:
+            ob.hide_render = True
+    return len(hide)
+
+
+def _seg_hits_box(a, b, lo, hi):
+    t0, t1 = 0.0, 0.8  # stop short of the subject itself
+    for i in range(3):
+        d = b[i] - a[i]
+        if abs(d) < 1e-9:
+            if a[i] < lo[i] or a[i] > hi[i]:
+                return False
+            continue
+        u, v = (lo[i] - a[i]) / d, (hi[i] - a[i]) / d
+        if u > v:
+            u, v = v, u
+        t0, t1 = max(t0, u), min(t1, v)
+        if t0 > t1:
+            return False
+    return True
 
 
 def empty(name, loc=(0, 0, 0), parent=None):
@@ -560,6 +614,7 @@ def ground(color, size=80, rough=0.9):
 
 
 def tree(x, y, rng, s=1.0, night=False):
+    new_group()
     trunk = mat("#6b4423", 0.9)
     leaf = mat(rng.choice(["#2f9e44", "#37b24d", "#2b8a3e", "#40c057"]) if not night else "#1f5130", 0.85)
     h = rng.uniform(2.2, 3.4) * s
@@ -567,9 +622,11 @@ def tree(x, y, rng, s=1.0, night=False):
     sz = rng.uniform(2.0, 2.8) * s
     box("leaf", (sz, sz, sz * 0.85), (x, y, h + sz * 0.3), leaf, bevel=0.2)
     box("leaf2", (sz * 0.65, sz * 0.65, sz * 0.55), (x + 0.1, y, h + sz * 0.95), leaf, bevel=0.15)
+    SET["sticky"] = False
 
 
 def house(x, y, rng, rot=0):
+    new_group()
     w, d, h = rng.uniform(3.5, 5), rng.uniform(3.5, 4.5), rng.uniform(3, 4.2)
     wall = mat(rng.choice(["#fde68a", "#fca5a5", "#93c5fd", "#c4b5fd", "#fdba74", "#f5f5f4"]), 0.8)
     roof = mat(rng.choice(["#b91c1c", "#1e3a8a", "#374151", "#7c2d12"]), 0.7)
@@ -586,6 +643,7 @@ def house(x, y, rng, rot=0):
     for wx in (-w / 4, w / 4):
         box("win", (0.8, 0.08, 0.8), (wx, -d / 2 - 0.02, h * 0.62), win, parent=root, bevel=0.02)
     box("door", (0.9, 0.08, 1.7), (0, -d / 2 - 0.02, 0.85), mat("#7c4a1e", 0.6), parent=root, bevel=0.02)
+    SET["sticky"] = False
 
 
 def set_scene(sc, rng):
@@ -629,6 +687,7 @@ def set_scene(sc, rng):
             box("floor", (0.98, 14, 0.12), (k, 0, -0.06), mat("#c08457" if k % 2 else "#b4774b", 0.5), bevel=0.01)
         box("wall", (18, 0.3, 7), (0, 3.6, 3.5), mat("#a5d8ff", 0.85), bevel=0)
         box("wall2", (0.3, 14, 7), (5.2, 0, 3.5), mat("#91c9f5", 0.85), bevel=0)
+        SET["keep"] = True  # the story needs the bed: never hide it
         bed = empty("bed", (sc.get("bed_x", 1.6), 1.6, 0))
         box("bedframe", (2.4, 3.6, 0.35), (0, 0, 1.05), mat("#8b5a2b", 0.6), parent=bed, bevel=0.05)
         for x in (-1.1, 1.1):
@@ -638,6 +697,7 @@ def set_scene(sc, rng):
         box("blanket", (2.4, 2.4, 0.2), (0, -0.55, 1.62), mat("#f472b6", 0.8), parent=bed, bevel=0.08)
         box("pillow", (1.6, 0.7, 0.35), (0, 1.3, 1.75), mat("#ffffff", 0.8), parent=bed, bevel=0.15)
         box("headboard", (2.5, 0.25, 2.4), (0, 1.85, 1.2), mat("#8b5a2b", 0.6), parent=bed, bevel=0.06)
+        SET["keep"] = False
         box("window", (2.2, 0.1, 1.8), (-2.5, 3.43, 3.6), mat("#fff7d6", 0.1, emit=2.5), bevel=0.02)
         box("wframe", (2.5, 0.12, 0.15), (-2.5, 3.4, 3.6), mat("#ffffff", 0.5), bevel=0.02)
         cyl("rug", 1.6, 0.04, (-1.0, -0.6, 0.02), mat("#facc15", 0.9), seg=24)
@@ -831,7 +891,7 @@ def scene_props(sc, rigs, N):
                 rg.visible_shadow = False
                 for f in range(1, N + 1):
                     tt = ((f - 1) / FPS + k * 0.32) % 1.6  # ripples around the head: the face stays visible
-                    sc_ = 1.7 + tt * 4.5
+                    sc_ = 1.6 + tt * 2.4
                     key(rg, "location", (0, -0.7 - tt * 0.6, 0.4), f)
                     key(rg, "scale", (sc_, sc_, sc_) if tt < 1.5 else (0.001, 0.001, 0.001), f)
         elif t == "confetti":
@@ -964,6 +1024,7 @@ def setup_camera(sc, rigs, actor_infos, N):
             amp = (0.09 if sh is True else sh) * max(0.0, 1 - t / 0.8) + 0.012
             sx, sy = amp * math.sin(t * 61 + rng.random()), amp * math.cos(t * 47)
         key(cam, "location", (cx + sx, cy, cz + sy), f)
+        CAMPATH.append(((cx + sx, cy, cz + sy), (fx + ox, fy, fz)))
         key(tgt, "location", (fx + ox, fy, fz), f)
 
 
@@ -1039,7 +1100,10 @@ def build_shot(spec, shot, out):
     sc["_i"] = shot["index"]
     SPEC["sign_text"] = sc.get("sign_text", "NO\nSINGING!")
     rng = random.Random(1000 + shot["index"])
+    SET.update(on=True, grp=0, objs=[], sticky=False, keep=False)
+    CAMPATH.clear()
     info = set_scene(sc, random.Random(sc.get("seed", 42)))
+    SET["on"] = False
     set_world_and_lights(sc, info)
     rigs, infos = {}, {}
     dur = N / FPS
@@ -1097,6 +1161,7 @@ def build_shot(spec, shot, out):
             (pose_dog if r.kind == "dog" else pose_avatar)(r, act, t, f, ai)
     scene_props(sc, rigs, N)
     setup_camera(sc, rigs, {k: v for k, v in infos.items() if not k.startswith("x") or not sc.get("cast")}, N)
+    print("CLEARED %d set pieces from camera path" % clear_camera_view(), flush=True)
     setup_render(spec, N, out)
     if spec.get("stills"):  # preview: a few PNG frames instead of the clip
         scn.render.image_settings.file_format = "PNG"

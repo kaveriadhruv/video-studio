@@ -8,3 +8,4 @@ gradio_client
 kaggle==2.2.5
 huggingface_hub
 six
+numpy

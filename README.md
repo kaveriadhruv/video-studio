@@ -77,12 +77,12 @@ characters that walk, jump, wave, sing and talk (mouth flaps on the narration's 
 fog, and camera orbits/dollies. Characters look identical in every shot. Narration, captions and muxing are the same
 as the cinematic pipeline. Code: `rvp/blender/` (`build.py` runs inside Blender, `__init__.py` drives it).
 
-**Enable:** add `"renderer": "blender"` to the episode JSON (example: `scripts/ep005_blender.json`). The daily cloud
+**Enable:** add `"renderer": "blender"` to the episode JSON (example: `scripts/tests/ep005_blender.json`). The daily cloud
 run skips these episodes unless `blender.daily: true` in `config.yaml`. Setting `video.renderer: blender` would make it
 the default for all cinematic episodes.
 
 **Run locally:** install Blender 4.5 LTS (or set `BLENDER_BIN`), then
-`python studio.py blender scripts/ep005_blender.json` (`--shots 0-3` renders a subset; clips cache in `output/<id>/blender/`).
+`python studio.py blender scripts/tests/ep005_blender.json` (`--shots 0-3` renders a subset; clips cache in `output/<id>/blender/`).
 
 **Cloud:** `.github/workflows/blender-3d.yml` (Actions → blender-3d → Run workflow) renders the shots on up to 20 parallel free
 runners (Eevee on software OpenGL, ~18 s/frame, one runner per shot ≈ 30–45 min), stitches the video and attaches it as the `blender-video` artifact. It never uploads.

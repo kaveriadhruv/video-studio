@@ -130,12 +130,30 @@ def pick_file(folder: Path, exts: set[str]) -> Path | None:
     return random.choice(files) if files else None
 
 
+def uses_blender(ep: dict, cfg: dict | None = None) -> bool:
+    """Blender is the default for "shots" episodes (video.renderer); "renderer": "ai" opts out; a failed
+    Blender attempt (status/<id>.json blender_failed) switches that episode to the AI pipeline for good."""
+    cfg = cfg or load_config()
+    if (ep.get("renderer") or cfg["video"].get("renderer", "ai")) != "blender":
+        return False
+    stf = ROOT / "status" / f"{ep['id']}.json"
+    return not (stf.exists() and json.loads(stf.read_text()).get("blender_failed"))
+
+
 def render(episode_path: Path, force_placeholder: bool = False) -> Path:
     cfg = load_config()
     ep = json.loads(episode_path.read_text(encoding="utf-8"))
-    if "shots" in ep and (ep.get("renderer") or cfg["video"].get("renderer")) == "blender":
-        from .blender import render_blender
-        return render_blender(episode_path)
+    if "shots" in ep and uses_blender(ep, cfg):
+        stf = ROOT / "status" / f"{ep['id']}.json"
+        try:
+            from .blender import render_blender
+            return render_blender(episode_path)
+        except Exception as e:  # 3D render failed: remember it and fall back to the AI image pipeline
+            print(f"Blender render failed ({str(e)[-300:]}); falling back to AI images")
+            st = json.loads(stf.read_text()) if stf.exists() else {}
+            st["blender_failed"] = str(e)[-300:]
+            stf.parent.mkdir(exist_ok=True)
+            stf.write_text(json.dumps(st, indent=2))
     if "shots" in ep:
         from .cine import render_cinematic
         return render_cinematic(episode_path)

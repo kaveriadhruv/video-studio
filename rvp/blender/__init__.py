@@ -109,8 +109,9 @@ def build_spec(ep: dict, cfg: dict, spans, words, total, fps: int) -> dict:
         b = spans[i][1]
         dur = b - a
         rel = [(w["start"] - a, w["end"] - a) for w in words if a <= w["start"] < b]
-        shots.append({"index": i, "frames": int(dur * fps) + 8, "words": rel,
-                      "blender": s.get("blender") or {"scene": "town", "cast": {k: {"action": "talk"} for k in list(chars)[:1]}}})
+        shots.append({"index": i, "frames": int(dur * fps) + 8, "words": rel, "blender": s["blender"]})
+        if "dog" in s["blender"].get("cast", {}) and "dog" not in chars:
+            chars["dog"] = {"kind": "dog"}
     mx = int(os.environ.get("BLENDER_MAXFRAMES", 0))  # benchmarking only
     if mx:
         for s in shots:
@@ -143,6 +144,11 @@ def render_blender(episode_path: Path, shots: str | None = None, clips_only: boo
     from ..cine import voice_track
     cfg = load_config()
     ep = json.loads(episode_path.read_text(encoding="utf-8"))
+    from .auto import auto_block
+    for i, s in enumerate(ep["shots"]):  # plain AI-format shots get a 3D block from their prompt
+        if not s.get("blender"):
+            s["blender"] = auto_block(ep, i)
+        s.pop("_auto", None)
     W, H = cfg["video"]["short_size"]
     fps = cfg["video"]["fps"]
     out_dir = ROOT / "output" / ep["id"]
@@ -152,10 +158,16 @@ def render_blender(episode_path: Path, shots: str | None = None, clips_only: boo
     t0 = time.time()
 
     print("[1/4] Narration (sets shot timing)...")
-    spans, words, total = voice_track(ep, cfg, work)
+    from ..audio import better_voice, build_mix
+    ep_v = dict(ep, voice=better_voice(dict(cfg["voice"], **ep.get("voice", {}))))
+    spans, words, total = voice_track(ep_v, cfg, work)
     spec = build_spec(ep, cfg, spans, words, total, fps)
+    (work / "blender_blocks.json").write_text(json.dumps([s["blender"] for s in ep["shots"]], indent=1), encoding="utf-8")
     want = parse_shots(shots, len(ep["shots"]))
     todo = [s for s in spec["shots"] if s["index"] in want and not (clip_dir / f"b{s['index']:02d}.mp4").exists()]
+    limit = int(os.environ.get("BLENDER_MAX_LOCAL", cfg.get("blender", {}).get("max_local_shots", 99)))
+    if not clips_only and len(todo) > limit:
+        raise RuntimeError(f"{len(todo)} Blender clips missing (limit {limit} here)")
     if todo:
         print(f"[2/4] Blender: rendering {len(todo)} shots ({spec['engine']})...", flush=True)
         spec["shots"] = todo
@@ -184,8 +196,8 @@ def render_blender(episode_path: Path, shots: str | None = None, clips_only: boo
     cmd = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error"]
     for i in range(n):
         cmd += ["-i", f"blender/b{i:02d}.mp4"]
-    cmd += ["-i", "work/voice.wav"]
-    music = pick_file(ROOT / cfg["video"]["music_dir"], AUDIO_EXT)
+    build_mix(ep, work, spans, total, cfg.get("blender", {}).get("music_level", 0.22), cfg.get("blender", {}).get("music", True))
+    cmd += ["-i", "work/mix.wav"]
     fc = []
     for i in range(n):
         a = 0.0 if i == 0 else spans[i][0]
@@ -193,15 +205,10 @@ def render_blender(episode_path: Path, shots: str | None = None, clips_only: boo
         fc.append(f"[{i}:v]scale={W}:{H},fps={fps},tpad=stop_mode=clone:stop_duration=2,trim=duration={d:.4f},setpts=PTS-STARTPTS[v{i}]")
     fc.append("".join(f"[v{i}]" for i in range(n)) + f"concat=n={n}:v=1:a=0[vc]")
     fc.append(f"[vc]ass=work/subs.ass:fontsdir={FONTS_DIR_FF}[v]")
-    if music:
-        cmd += ["-stream_loop", "-1", "-i", str(music)]
-        fc.append(f"[{n}:a]volume=1.0[a1];[{n + 1}:a]volume={cfg['video']['music_volume']}[a2];"
-                  "[a1][a2]amix=inputs=2:duration=first:dropout_transition=0[a]")
-    else:
-        fc.append(f"[{n}:a]anull[a]")
+    fc.append(f"[{n}:a]anull[a]")
     cmd += ["-filter_complex", ";".join(fc), "-map", "[v]", "-map", "[a]", "-t", f"{total:.2f}",
             "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
-            "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "video.mp4"]
+            "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", "video.mp4"]
     p = subprocess.run(cmd, cwd=out_dir, capture_output=True, text=True, errors="replace")
     if p.returncode:
         raise RuntimeError(p.stderr[-3000:])
