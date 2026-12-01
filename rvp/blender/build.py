@@ -821,17 +821,14 @@ def scene_props(sc, rigs, N):
             bsdf.inputs["Base Color"].default_value = (*lin("#7dd3fc"), 1)
             bsdf.inputs["Emission Color"].default_value = (*lin("#7dd3fc"), 1)
             bsdf.inputs["Emission Strength"].default_value = 4
-            bsdf.inputs["Alpha"].default_value = 0.55
-            try:
-                ring_m.surface_render_method = "BLENDED"
-            except Exception:
-                pass
+            # opaque + no shadows: transparent blending made these shots ~3x slower to render
             for k in range(5):
                 bpy.ops.mesh.primitive_torus_add(major_radius=0.5, minor_radius=0.022, major_segments=48, minor_segments=6,
                                                  rotation=(math.pi / 2, 0, 0))
                 rg = bpy.context.active_object
                 rg.data.materials.append(ring_m)
                 rg.parent = src.neck
+                rg.visible_shadow = False
                 for f in range(1, N + 1):
                     tt = ((f - 1) / FPS + k * 0.32) % 1.6  # ripples around the head: the face stays visible
                     sc_ = 1.7 + tt * 4.5
