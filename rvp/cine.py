@@ -65,7 +65,7 @@ def get_clips(ep, img_dir: Path, clip_dir: Path):
         move = s.get("move") or s["prompt"]
         for k, v in ep.get("characters", {}).items():
             move = move.replace("{" + k + "}", "the blocky character")
-        shots.append({"id": f"c{i:02d}", "seed": i + 1, "image": base64.b64encode(b.getvalue()).decode(),
+        shots.append({"id": f"{ep['id']}_c{i:02d}", "seed": i + 1, "image": base64.b64encode(b.getvalue()).decode(),
                       "prompt": move + ", smooth 3D cartoon animation, characters moving naturally, gentle camera motion"})
     from .kaggle_gen import generate, wait_download, _kaggle, USER, SLUG
     try:  # a job from an earlier attempt may still be running: collect it instead of starting a duplicate
@@ -73,12 +73,23 @@ def get_clips(ep, img_dir: Path, clip_dir: Path):
         if "queued" in st or "running" in st:
             print("      earlier Kaggle job still running; waiting for it", flush=True)
             wait_download(clip_dir, 200)
-            shots = [x for x in shots if not (clip_dir / f"{x['id']}.mp4").exists()]
+            _tidy_clips(ep, clip_dir)
+            shots = [x for x in shots if not (clip_dir / f"{x['id'].split('_')[-1]}.mp4").exists()]
     except Exception as e:
         print(f"      could not reuse earlier job: {str(e)[:100]}")
     for k in range(0, len(shots), 7):  # Kaggle rejects big scripts; 7 small images per job
         print(f"      clip batch {k // 7 + 1}/{(len(shots) + 6) // 7}", flush=True)
         generate({"model": "wan", "width": CW, "height": CH, "frames": CF, "shots": shots[k:k + 7]}, clip_dir, timeout_min=210)
+        _tidy_clips(ep, clip_dir)
+
+
+def _tidy_clips(ep, clip_dir: Path):
+    """Keep only this episode's clips, renamed epNNN_cXX.mp4 -> cXX.mp4."""
+    for f in list(clip_dir.glob("*.mp4")):
+        if f.name.startswith(ep["id"] + "_"):
+            f.replace(clip_dir / f.name.split("_", 1)[1])
+        elif "_" in f.name:
+            f.unlink()
 
 
 def load_clip(path: Path, W: int, H: int, dur: float | None = None, fps: int = 30) -> list:
