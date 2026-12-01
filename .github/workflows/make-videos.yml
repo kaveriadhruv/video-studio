@@ -1,7 +1,7 @@
 name: make-videos
 on:
   push:
-    paths: ["scripts/**"]
+    paths: ["scripts/**", ".github/workflows/make-videos.yml"]
   schedule:
     - cron: "*/20 * * * *"   # every 20 min: retries failed/unfinished videos automatically
   workflow_dispatch:
