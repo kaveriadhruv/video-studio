@@ -158,7 +158,7 @@ def render_cinematic(episode_path: Path) -> Path:
 
     print(f"[1/4] Images for {len(ep['shots'])} shots...")
     get_images(ep, img_dir)
-    animate = ep.get("animate", False)
+    animate = ep.get("animate", False) and cfg["video"].get("allow_ai_animation", False)
     clip_dir = out_dir / "clips"
     if animate:
         print("      animating shots on Kaggle (this takes a while)...")
