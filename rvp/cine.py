@@ -68,9 +68,9 @@ def get_clips(ep, img_dir: Path, clip_dir: Path):
         shots.append({"id": f"c{i:02d}", "seed": i + 1, "image": base64.b64encode(b.getvalue()).decode(),
                       "prompt": move + ", smooth 3D cartoon animation, characters moving naturally, gentle camera motion"})
     from .kaggle_gen import generate
-    for k in range(0, len(shots), 4):  # Kaggle rejects big scripts; 4 images per job
-        print(f"      clip batch {k // 4 + 1}/{(len(shots) + 3) // 4}", flush=True)
-        generate({"model": "wan", "width": CW, "height": CH, "frames": CF, "shots": shots[k:k + 4]}, clip_dir, timeout_min=120)
+    for k in range(0, len(shots), 7):  # Kaggle rejects big scripts; 7 small images per job
+        print(f"      clip batch {k // 7 + 1}/{(len(shots) + 6) // 7}", flush=True)
+        generate({"model": "wan", "width": CW, "height": CH, "frames": CF, "shots": shots[k:k + 7]}, clip_dir, timeout_min=210)
 
 
 def load_clip(path: Path, W: int, H: int, dur: float | None = None, fps: int = 30) -> list:
