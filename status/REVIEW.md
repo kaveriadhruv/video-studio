@@ -1,8 +1,9 @@
 # Checker review
-Checked: 2026-12-01 07:42 IST (2026-12-01 02:12 UTC)
+Checked: 2026-12-01 09:41 IST (04:11 UTC)
 
-Pipeline: Building ep004 for ~1h (run 46551393706 started 01:12 UTC; Kaggle queue/generation). Not stuck (limit 5h30m). Previous run failed after ~3h (18:49-21:43 UTC Nov 30).
+Pipeline: Idle (last run 46551393706 succeeded, 01:12–03:25 UTC, ~2h13m). Nothing left to build; no new scripts/epNNN.json.
 
-- ep004 "Everyone Got Superpowers... I Got BUBBLES": waiting (run in progress). No YouTube link.
+- ep004 "Everyone Got Superpowers... I Got BUBBLES": OK, uploaded (private, processed, 1080x1920, 46.5s) https://youtu.be/A_SRfbAQ8-4
+  - Frames: colorful blocky 3D characters, captions burned in, matches story. Minor: frames 5 (falling/blur) and 7 (colour-smear) are abstract/blurry motion shots; not black or duplicate. Acceptable.
 
-Fixed: nothing new this check (last fix: push trigger now includes workflow file, which started this run).
+Fixed: nothing this check.
