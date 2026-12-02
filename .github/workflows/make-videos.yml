@@ -3,7 +3,7 @@ on:
   push:
     paths: ["scripts/**", ".github/workflows/make-videos.yml"]
   schedule:
-    - cron: "*/20 * * * *"   # every 20 min: retries failed/unfinished videos automatically
+    - cron: "*/20 * * * *"   # every 20 min: retries failed/unfinished videos automatically (checker kicks via push when cron stalls)
   workflow_dispatch:
 concurrency:
   group: videos
