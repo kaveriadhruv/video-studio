@@ -41,8 +41,12 @@ def generate(shots: dict, out_dir: Path, timeout_min: int = 90) -> Path:
         try:
             out = _kaggle("kernels", "push", "-p", str(job)).strip()
         except RuntimeError as e:  # e.g. 400 Bad Request while both session slots are busy: wait and retry
-            out = "error: " + str(e)[-200:]
-        print(out[-120:], flush=True)
+            out = "error: " + str(e)[-600:]
+            try:
+                print("  kernel status:", _kaggle("kernels", "status", f"{USER}/{SLUG}").strip()[-120:], flush=True)
+            except RuntimeError as e2:
+                print("  kernel status failed:", str(e2)[-200:], flush=True)
+        print(out[-600:], flush=True)
         if "error" not in out.lower():
             break
         time.sleep(120)
