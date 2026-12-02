@@ -38,7 +38,10 @@ def generate(shots: dict, out_dir: Path, timeout_min: int = 90) -> Path:
         "kernel_type": "script", "is_private": True, "enable_gpu": True, "enable_internet": True,
         "dataset_sources": [], "competition_sources": [], "kernel_sources": []}))
     for attempt in range(60):  # wait for free session slot (max 2 at a time)
-        out = _kaggle("kernels", "push", "-p", str(job)).strip()
+        try:
+            out = _kaggle("kernels", "push", "-p", str(job)).strip()
+        except RuntimeError as e:  # e.g. 400 Bad Request while both session slots are busy: wait and retry
+            out = "error: " + str(e)[-200:]
         print(out[-120:], flush=True)
         if "error" not in out.lower():
             break
