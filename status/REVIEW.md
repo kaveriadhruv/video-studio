@@ -1,10 +1,10 @@
 # Checker review
-Checked: 2026-12-02 09:45 IST (04:15 UTC)
+Checked: 2026-12-02 11:42 IST (06:12 UTC)
 
-Pipeline: Idle/stalled. Last run 46785350012 (01:12 UTC) failed after exactly 2h: Kaggle push kept returning errors for all 60 retries (400). No run since; cron not firing for 3h. Retriggered via push.
+Pipeline: Building ep006 for 2h00m (run 46808220269, started 04:12 UTC; Kaggle queue/generation, "Make next video" step running). Not stuck (limit 5h30m). Previous run failed on Kaggle push 400.
 
 - ep004 "Everyone Got Superpowers... I Got BUBBLES": OK https://youtu.be/-3oaZDJlvPs
 - ep005 "I'm The WORST Singer... But It Saved Everyone": OK https://youtu.be/GpSElv9G4o0
-- ep006 "My Town's Rain Falls UP Every Friday (Why?)": PROBLEM, failed 4 runs in a row (Kaggle push 400). Likely a leftover Kaggle session/kernel blocking pushes - check kaggle.com sessions.
+- ep006 "My Town's Rain Falls UP Every Friday (Why?)": waiting (in progress)
 
-Fixed: Kaggle push errors now log full message + kernel status (to diagnose next run).
+Fixed: nothing this run.
