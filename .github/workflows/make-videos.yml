@@ -85,7 +85,9 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: shots-${{ matrix.part }}
-          path: output/*/blender/b*.mp4
+          path: |
+            output/*/blender/b*.mp4
+            output/*/blender/b*.hash
           if-no-files-found: ignore
   render:
     needs: [plan, shots]

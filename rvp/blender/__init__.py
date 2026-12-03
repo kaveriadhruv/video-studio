@@ -279,7 +279,7 @@ def render_blender(episode_path: Path, shots: str | None = None, clips_only: boo
         lab = s["blender"].get("label")
         if lab:
             a, b = (0.0 if i == 0 else spans[i][0]), spans[i][1]
-            tags = r"\an8\pos(%d,%d)\fs150\c&H0000E1FF&\3c&H00301010&\bord8\fad(150,150)" % (W // 2, int(H * 0.17))
+            tags = r"\an8\pos(%d,%d)\fs150\c&H0000E1FF&\3c&H00301010&\bord8\fad(150,150)" % (W // 2, int(H * 0.055))
             ass += f"Dialogue: 2,{_ts(a + 0.05)},{_ts(b - 0.05)},Cap,,0,0,0,,{{{tags}}}{_esc(lab.upper())}\n"
     (work / "subs.ass").write_text(ass, encoding="utf-8")
     n = len(ep["shots"])
