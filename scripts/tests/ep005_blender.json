@@ -59,7 +59,7 @@
      "blender": {"scene": "forest", "time": "night", "fog": [0.05, 0.004],
                  "cast": {"lily": {"action": "sing_loud", "mood": "happy", "hold": "mic"}},
                  "props": [{"type": "sound_waves", "from": "lily"}], "speaker": "lily",
-                 "focus": "lily", "shot": "medium", "distance": 1.3, "camera": "orbit_wide", "shake": 0.1}},
+                 "focus": "lily", "shot": "medium", "distance": 1.3, "camera": "orbit_right", "shake": 0.1}},
     {"text": "Everyone followed my voice through the fog.",
      "blender": {"scene": "forest", "time": "night", "fog": 0.012, "props": ["glow_path"],
                  "cast": {"lily": {"action": "walk", "hold": "mic", "at": [0, 3.5], "move": [0, -3.5]}},

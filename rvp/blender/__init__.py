@@ -37,7 +37,8 @@ GARMENT = {  # word -> (param, extras)
     "skirt": ("skirt", {}), "pants": ("pants", {}), "jeans": ("pants", {}), "shorts": ("pants", {}),
     "trousers": ("pants", {}), "sneakers": ("shoes", {}), "shoes": ("shoes", {}), "boots": ("shoes", {}),
     "cap": ("hat_color", {"hat": "cap"}), "helmet": ("hat_color", {"hat": "helmet"}), "glasses": ("glasses_color", {"glasses": True}),
-    "backpack": ("backpack", {}), "vest": ("vest", {}),
+    "backpack": ("backpack", {}), "vest": ("vest", {}), "afro": ("hair_color", {}), "hat": ("hat_color", {}),
+    "coat": ("shirt", {}),
 }
 
 
@@ -79,13 +80,51 @@ def parse_character(desc: str) -> dict:
                 break
         if col:
             p[param] = col
+    for words_, k, v in (("afro", "afro_puff", True), ("trench coat", "coat", None), ("chef hat", "hat", "chef_hat"),
+                         ("detective cap", "hat", "detective_cap"), ("wizard hat", "hat", "wizard_hat"), ("top hat", "hat", "tophat"),
+                         ("party hat", "hat", "party_hat"), ("cowboy hat", "hat", "cowboy_hat"), ("beanie", "hat", "beanie"),
+                         ("crown", "hat", "crown"), ("space helmet", "hat", "space_helmet"), ("sunglasses", "sunglasses", True),
+                         ("apron", "apron", "#ffffff"), ("cape", "cape", None), ("scarf", "scarf", None), ("bow tie", "bowtie", "#dc2626")):
+        if words_ in d:
+            if v is None:  # colour from the word before ("red cape"), else a sensible default
+                m = re.search(r"(\w+) " + words_, d)
+                v = COLORS.get(m.group(1)) if m else None
+                v = v or {"coat": "#c9a46a", "cape": "#dc2626", "scarf": "#ef4444"}[k]
+            p[k] = v
+    if p.get("afro_puff") and p.get("hair") == "long":
+        p["hair"] = "short"
+    for item in ("magnifying glass", "microphone", "flashlight", "wand", "book", "phone", "trophy"):
+        if item in d:
+            p["signature"] = item.replace("magnifying glass", "magnifier").replace("microphone", "mic")
     if p.pop("skirt_same", False):
         p["skirt"] = p["shirt"]
     if p.get("skirt") and "pants" not in d and "jeans" not in d:
         p["pants"] = p["skin"]
+    if "robot" in words:
+        p = {"kind": "robot", "color": next((COLORS[w] for w in words if w in COLORS and w in ("silver", "grey", "gray", "white", "blue", "red", "yellow", "green", "gold", "black")), "#cbd5e1")}
+        m = re.search(r"(\w+) (glowing )?eyes", d)
+        if m and m.group(1) in COLORS:
+            p["eyes"] = COLORS[m.group(1)]
+        return p
     if "dog" in words or "puppy" in words:
         p = {"kind": "dog", "fur": next((COLORS[w] for w in words if w in COLORS), "#c68642")}
     return p
+
+
+def resolve_blocks(ep: dict) -> dict:
+    """Every shot gets its 3D block: the structured "scene" spec (LIBRARY.md), a legacy "blender" block, or one
+    derived from the image prompt for older scripts. Block key "set" names the location."""
+    from .auto import auto_block
+    for i, s in enumerate(ep["shots"]):
+        if isinstance(s.get("scene"), dict):
+            s["blender"] = dict(s["scene"])
+        if not s.get("blender"):
+            s["blender"] = auto_block(ep, i)
+        b = s["blender"]
+        if "set" in b:
+            b["scene"] = b["set"]
+        s.pop("_auto", None)
+    return ep
 
 
 def find_blender(cfg: dict) -> str:
@@ -124,6 +163,36 @@ def build_spec(ep: dict, cfg: dict, spans, words, total, fps: int) -> dict:
             "characters": chars, "shots": shots}
 
 
+GRADES = {  # per-shot colour looks (ffmpeg), e.g. "grade": "flashback"
+    "flashback": ",colorchannelmixer=.393:.769:.189:0:.349:.686:.168:0:.272:.534:.131,vignette=PI/5",
+    "sepia": ",colorchannelmixer=.393:.769:.189:0:.349:.686:.168:0:.272:.534:.131",
+    "dream": ",gblur=sigma=1.2,eq=saturation=1.25:brightness=0.04,vignette=PI/4",
+    "warm": ",colorbalance=rs=.08:gs=.02:bs=-.06",
+    "cool": ",colorbalance=rs=-.05:bs=.08",
+    "bw": ",hue=s=0",
+}
+
+
+def add_backdrops(ep: dict, spec: dict, bdir: Path):
+    """Optional hybrid: "backdrop": "<image prompt>" paints a free AI background (HF FLUX) behind the 3D set."""
+    want = [(s["index"], ep["shots"][s["index"]]["blender"].get("backdrop")) for s in spec["shots"]]
+    want = [(i, p) for i, p in want if p]
+    if not want:
+        return
+    jobs = {"shots": [{"id": f"b{i:02d}", "seed": 7 + i, "prompt": f"{p}, colorful 3D cartoon background, no people, no text, vertical"}
+                      for i, p in want if not (bdir / f"b{i:02d}.png").exists()]}
+    try:
+        if jobs["shots"]:
+            from ..hf_gen import generate
+            generate(jobs, bdir)
+    except Exception as e:  # no quota / no token: keep the plain 3D set
+        print(f"      backdrop images skipped ({str(e)[:120]})")
+    for s in spec["shots"]:
+        f = bdir / f"b{s['index']:02d}.png"
+        if f.exists():
+            s["backdrop_image"] = str(f.resolve())
+
+
 def parse_shots(sel: str | None, n: int) -> list[int]:
     if not sel:
         return list(range(n))
@@ -144,11 +213,7 @@ def render_blender(episode_path: Path, shots: str | None = None, clips_only: boo
     from ..cine import voice_track
     cfg = load_config()
     ep = json.loads(episode_path.read_text(encoding="utf-8"))
-    from .auto import auto_block
-    for i, s in enumerate(ep["shots"]):  # plain AI-format shots get a 3D block from their prompt
-        if not s.get("blender"):
-            s["blender"] = auto_block(ep, i)
-        s.pop("_auto", None)
+    resolve_blocks(ep)
     W, H = cfg["video"]["short_size"]
     fps = cfg["video"]["fps"]
     out_dir = ROOT / "output" / ep["id"]
@@ -162,9 +227,25 @@ def render_blender(episode_path: Path, shots: str | None = None, clips_only: boo
     ep_v = dict(ep, voice=better_voice(dict(cfg["voice"], **ep.get("voice", {}))))
     spans, words, total = voice_track(ep_v, cfg, work)
     spec = build_spec(ep, cfg, spans, words, total, fps)
+    add_backdrops(ep, spec, out_dir / "backdrops")
     (work / "blender_blocks.json").write_text(json.dumps([s["blender"] for s in ep["shots"]], indent=1), encoding="utf-8")
     want = parse_shots(shots, len(ep["shots"]))
-    todo = [s for s in spec["shots"] if s["index"] in want and not (clip_dir / f"b{s['index']:02d}.mp4").exists()]
+    import hashlib
+    code = (HERE / "build.py").read_bytes() + (HERE / "library.py").read_bytes()
+    for s in spec["shots"]:  # a clip is reused only while its shot, characters and the builder code are unchanged
+        stable = {k: v for k, v in s.items() if k not in ("frames", "words", "hash")}  # narration timing may jitter
+        key_ = json.dumps([stable, spec["characters"], spec["size"], spec["engine"], spec["samples"]], sort_keys=True).encode()
+        s["hash"] = hashlib.sha1(code + key_).hexdigest()[:16] + f" {s['frames']}"
+
+    def fresh(s):
+        mp4, h = clip_dir / f"b{s['index']:02d}.mp4", clip_dir / f"b{s['index']:02d}.hash"
+        if not mp4.exists():
+            return False
+        if not h.exists():  # clip from before content hashing: rebuild to be safe
+            return False
+        old = h.read_text().split()
+        return old[0] == s["hash"].split()[0] and int(old[1]) >= s["frames"] - 6  # same shot, long enough
+    todo = [s for s in spec["shots"] if s["index"] in want and not fresh(s)]
     limit = int(os.environ.get("BLENDER_MAX_LOCAL", cfg.get("blender", {}).get("max_local_shots", 99)))
     if not clips_only and len(todo) > limit:
         raise RuntimeError(f"{len(todo)} Blender clips missing (limit {limit} here)")
@@ -191,7 +272,16 @@ def render_blender(episode_path: Path, shots: str | None = None, clips_only: boo
     print("[3/4] Captions + mux...")
     cap = dict(cfg)
     cap["subtitles"] = dict(cfg["subtitles"], words_per_chunk=1, size_short=110)
-    (work / "subs.ass").write_text(build_ass(words, (W, H), cap, True, None, margin_frac=0.30), encoding="utf-8")
+    cut_times = [spans[i][0] for i in range(1, len(ep["shots"]))]
+    ass = build_ass(words, (W, H), cap, True, None, margin_frac=0.30, cuts=cut_times)
+    from ..core import _esc, _ts
+    for i, s in enumerate(ep["shots"]):  # on-screen labels ("MIDNIGHT", "FLASHBACK", ...) at the top of the frame
+        lab = s["blender"].get("label")
+        if lab:
+            a, b = (0.0 if i == 0 else spans[i][0]), spans[i][1]
+            tags = r"\an8\pos(%d,%d)\fs150\c&H0000E1FF&\3c&H00301010&\bord8\fad(150,150)" % (W // 2, int(H * 0.055))
+            ass += f"Dialogue: 2,{_ts(a + 0.05)},{_ts(b - 0.05)},Cap,,0,0,0,,{{{tags}}}{_esc(lab.upper())}\n"
+    (work / "subs.ass").write_text(ass, encoding="utf-8")
     n = len(ep["shots"])
     cmd = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error"]
     for i in range(n):
@@ -199,10 +289,12 @@ def render_blender(episode_path: Path, shots: str | None = None, clips_only: boo
     build_mix(ep, work, spans, total, cfg.get("blender", {}).get("music_level", 0.22), cfg.get("blender", {}).get("music", True))
     cmd += ["-i", "work/mix.wav"]
     fc = []
+    # frame-exact cuts: shot i covers frames [round(start_i*fps), round(start_i+1*fps)), so cuts never drift
+    edges = [0] + [round(spans[i][0] * fps) for i in range(1, n)] + [round(total * fps) + 1]
     for i in range(n):
-        a = 0.0 if i == 0 else spans[i][0]
-        d = spans[i][1] - a
-        fc.append(f"[{i}:v]scale={W}:{H},fps={fps},tpad=stop_mode=clone:stop_duration=2,trim=duration={d:.4f},setpts=PTS-STARTPTS[v{i}]")
+        nf = edges[i + 1] - edges[i]
+        grade = GRADES.get(ep["shots"][i]["blender"].get("grade", ""), "")
+        fc.append(f"[{i}:v]scale={W}:{H},fps={fps},tpad=stop_mode=clone:stop_duration=2,trim=end_frame={nf},setpts=PTS-STARTPTS{grade}[v{i}]")
     fc.append("".join(f"[v{i}]" for i in range(n)) + f"concat=n={n}:v=1:a=0[vc]")
     fc.append(f"[vc]ass=work/subs.ass:fontsdir={FONTS_DIR_FF}[v]")
     fc.append(f"[{n}:a]anull[a]")
@@ -213,7 +305,7 @@ def render_blender(episode_path: Path, shots: str | None = None, clips_only: boo
     if p.returncode:
         raise RuntimeError(p.stderr[-3000:])
 
-    cuts = [spans[i][0] for i in range(1, n)]
+    cuts = [edges[i] / fps for i in range(1, n)]
     (work / "cuts.json").write_text(json.dumps(cuts), encoding="utf-8")
     from .review import review
     rv = review(out_dir / "video.mp4", cuts, fps, out_dir / "review")

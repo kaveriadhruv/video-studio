@@ -72,7 +72,10 @@ jobs:
       - name: Render shots
         env:
           BLENDER_BIN: /home/runner/blender/blender
-        run: xvfb-run -a -s "-screen 0 1280x720x24" python studio.py blender "${{ needs.plan.outputs.script }}" --shots ${{ matrix.part }}/$PARTS --clips-only
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}   # only for optional AI backdrops ("backdrop" in a scene)
+        run: |
+          mkdir -p credentials && printf %s "$HF_TOKEN" > credentials/hf_token.txt
+          xvfb-run -a -s "-screen 0 1280x720x24" python studio.py blender "${{ needs.plan.outputs.script }}" --shots ${{ matrix.part }}/$PARTS --clips-only
       - name: Keep finished shots
         if: always()
         uses: actions/cache/save@v4
@@ -82,7 +85,9 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: shots-${{ matrix.part }}
-          path: output/*/blender/b*.mp4
+          path: |
+            output/*/blender/b*.mp4
+            output/*/blender/b*.hash
           if-no-files-found: ignore
   render:
     needs: [plan, shots]

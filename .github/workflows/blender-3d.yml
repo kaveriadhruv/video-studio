@@ -6,7 +6,7 @@ on:
     inputs:
       script:
         description: "episode script"
-        default: "scripts/tests/ep005_blender.json"
+        default: "scripts/tests/ep007_blender.json"
       engine:
         description: "eevee | cycles | workbench"
         default: "eevee"
@@ -14,7 +14,7 @@ on:
     branches: ["claude/blender-3d-*"]
     paths: ["rvp/blender/**", "scripts/*_blender.json", ".github/workflows/blender-3d.yml"]
 env:
-  SCRIPT: ${{ inputs.script || 'scripts/tests/ep005_blender.json' }}
+  SCRIPT: ${{ inputs.script || 'scripts/tests/ep007_blender.json' }}
   BLENDER_ENGINE: ${{ inputs.engine || 'eevee' }}
   BLENDER_VER: "4.5.17"
   PARTS: 20
@@ -47,12 +47,28 @@ jobs:
           fi
           echo "BLENDER_BIN=$HOME/blender/blender" >> $GITHUB_ENV
           pip install -q -r requirements.txt
+      - name: Episode id
+        run: echo "EP_ID=$(python -c "import json,sys;print(json.load(open(sys.argv[1]))['id'])" "$SCRIPT")" >> $GITHUB_ENV
+      - name: Restore unchanged shots
+        uses: actions/cache/restore@v4
+        with:
+          path: output/${{ env.EP_ID }}/blender
+          key: b3d-${{ env.EP_ID }}-${{ matrix.part }}-${{ github.run_id }}
+          restore-keys: b3d-${{ env.EP_ID }}-${{ matrix.part }}-
       - name: Render shots (part ${{ matrix.part }})
         run: xvfb-run -a -s "-screen 0 1280x720x24" python studio.py blender "$SCRIPT" --shots ${{ matrix.part }}/$PARTS --clips-only
+      - name: Keep shots for next run (only changed shots re-render)
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: output/${{ env.EP_ID }}/blender
+          key: b3d-${{ env.EP_ID }}-${{ matrix.part }}-${{ github.run_id }}
       - uses: actions/upload-artifact@v4
         with:
           name: clips-${{ matrix.part }}
-          path: output/*/blender/b*.mp4
+          path: |
+            output/*/blender/b*.mp4
+            output/*/blender/b*.hash
           if-no-files-found: ignore
   assemble:
     needs: shots

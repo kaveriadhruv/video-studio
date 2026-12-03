@@ -10,6 +10,23 @@ def _has(text, *words):
 
 
 SCENES = [  # first match wins
+    ("spaceship", ("spaceship", "space ship", "cockpit", "starship")),
+    ("space", ("outer space", "in space", "moon surface", "on the moon", "planet", "asteroid", "galaxy")),
+    ("sky", ("above the clouds", "in the sky", "on a cloud", "floating island", "sky high")),
+    ("castle", ("castle", "throne", "palace", "king's hall", "queen's hall", "dungeon")),
+    ("hospital", ("hospital", "doctor's office", "clinic", "nurse")),
+    ("lab", ("laboratory", "\\blab\\b", "science room", "experiment", "inventor")),
+    ("library", ("library", "bookshelves", "books everywhere")),
+    ("bakery", ("bakery", "bake shop", "pastry shop", "cookie shop", "display case", "shop counter", "store counter", "shop\\b")),
+    ("kitchen", ("kitchen", "stove", "fridge", "cooking")),
+    ("living_room", ("living room", "sofa", "couch", "lounge", "tv room")),
+    ("classroom", ("classroom", "blackboard", "chalkboard", "class presentation")),
+    ("beach", ("beach", "sand castle", "ocean", "seaside", "waves")),
+    ("desert", ("desert", "cactus", "dunes", "sahara")),
+    ("snow", ("snow", "winter", "snowman", "ice", "frozen", "blizzard")),
+    ("rooftop", ("rooftop", "roof top", "on the roof", "skyline")),
+    ("park", ("park\\b", "playground", "swing", "picnic", "pond")),
+    ("street", ("doorstep", "front door", "neighbo", "street", "sidewalk")),
     ("stage", ("stage", "concert", "talent show", "auditorium", "microphone", "spotlight", "trophy", "award")),
     ("bus", ("school bus", "bus")),
     ("fair", ("fair", "carnival", "amusement", "ferris", "festival")),
@@ -24,6 +41,26 @@ ACTIONS = [
     ("sing_loud", ("sing\\w* (extremely |very )?loud", "shout", "scream", "yell", "roar")),
     ("sing", ("sing", "song", "microphone")),
     ("hug", ("hug", "embrac")),
+    ("sleepwalk", ("sleepwalk", "sleep-walk", "eyes closed", "arms stretched out")),
+    ("sleep", ("asleep", "sleeping", "snoring", "nap")),
+    ("sneak", ("sneak", "tiptoe", "creep")),
+    ("peek", ("peek", "peeking", "hiding behind", "hid behind", "crouch")),
+    ("gasp", ("gasp", "shocked", "jaw drop")),
+    ("think", ("question mark", "thinking", "puzzled", "scratching", "wondering")),
+    ("laugh", ("laugh", "giggl")),
+    ("dance", ("danc",)),
+    ("float", ("float", "flying", "fly", "levitat", "drift")),
+    ("fall", ("fall", "falling", "trip", "slip")),
+    ("sit", ("sitting", "sits", "seated")),
+    ("carry", ("carry", "carrying", "holding a tray", "holding a box")),
+    ("push", ("push", "pushing")),
+    ("stir", ("stir", "mixing")),
+    ("sprinkle", ("sprinkl", "pouring", "scatter")),
+    ("place", ("placing", "puts down", "putting down", "leaves a")),
+    ("eat", ("eating", "munch", "bite")),
+    ("cry", ("cry", "crying", "tears", "sob")),
+    ("thumbs_up", ("thumbs up",)),
+    ("explain", ("explain", "telling", "talking to")),
     ("cheer", ("cheer", "celebrat", "jump\\w* for joy", "trophy", "confetti", "victory", "win")),
     ("jump", ("jump", "leap", "bounce", "hop")),
     ("run", ("run", "running", "chase", "racing", "sprint", "flee", "rush")),
@@ -41,7 +78,25 @@ MOODS = [("scared", ("scared", "afraid", "terrif", "worried", "nervous", "panic"
          ("surprised", ("surpris", "shock", "amaz", "gasp", "wow")), ("determined", ("determin", "brave", "serious", "angry")),
          ("proud", ("proud", "trophy", "hero", "win", "smil\\w* proudly"))]
 HOLD = [("mic", ("microphone", "\\bmic\\b")), ("phone", ("phone",)), ("flashlight", ("flashlight", "torch")),
-        ("trophy", ("trophy", "award", "medal")), ("sign", ("sign\\b",))]
+        ("trophy", ("trophy", "award", "medal")), ("sign", ("holding a sign", "sign that says")), ("magnifier", ("magnifying",)),
+        ("key", ("\\bkey\\b",)), ("wand", ("wand",)), ("tray_cookies", ("tray of cookies", "cookie tray", "tray")),
+        ("cookie", ("a cookie", "single cookie")), ("book", ("book",)), ("gift", ("gift", "present")), ("broom", ("broom",)),
+        ("flour_bag", ("bag of flour", "flour bag", "from a bag")), ("mixing_bowl", ("bowl",)), ("cake", ("cake",)),
+        ("umbrella", ("umbrella",)), ("potion", ("potion",)), ("map", ("map\\b",)), ("camera", ("camera",))]
+SCENE_PROPS = [  # words in a prompt -> props placed in the scene
+    ("cookie_jar", ("cookie jar",)), ("cookie_pile", ("pile of cookies", "cookies tumbling", "cookies everywhere")),
+    ("cookies_plate", ("cookie plate", "plate of cookies")), ("clock", ("clock",)), ("oven", ("oven",)),
+    ("flour_floor", ("flour on the floor", "flour across", "flour all over", "in the flour", "floury")),
+    ("footprints", ("footprint",)), ("tracks", ("wheel track", "tracks")), ("door", ("door",)), ("table", ("table",)),
+    ("bed", ("\\bbed\\b",)), ("cat", ("\\bcat\\b", "kitten")), ("rocket", ("rocket",)), ("ufo", ("ufo", "flying saucer")),
+    ("treasure_chest", ("treasure",)), ("portal", ("portal",)), ("crystal", ("crystal",)), ("ghost", ("ghost",)),
+    ("balloons", ("balloon",)), ("gift", ("gifts", "presents")), ("cake", ("birthday cake",)), ("car", ("\\bcar\\b",)),
+    ("bike", ("bike", "bicycle")), ("boat", ("boat",)), ("snowman", ("snowman",)), ("tree", ("\\btree\\b",)),
+    ("thank_you_note", ("thank-you", "thank you card", "note")), ("doorstep", ("doorstep",)), ("cookie_cart", ("cart",)),
+    ("telescope", ("telescope",)), ("rainbow", ("rainbow",)), ("star", ("wishing star", "shooting star")),
+    ("sparkles", ("sparkl", "magic dust", "glitter")), ("flour_cloud", ("flour puff", "cloud of flour")),
+    ("lock_icon", ("lock icon", "padlock")), ("robot", ("robot",)), ("planet", ("planet",)), ("moon", ("moon\\b",)),
+]
 CAMERA = {"zoom_in": "dolly_in", "zoom_out": "dolly_out", "pan_left": "orbit_left", "pan_right": "orbit_right",
           "pan_up": "crane_up", "pan_down": "crane_down"}
 GROUP = ("kids", "children", "students", "class", "group", "friends", "crowd", "everyone", "team", "classmates", "people",
@@ -97,6 +152,15 @@ def auto_block(ep: dict, i: int) -> dict:
             a["move"] = [0, -3.0] if action == "walk" else [0, -5.0]
             a["at"] = [a.get("at", [0, 0])[0], 3.0]
         cast[k] = a
+    m = re.search(r"speech bubble (?:saying |that says )?['\"]?([A-Za-z !?,.']{3,40}?)['\"]?(?:,|$| while| and )", prompt)
+    if m and keys:  # who speaks: the character named right before "speech bubble", else the first one
+        who = next((k for k in keys if prompt.find("{" + k + "}") < m.start()), keys[0])
+        cast[who]["say"] = m.group(1).strip().upper()
+    for k in keys:  # robots don't walk on legs
+        if "robot" in ep.get("characters", {}).get(k, "").lower() and cast[k]["action"] in ("sneak", "walk", "run", "gasp", "sing", "brave", "scared", "sprinkle", "peek"):
+            cast[k]["action"] = "idle"
+        if "robot" in ep.get("characters", {}).get(k, "").lower() and _has(p, "belly door open", "opening its belly", "opening his belly"):
+            cast[k]["action"] = "place_in_belly" if _has(p, "placing", "putting") else "open_belly"
     if action == "hug" and n == 1:
         cast[keys[0]]["face"] = "back"
     if _has(p, "dog", "puppy") and "dog" not in cast:
@@ -141,6 +205,22 @@ def auto_block(ep: dict, i: int) -> dict:
         props.append("campfire")
     if b.get("time") == "night" and scene in ("camp", "town", "forest"):
         props.append("stars")
+    xs = [-2.6, 2.6, -1.4, 1.4, 0.0]
+    for nm, ws in SCENE_PROPS:
+        if _has(p, *ws) and nm not in keys and len(props) < 5 and not (nm == "robot" and any("robot" in (ep["characters"].get(k, "")) for k in keys)):
+            if any((a or {}).get("hold") == nm for a in cast.values()):
+                continue
+            k = len(props)
+            pr = {"type": nm, "at": [xs[k % 5], 1.6]}
+            if nm == "clock":
+                pr.update(at=[0, 4.3], z=3.6, time="12:00" if _has(p, "twelve", "midnight", "12") else "9:00")
+            elif nm in ("footprints", "tracks"):
+                pr.update(at=[1.5, -1.0], to=[-1.5, 3.0])
+            elif nm in ("flour_floor",):
+                pr.update(at=[0, 0.8], size=2.5)
+            elif nm == "cookie_pile":
+                pr.update(at=[0, -0.4])
+            props.append(pr)
     if props:
         b["props"] = props
     if hold == "sign":

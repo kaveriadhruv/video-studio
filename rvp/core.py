@@ -90,7 +90,8 @@ def _esc(s: str) -> str:
 
 
 def build_ass(words: list[dict], size: tuple[int, int], cfg: dict, short: bool, hook: str | None,
-              margin_frac: float | None = None) -> str:
+              margin_frac: float | None = None, cuts: list[float] | None = None) -> str:
+    """cuts: shot-change times; a caption never stays on screen past the next cut (Blender episodes)."""
     sub = cfg["subtitles"]
     w, h = size
     fs = sub["size_short"] if short else sub["size_long"]
@@ -114,6 +115,10 @@ def build_ass(words: list[dict], size: tuple[int, int], cfg: dict, short: bool, 
         for wi, word in enumerate(chunk):
             start = word["start"]
             end = chunk[wi + 1]["start"] if wi + 1 < len(chunk) else chunk_end
+            if cuts:
+                nxt = [c for c in cuts if c > start + 0.05]
+                if nxt:
+                    end = min(end, max(word["end"], nxt[0] - 0.02))
             parts = []
             for k, other in enumerate(chunk):
                 t = _esc(other["text"].upper())
