@@ -5,6 +5,14 @@ Claude produces this channel's videos: writes episodes, renders, uploads (privat
 ## Rules
 - NEVER mention the name of the game platform this art style resembles (or its currency) in titles, narration, captions, tags or descriptions. Visual style is generic "blocky online game avatar".
 - 50–90 s vertical 9:16 (1080x1920), 16–26 shots, ~140–240 words. Simple, clear, original story (don't copy reference/ videos), hooky first line, satisfying ending + a question for viewers.
+- STORY CLARITY (most important; the user rejected a confusing script). A viewer must understand the whole story from the narration alone, on one watch:
+  - One main character, one goal, one problem. At most 2 other named characters. Introduce the hero by name in shot 1–2.
+  - Clear three-act shape: setup (problem stated plainly by shot 3) → attempts/escalation → twist/solution → ending. Every line follows from the previous one (cause → effect). No time jumps or scene changes without saying so ("That night...", "Next morning...").
+  - Every line is a concrete, visible action or a plain fact. No vague or teasing lines ("Something big was happening!"), no unexplained hints, no inside jokes.
+  - The twist must be set up earlier and explained in one plain sentence when revealed; the ending must clearly answer the opening question (e.g. where did the cookies go, and why).
+  - Simple words (age 10), max ~12 words per line, no tongue-twisters. Each line must make sense out loud.
+  - Each shot's prompt must show exactly what its line says (the same objects, place and action), so picture and words match.
+  - Before saving: re-read the narration alone as a first-time 10-year-old viewer. If any line raises "wait, why?/who?/what?", rewrite it. Cut lines that don't move the story.
 - ROTATE GENRES (never the same genre two days in a row; check the [genre] tags in stories.md): hero/underdog, comedy twist, "what if" world (strange rule of a town/world), mystery with a twist, wholesome friendship/family, mild spooky (teen-safe, no gore), sci-fi/fantasy adventure, lesson/moral. Keep it teen-friendly: no violence, romance or swearing.
 - Show the user the script (plain summary) and get approval before generating (interactive sessions only; the daily cloud agent publishes directly, videos upload as private for review).
 - NO REPEATS: before writing, read stories.md and every scripts/*.json. The new story's premise, superpower/gimmick, twist and title must be clearly different from all of them. Vary setting, characters, names and voice too. Append a one-line summary of each new story to stories.md.
