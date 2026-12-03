@@ -14,4 +14,9 @@
   Episodes already started on the AI pipeline keep using it.
 - Branch pushes run a dry-run test (scripts/tests/ep005_auto.json): never uploads, never records status.
 
-**In progress**: cloud dry run of the daily pipeline + final ep005_blender render with all fixes.
+- Merged into main (f35b97a); ep007 was the first daily Blender video.
+- Since then on this branch: rings face the camera behind the head (no edge-on rings over faces), pop-only glitch
+  detector, captions never cross a cut, lens-blocking set pieces hidden, frame-exact cuts (ep007's "jumps" were real
+  cuts drifting ~1 frame per shot, also nudging video vs narration).
+
+**In progress**: dry run of this branch + final ep005_blender video.
