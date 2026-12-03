@@ -130,9 +130,38 @@ def pick_file(folder: Path, exts: set[str]) -> Path | None:
     return random.choice(files) if files else None
 
 
+def uses_blender(ep: dict, cfg: dict | None = None) -> bool:
+    """Blender is the default for "shots" episodes (video.renderer); "renderer": "ai" opts out; a failed
+    Blender attempt (status/<id>.json blender_failed) switches that episode to the AI pipeline for good."""
+    cfg = cfg or load_config()
+    if (ep.get("renderer") or cfg["video"].get("renderer", "ai")) != "blender":
+        return False
+    stf = ROOT / "status" / f"{ep['id']}.json"
+    st = json.loads(stf.read_text()) if stf.exists() else {}
+    # episodes already started on the AI pipeline before the switch keep going there
+    return not (st.get("blender_failed") or (st.get("first_attempt") and st.get("renderer") != "blender"))
+
+
 def render(episode_path: Path, force_placeholder: bool = False) -> Path:
     cfg = load_config()
     ep = json.loads(episode_path.read_text(encoding="utf-8"))
+    if "shots" in ep and uses_blender(ep, cfg):
+        stf = ROOT / "status" / f"{ep['id']}.json"
+        try:
+            from .blender import render_blender
+            return render_blender(episode_path)
+        except Exception as e:  # 3D render failed: retry on the next runs (finished shots are cached), then AI images
+            st = json.loads(stf.read_text()) if stf.exists() else {}
+            st["blender_failures"] = st.get("blender_failures", 0) + 1
+            st["blender_error"] = str(e)[-300:]
+            give_up = st["blender_failures"] >= cfg.get("blender", {}).get("max_attempts", 3)
+            if give_up:
+                st["blender_failed"] = True
+            stf.parent.mkdir(exist_ok=True)
+            stf.write_text(json.dumps(st, indent=2))
+            if not give_up:
+                raise RuntimeError(f"Blender render failed (attempt {st['blender_failures']}), will retry: {str(e)[-300:]}")
+            print(f"Blender failed {st['blender_failures']} times ({str(e)[-200:]}); falling back to AI images")
     if "shots" in ep:
         from .cine import render_cinematic
         return render_cinematic(episode_path)

@@ -18,6 +18,7 @@ video:
   allow_ai_animation: true   # Wan 2.2 on Kaggle (free); faces stay intact
   animate_deadline_hours: 10  # keep retrying full animation this long before falling back
   depth_parallax: true       # 2.5D depth motion (no morphing)
+  renderer: blender          # 3D Blender renderer for "shots" episodes ("renderer": "ai" in a script opts out; AI images are the fallback)
   short_size: [1080, 1920]   # vertical, for Shorts
   long_size: [1920, 1080]    # horizontal, for normal videos
   music_volume: 0.12         # background music level under narration (0 = off)
@@ -38,3 +39,11 @@ upload:
   made_for_kids: false
   client_secret: "credentials/client_secret.json"
   token: "credentials/token.json"
+
+# 3D Blender renderer settings (default renderer, see video.renderer and README).
+blender:
+  engine: eevee      # eevee | cycles | workbench
+  samples: 10        # 8-10 looks the same as 24 after encoding; ~18 s/frame on a free runner
+  raytracing: false
+  max_local_shots: 99  # cloud sets BLENDER_MAX_LOCAL: more missing clips than this = use the AI fallback
+  max_attempts: 3      # failed Blender runs before an episode falls back to the AI pipeline
