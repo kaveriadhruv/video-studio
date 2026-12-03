@@ -191,7 +191,8 @@ def render_blender(episode_path: Path, shots: str | None = None, clips_only: boo
     print("[3/4] Captions + mux...")
     cap = dict(cfg)
     cap["subtitles"] = dict(cfg["subtitles"], words_per_chunk=1, size_short=110)
-    (work / "subs.ass").write_text(build_ass(words, (W, H), cap, True, None, margin_frac=0.30), encoding="utf-8")
+    cut_times = [spans[i][0] for i in range(1, len(ep["shots"]))]
+    (work / "subs.ass").write_text(build_ass(words, (W, H), cap, True, None, margin_frac=0.30, cuts=cut_times), encoding="utf-8")
     n = len(ep["shots"])
     cmd = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error"]
     for i in range(n):

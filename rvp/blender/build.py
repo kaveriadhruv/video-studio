@@ -84,6 +84,9 @@ def clear_camera_view(pad=0.45):
             if ob["grp"] in hide:
                 continue
             inside = all(lo[i] - pad <= cam[i] <= hi[i] + pad for i in range(3))
+            # big blurry blobs right in front of the lens also go (anything within 1.6 m of the camera)
+            near = hi[2] > 0.6 and sum((max(lo[i] - cam[i], 0, cam[i] - hi[i])) ** 2 for i in range(3)) ** 0.5 < 1.6  # floors stay
+            inside = inside or near
             if inside or _seg_hits_box(cam, tgt, lo, hi):
                 hide.add(ob["grp"])
     for ob in SET["objs"]:
@@ -662,7 +665,7 @@ def set_scene(sc, rng):
         for k in range(-12, 13):
             cyl("curtain", 0.45, 9, (k * 0.55, 6 + 0.15 * (k % 2), 4.5), mat("#b3122b" if k % 2 else "#9c0f24", 0.7), seg=10)
         box("valance", (14, 0.5, 1.2), (0, 5.6, 8.2), mat("#7f0d1e", 0.7), bevel=0.1)
-        text("banner", sc.get("banner", "SCHOOL SHOW"), 0.75, (0, 5.3, 6.7), mat("#facc15", 0.3, emit=1.2))
+        text("banner", sc.get("banner", "SCHOOL SHOW"), 0.75, (0, 5.3, 5.7 if sc.get("banner") else 6.7), mat("#facc15", 0.3, emit=1.2))
         for x in (-5.5, 5.5):
             box("speaker", (1.2, 1.0, 2.0), (x, 3.5, 1.0), mat("#1f2937", 0.5), bevel=0.06)
     elif name == "school":
