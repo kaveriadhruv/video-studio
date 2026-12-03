@@ -1,0 +1,792 @@
+{
+  "id": "ep008",
+  "title": "The Ghost That Dragged Us Out At 3 AM",
+  "description": "A ghost kept waking Ruby and her dad every night in their new old house. When the storm came, they finally found out why. Would you have trusted the ghost? Tell me below!",
+  "tags": [
+    "spooky story",
+    "ghost story",
+    "animated story",
+    "3d animation",
+    "storytime",
+    "mystery"
+  ],
+  "thumbnail_text": "The ghost saved us!",
+  "thumb_shot": 14,
+  "animate": true,
+  "voice": {
+    "name": "en-US-AndrewNeural",
+    "rate": "+4%"
+  },
+  "style": "3D render, blocky online game avatar style, cubic toy-like characters with simple cartoon faces, vibrant colors, cinematic lighting, high detail, vertical composition, bright and colorful",
+  "characters": {
+    "ruby": "a blocky avatar girl named Ruby with a red ponytail, light purple pajamas hoodie and a brave smile",
+    "dad": "a blocky avatar dad with a short brown beard, round glasses, a blue striped pajama hoodie and a sleepy smile",
+    "pip": "a friendly glowing white blocky ghost named Pip with a square sheet body, big kind black eyes and a tiny smile"
+  },
+  "shots": [
+    {
+      "text": "A ghost dragged us out of bed at 3 AM!",
+      "prompt": "{ruby} and Dad in pajamas running through a dark bedroom door while a glowing white {pip} points the way",
+      "motion": "zoom_in",
+      "scene": {
+        "set": "bedroom",
+        "time": "night",
+        "label": "Ghost woke us at 3 AM 👻",
+        "props": [
+          {
+            "type": "ghost",
+            "at": [
+              1.3,
+              1.0
+            ],
+            "z": 0.5
+          }
+        ],
+        "cast": {
+          "ruby": {
+            "action": "run",
+            "mood": "scared",
+            "at": [
+              -0.8,
+              0.6
+            ],
+            "face": 20
+          },
+          "dad": {
+            "action": "run",
+            "mood": "scared",
+            "at": [
+              0.2,
+              0.2
+            ],
+            "face": 20
+          }
+        },
+        "shot": "medium",
+        "camera": "dolly_in",
+        "shake": 0.1
+      },
+      "shake": true
+    },
+    {
+      "text": "I'm Ruby. It started when Dad and I moved into an old house.",
+      "prompt": "{ruby} and {dad} carrying boxes in front of an old creaky house on a sunny street",
+      "motion": "pan_right",
+      "scene": {
+        "set": "street",
+        "time": "day",
+        "label": "Moving day",
+        "props": [
+          {
+            "type": "house",
+            "at": [
+              0,
+              3.5
+            ]
+          }
+        ],
+        "cast": {
+          "ruby": {
+            "action": "carry",
+            "mood": "happy",
+            "at": [
+              -0.8,
+              0.8
+            ],
+            "face": 20,
+            "hold": "crate"
+          },
+          "dad": {
+            "action": "wave",
+            "mood": "happy",
+            "at": [
+              0.9,
+              0.8
+            ],
+            "face": -20
+          }
+        },
+        "shot": "medium",
+        "camera": "pan_right"
+      }
+    },
+    {
+      "text": "On night one, the lights flickered and a ghost appeared.",
+      "prompt": "{pip} floating in a dark bedroom as the lamp flickers, {ruby} watching wide eyed from bed",
+      "motion": "zoom_in",
+      "scene": {
+        "set": "bedroom",
+        "time": "night",
+        "label": "Night one",
+        "props": [
+          {
+            "type": "ghost",
+            "at": [
+              1.3,
+              1.0
+            ],
+            "z": 0.5
+          },
+          {
+            "type": "lamp",
+            "at": [
+              -2,
+              3.5
+            ]
+          },
+          {
+            "type": "bed",
+            "at": [
+              -1,
+              2
+            ]
+          }
+        ],
+        "cast": {
+          "ruby": {
+            "action": "gasp",
+            "mood": "surprised",
+            "at": [
+              -1,
+              1.2
+            ],
+            "face": 40
+          }
+        },
+        "shot": "medium",
+        "camera": "dolly_in"
+      }
+    },
+    {
+      "text": "He pointed up at our ceiling, then faded away.",
+      "prompt": "{pip} pointing at the bedroom ceiling and fading away, {ruby} looking up",
+      "motion": "zoom_out",
+      "scene": {
+        "set": "bedroom",
+        "time": "night",
+        "props": [
+          {
+            "type": "ghost",
+            "at": [
+              1.3,
+              1.0
+            ],
+            "z": 0.5
+          }
+        ],
+        "cast": {
+          "ruby": {
+            "action": "look_up",
+            "mood": "confused",
+            "at": [
+              -0.8,
+              1.0
+            ],
+            "face": 0
+          }
+        },
+        "target": [
+          1.3,
+          1.0
+        ],
+        "shot": "medium",
+        "camera": "crane_up"
+      }
+    },
+    {
+      "text": "Dad said, Ghosts aren't real. Go to sleep.",
+      "prompt": "{dad} shrugging in pajamas next to the bed while {ruby} sits up unsure",
+      "motion": "pan_left",
+      "scene": {
+        "set": "bedroom",
+        "time": "night",
+        "props": [
+          {
+            "type": "bed",
+            "at": [
+              -1.2,
+              2.2
+            ]
+          }
+        ],
+        "cast": {
+          "ruby": {
+            "action": "sit",
+            "mood": "confused",
+            "at": [
+              -1.2,
+              1.2
+            ],
+            "face": 20
+          },
+          "dad": {
+            "action": "shrug",
+            "mood": "sleepy",
+            "at": [
+              0.8,
+              1.0
+            ],
+            "face": -30,
+            "say": "Go to sleep"
+          }
+        },
+        "shot": "medium",
+        "camera": "static"
+      }
+    },
+    {
+      "text": "Night two, the ghost yanked the blankets off our beds.",
+      "prompt": "{pip} pulling a blanket off the bed as {ruby} grabs it in shock, night bedroom",
+      "motion": "zoom_in",
+      "scene": {
+        "set": "bedroom",
+        "time": "night",
+        "label": "Night two",
+        "props": [
+          {
+            "type": "ghost",
+            "at": [
+              1.3,
+              1.0
+            ],
+            "z": 0.5
+          },
+          {
+            "type": "bed",
+            "at": [
+              -1,
+              2
+            ]
+          }
+        ],
+        "cast": {
+          "ruby": {
+            "action": "scared",
+            "mood": "surprised",
+            "at": [
+              -1.4,
+              1.0
+            ],
+            "face": 30
+          }
+        },
+        "shot": "medium",
+        "camera": "orbit_left",
+        "shake": 0.08
+      },
+      "shake": true
+    },
+    {
+      "text": "Dad groaned, Ignore him. He's just a silly ghost.",
+      "prompt": "{dad} rubbing his tired eyes in the morning kitchen holding a coffee",
+      "motion": "pan_right",
+      "scene": {
+        "set": "kitchen",
+        "time": "sunrise",
+        "label": "Next morning",
+        "cast": {
+          "dad": {
+            "action": "scratch_head",
+            "mood": "sleepy",
+            "at": [
+              0.4,
+              1.0
+            ],
+            "face": -10,
+            "say": "Silly ghost"
+          },
+          "ruby": {
+            "action": "idle",
+            "mood": "confused",
+            "at": [
+              -1.0,
+              1.0
+            ],
+            "face": 30
+          }
+        },
+        "shot": "medium",
+        "camera": "dolly_in"
+      }
+    },
+    {
+      "text": "Outside, I spotted a big crack in the old oak tree.",
+      "prompt": "{ruby} pointing at a huge oak tree with a big crack in its trunk leaning over the house roof",
+      "motion": "zoom_out",
+      "scene": {
+        "set": "street",
+        "time": "day",
+        "props": [
+          {
+            "type": "house",
+            "at": [
+              1.5,
+              3.5
+            ]
+          },
+          {
+            "type": "tree",
+            "at": [
+              -0.5,
+              2.5
+            ],
+            "scale": 1.6
+          }
+        ],
+        "cast": {
+          "ruby": {
+            "action": "point",
+            "mood": "surprised",
+            "at": [
+              -2.0,
+              0.4
+            ],
+            "face": -40
+          }
+        },
+        "shot": "wide",
+        "camera": "crane_up"
+      }
+    },
+    {
+      "text": "Night three, a giant storm rolled in.",
+      "prompt": "stormy night over the old house with dark clouds and a leaning oak tree",
+      "motion": "zoom_out",
+      "scene": {
+        "set": "street",
+        "time": "night",
+        "label": "Night three ⛈️",
+        "props": [
+          {
+            "type": "house",
+            "at": [
+              1.5,
+              3.5
+            ]
+          },
+          {
+            "type": "tree",
+            "at": [
+              -0.5,
+              2.5
+            ],
+            "scale": 1.6
+          },
+          {
+            "type": "cloud",
+            "at": [
+              0,
+              3
+            ],
+            "z": 6
+          }
+        ],
+        "cast": {},
+        "shot": "wide",
+        "camera": "orbit_wide",
+        "shake": 0.1
+      },
+      "shake": true
+    },
+    {
+      "text": "At 3 AM, the ghost shook my bed and wailed.",
+      "prompt": "{pip} shaking {ruby}'s bed as she holds on tight, scared, dark bedroom",
+      "motion": "zoom_in",
+      "scene": {
+        "set": "bedroom",
+        "time": "night",
+        "label": "3 AM",
+        "props": [
+          {
+            "type": "ghost",
+            "at": [
+              1.3,
+              1.0
+            ],
+            "z": 0.5
+          },
+          {
+            "type": "bed",
+            "at": [
+              -1,
+              2
+            ]
+          }
+        ],
+        "cast": {
+          "ruby": {
+            "action": "scared",
+            "mood": "scared",
+            "at": [
+              -1,
+              1.2
+            ],
+            "face": 30
+          }
+        },
+        "shot": "close",
+        "camera": "static",
+        "shake": 0.15
+      },
+      "shake": true
+    },
+    {
+      "text": "I was terrified, but he kept pointing out the window.",
+      "prompt": "{pip} pointing at a window with a storm outside, {ruby} staring scared",
+      "motion": "pan_right",
+      "scene": {
+        "set": "bedroom",
+        "time": "night",
+        "props": [
+          {
+            "type": "ghost",
+            "at": [
+              1.3,
+              1.0
+            ],
+            "z": 0.5
+          },
+          {
+            "type": "window",
+            "at": [
+              1.5,
+              4.3
+            ]
+          }
+        ],
+        "cast": {
+          "ruby": {
+            "action": "scared",
+            "mood": "scared",
+            "at": [
+              -0.8,
+              1.0
+            ],
+            "face": -30
+          }
+        },
+        "target": [
+          1.5,
+          3
+        ],
+        "shot": "medium",
+        "camera": "pan_right"
+      }
+    },
+    {
+      "text": "Something told me to trust him. I grabbed Dad and ran!",
+      "prompt": "{ruby} pulling {dad} by the hand running out the bedroom door",
+      "motion": "zoom_in",
+      "scene": {
+        "set": "bedroom",
+        "time": "night",
+        "cast": {
+          "ruby": {
+            "action": "run",
+            "mood": "determined",
+            "at": [
+              -0.4,
+              0.8
+            ],
+            "face": 10,
+            "move": [
+              1.5,
+              -0.5
+            ]
+          },
+          "dad": {
+            "action": "run",
+            "mood": "surprised",
+            "at": [
+              0.6,
+              0.8
+            ],
+            "face": 10,
+            "move": [
+              1.5,
+              -0.5
+            ]
+          }
+        },
+        "shot": "medium",
+        "camera": "push_low"
+      }
+    },
+    {
+      "text": "We stood in the yard. Then CRACK! The oak crashed down!",
+      "prompt": "huge oak tree crashing down onto the house roof in a storm, {ruby} and {dad} watching from the yard",
+      "motion": "zoom_out",
+      "scene": {
+        "set": "street",
+        "time": "night",
+        "props": [
+          {
+            "type": "house",
+            "at": [
+              1.5,
+              3.5
+            ]
+          },
+          {
+            "type": "tree",
+            "at": [
+              0.5,
+              3.2
+            ],
+            "scale": 1.6,
+            "rot": 70
+          }
+        ],
+        "cast": {
+          "ruby": {
+            "action": "gasp",
+            "mood": "scared",
+            "at": [
+              -1.2,
+              0.2
+            ],
+            "face": -30
+          },
+          "dad": {
+            "action": "gasp",
+            "mood": "scared",
+            "at": [
+              0.0,
+              0.2
+            ],
+            "face": -10
+          }
+        },
+        "shot": "wide",
+        "camera": "dolly_out",
+        "shake": 0.2
+      },
+      "shake": true
+    },
+    {
+      "text": "It smashed right through our bedroom. We'd have been inside!",
+      "prompt": "crushed bedroom roof with tree branches over the beds, {ruby} and {dad} staring in shock",
+      "motion": "zoom_in",
+      "scene": {
+        "set": "bedroom",
+        "time": "night",
+        "props": [
+          {
+            "type": "bed",
+            "at": [
+              -1,
+              2
+            ]
+          },
+          {
+            "type": "tree",
+            "at": [
+              1.5,
+              3
+            ],
+            "rot": 60
+          }
+        ],
+        "cast": {
+          "ruby": {
+            "action": "gasp",
+            "mood": "surprised",
+            "at": [
+              -1.4,
+              0.6
+            ],
+            "face": 30
+          },
+          "dad": {
+            "action": "gasp",
+            "mood": "surprised",
+            "at": [
+              0.2,
+              0.6
+            ],
+            "face": -20
+          }
+        },
+        "shot": "medium",
+        "camera": "orbit_right",
+        "shake": 0.1
+      },
+      "shake": true
+    },
+    {
+      "text": "The ghost wasn't scaring us. He was saving us!",
+      "prompt": "{pip} smiling and waving beside {ruby} and {dad} in the yard, rain stopping",
+      "motion": "zoom_in",
+      "scene": {
+        "set": "street",
+        "time": "night",
+        "label": "He saved us 💙",
+        "props": [
+          {
+            "type": "ghost",
+            "at": [
+              1.2,
+              0.6
+            ],
+            "z": 0.5
+          }
+        ],
+        "cast": {
+          "ruby": {
+            "action": "thumbs_up",
+            "mood": "happy",
+            "at": [
+              -1.2,
+              0.4
+            ],
+            "face": 30
+          },
+          "dad": {
+            "action": "clap",
+            "mood": "surprised",
+            "at": [
+              -0.1,
+              0.2
+            ],
+            "face": 20
+          }
+        },
+        "shot": "medium",
+        "camera": "dolly_in"
+      }
+    },
+    {
+      "text": "He'd watched that rotting oak for years and knew it would fall.",
+      "prompt": "{pip} pointing at the cracked oak tree with {ruby} and {dad} looking at it",
+      "motion": "pan_left",
+      "scene": {
+        "set": "street",
+        "time": "sunrise",
+        "props": [
+          {
+            "type": "ghost",
+            "at": [
+              1.2,
+              0.6
+            ],
+            "z": 0.5
+          },
+          {
+            "type": "tree",
+            "at": [
+              -0.5,
+              3
+            ],
+            "scale": 1.6
+          }
+        ],
+        "cast": {
+          "ruby": {
+            "action": "look_up",
+            "mood": "surprised",
+            "at": [
+              -1.4,
+              0.4
+            ],
+            "face": -30
+          },
+          "dad": {
+            "action": "think",
+            "mood": "confused",
+            "at": [
+              -0.3,
+              0.4
+            ],
+            "face": -30
+          }
+        },
+        "shot": "wide",
+        "camera": "crane_up"
+      }
+    },
+    {
+      "text": "Now we leave him cookies every night, and he glows happy.",
+      "prompt": "{ruby} placing a plate of cookies for the glowing {pip} in the living room at night",
+      "motion": "zoom_out",
+      "scene": {
+        "set": "living_room",
+        "time": "night",
+        "label": "Thank you, Pip 🍪",
+        "props": [
+          {
+            "type": "ghost",
+            "at": [
+              1.2,
+              1.0
+            ],
+            "z": 0.5
+          },
+          {
+            "type": "cookies_plate",
+            "at": [
+              0.3,
+              0.8
+            ]
+          }
+        ],
+        "cast": {
+          "ruby": {
+            "action": "place",
+            "mood": "happy",
+            "at": [
+              -0.8,
+              0.8
+            ],
+            "face": 20,
+            "hold": "plate"
+          },
+          "dad": {
+            "action": "wave",
+            "mood": "happy",
+            "at": [
+              -1.8,
+              1.6
+            ],
+            "face": 30
+          }
+        },
+        "shot": "medium",
+        "camera": "orbit_left"
+      }
+    },
+    {
+      "text": "Would you have trusted the ghost?",
+      "prompt": "{ruby} smiling at the camera with {pip} floating beside her, warm room",
+      "motion": "zoom_in",
+      "scene": {
+        "set": "living_room",
+        "time": "night",
+        "props": [
+          {
+            "type": "ghost",
+            "at": [
+              1.0,
+              1.0
+            ],
+            "z": 0.5
+          }
+        ],
+        "cast": {
+          "ruby": {
+            "action": "point",
+            "mood": "happy",
+            "at": [
+              -0.6,
+              0.8
+            ],
+            "face": "camera",
+            "say": "Would you?"
+          }
+        },
+        "speaker": "ruby",
+        "shot": "close",
+        "camera": "dolly_in"
+      }
+    }
+  ]
+}
