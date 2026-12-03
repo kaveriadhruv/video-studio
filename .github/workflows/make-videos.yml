@@ -60,7 +60,12 @@ jobs:
           sudo apt-get update -q
           sudo apt-get install -yq ffmpeg xvfb libegl1 libgl1-mesa-dri libglx-mesa0 libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6
           if [ ! -x ~/blender/blender ]; then
-            curl -sSfL https://download.blender.org/release/Blender4.5/blender-${BLENDER_VER}-linux-x64.tar.xz -o /tmp/b.tar.xz
+            F=Blender4.5/blender-${BLENDER_VER}-linux-x64.tar.xz
+            for u in https://download.blender.org/release https://mirror.clarkson.edu/blender/release https://ftp.halifax.rwth-aachen.de/blender/release https://download.blender.org/release; do
+              curl -sSfL --retry 4 --retry-all-errors --retry-delay 15 "$u/$F" -o /tmp/b.tar.xz && break
+              echo "download failed from $u, trying next"; sleep 20
+            done
+            [ -s /tmp/b.tar.xz ]
             mkdir -p ~/blender && tar -xJf /tmp/b.tar.xz -C ~/blender --strip-components=1
           fi
           pip install -q -r requirements.txt
