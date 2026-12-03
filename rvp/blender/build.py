@@ -396,7 +396,7 @@ def make_bubble(r, txt):
     if long_:
         box("bub", (wd, ht, 0.08), (0, 0, 0), mat("#ffffff", 0.5, emit=0.6), parent=root, bevel=0.12, rot=(0, 0, 0))
         cyl("tail", 0.14, 0.4, (-wd * 0.3, -ht / 2 - 0.15, 0), mat("#ffffff", 0.5, emit=0.6), root, seg=3, r2=0.0, rot=(math.pi / 2, 0, 0))
-        root.location = (0.35, 0, 2.0)
+        root.location = (0.0, 0, 2.0)
     else:
         sphere("bub", (0.75, 0.75, 0.12), (0, 0, 0), mat("#ffffff", 0.5, emit=0.6), root, rot=(math.pi / 2, 0, 0), seg=16)
         for k, (x, z, sz) in enumerate(((-0.3, -0.45, 0.16), (-0.42, -0.62, 0.1))):
@@ -471,14 +471,14 @@ def make_robot(name, p, rng):
     r.hips = empty(name + "_body", (0, 0, 0.62), r.root)
     r.chest = empty(name + "_chest", (0, 0, 0), r.hips)
     box(name + "_torso", (1.1, 0.8, 1.15), (0, 0, 0.58), metal, parent=r.chest, bevel=0.1)
-    box(name + "_cavity", (0.62, 0.05, 0.5), (0, -0.39, 0.55), mat("#1e293b", 0.6), parent=r.chest, bevel=0.02)
-    for k in range(p.get("belly_cookies", 5)):
-        e = empty("bc", (-0.2 + 0.1 * k, -0.36, 0.38 + 0.08 * (k % 3)), r.chest)
+    box(name + "_cavity", (0.66, 0.03, 0.54), (0, -0.415, 0.55), mat("#1e3a5f", 0.6, emit=0.3), parent=r.chest, bevel=0.02)
+    for k in range(p.get("belly_cookies", 5)):  # cookies stacked in the belly, seen when the door opens
+        e = empty("bc", (-0.2 + 0.1 * k, -0.45, 0.38 + 0.1 * (k % 3)), r.chest)
         e.rotation_euler = (math.pi / 2, 0, 0)
         e.scale = (0.45, 0.45, 0.45)
         LIB.p_cookie({}, e)
-    r.door = empty(name + "_doorp", (-0.33, -0.42, 0.55), r.chest)  # hinge on the left edge
-    box(name + "_door", (0.66, 0.05, 0.54), (0.33, 0, 0), mat("#94a3b8", 0.3, metal=0.6), parent=r.door, bevel=0.03)
+    r.door = empty(name + "_doorp", (-0.35, -0.5, 0.55), r.chest)  # hinge on the left edge
+    box(name + "_door", (0.7, 0.05, 0.58), (0.35, 0, 0), mat("#94a3b8", 0.3, metal=0.6), parent=r.door, bevel=0.03)
     sphere(name + "_knob", (0.07, 0.05, 0.07), (0.58, -0.04, 0), mat("#facc15", 0.3, metal=0.8), r.door, seg=8)
     r.arms = []
     for x in (0.68, -0.68):
@@ -600,7 +600,8 @@ def attach_prop(r, kind):
     elif kind in LIB.PROPS:  # small item in the right hand, upright when the arm points forward
         e = empty("held", (0, -0.12, -0.95), hand)
         e.rotation_euler = (math.pi / 2, 0, 0)
-        e.scale = (0.55, 0.55, 0.55)
+        sc_ = 1.0 if kind in ("key", "cookie", "magnifier", "magnifying_glass", "wand", "apple", "candy", "gem") else 0.55
+        e.scale = (sc_, sc_, sc_)
         LIB.PROPS[kind]({"type": kind}, e)
 
 
@@ -1519,9 +1520,10 @@ def build_shot(spec, shot, out):
                 for ob in [o for o in r.neck.children if any(tg in o.name for tg in tags)]:
                     x0_, y0_, z0_ = ob.location
                     for f in range(1, N + 1, 2):
-                        tt = max(0.0, (f - 1) / FPS - 0.4)
-                        key(ob, "location", (x0_ + 0.5 * tt, y0_ + 0.6 * tt, z0_ + 2.2 * tt - 2.6 * tt * tt), f)
-                        key(ob, "rotation_euler", (1.8 * tt, 0.9 * tt, 0), f)
+                        tt = max(0.0, (f - 1) / FPS - 0.3)
+                        zz = max(-2.55, 1.3 * tt - 1.0 * tt * tt)  # pops up, tumbles down, lands on the floor
+                        key(ob, "location", (x0_ + 0.22 * min(tt, 2.2), y0_ - 0.3 * min(tt, 2.2), z0_ + zz), f)
+                        key(ob, "rotation_euler", (1.4 * min(tt, 2.2), 0.8 * min(tt, 2.2), 0), f)
         speaker = sc.get("speaker") == nm
         words = [(w0, w1) for w0, w1 in shot.get("words", [])] if speaker else []
         ai = {"at": at, "move": mv, "yaw": yaw, "dur": dur, "phase": a.get("_phase", rng.uniform(0, 3)), "z": a.get("z", 0.0),
@@ -1627,6 +1629,9 @@ def main():
         if os.path.exists(out):
             os.remove(out)
         os.replace(tmp, out)
+        if shot.get("hash"):  # lets later runs reuse this clip while the shot is unchanged
+            with open(out.replace(".mp4", ".hash"), "w") as fh:
+                fh.write(shot["hash"])
         print("SHOT_DONE %d" % shot["index"], flush=True)
 
 

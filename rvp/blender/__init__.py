@@ -230,7 +230,22 @@ def render_blender(episode_path: Path, shots: str | None = None, clips_only: boo
     add_backdrops(ep, spec, out_dir / "backdrops")
     (work / "blender_blocks.json").write_text(json.dumps([s["blender"] for s in ep["shots"]], indent=1), encoding="utf-8")
     want = parse_shots(shots, len(ep["shots"]))
-    todo = [s for s in spec["shots"] if s["index"] in want and not (clip_dir / f"b{s['index']:02d}.mp4").exists()]
+    import hashlib
+    code = (HERE / "build.py").read_bytes() + (HERE / "library.py").read_bytes()
+    for s in spec["shots"]:  # a clip is reused only while its shot, characters and the builder code are unchanged
+        stable = {k: v for k, v in s.items() if k not in ("frames", "words", "hash")}  # narration timing may jitter
+        key_ = json.dumps([stable, spec["characters"], spec["size"], spec["engine"], spec["samples"]], sort_keys=True).encode()
+        s["hash"] = hashlib.sha1(code + key_).hexdigest()[:16] + f" {s['frames']}"
+
+    def fresh(s):
+        mp4, h = clip_dir / f"b{s['index']:02d}.mp4", clip_dir / f"b{s['index']:02d}.hash"
+        if not mp4.exists():
+            return False
+        if not h.exists():
+            return True
+        old = h.read_text().split()
+        return old[0] == s["hash"].split()[0] and int(old[1]) >= s["frames"] - 6  # same shot, long enough
+    todo = [s for s in spec["shots"] if s["index"] in want and not fresh(s)]
     limit = int(os.environ.get("BLENDER_MAX_LOCAL", cfg.get("blender", {}).get("max_local_shots", 99)))
     if not clips_only and len(todo) > limit:
         raise RuntimeError(f"{len(todo)} Blender clips missing (limit {limit} here)")
@@ -264,7 +279,7 @@ def render_blender(episode_path: Path, shots: str | None = None, clips_only: boo
         lab = s["blender"].get("label")
         if lab:
             a, b = (0.0 if i == 0 else spans[i][0]), spans[i][1]
-            tags = r"\an8\pos(%d,%d)\fs96\c&H0000E1FF&\3c&H00301010&\bord8\fad(150,150)" % (W // 2, int(H * 0.09))
+            tags = r"\an8\pos(%d,%d)\fs150\c&H0000E1FF&\3c&H00301010&\bord8\fad(150,150)" % (W // 2, int(H * 0.17))
             ass += f"Dialogue: 2,{_ts(a + 0.05)},{_ts(b - 0.05)},Cap,,0,0,0,,{{{tags}}}{_esc(lab.upper())}\n"
     (work / "subs.ass").write_text(ass, encoding="utf-8")
     n = len(ep["shots"])

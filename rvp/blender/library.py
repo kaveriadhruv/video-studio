@@ -184,8 +184,10 @@ def p_tracks(p, r):
     dx, dy = b[0] - a[0], b[1] - a[1]
     ln = math.hypot(dx, dy)
     yaw = math.atan2(dx, -dy)
-    for side in (-0.42, 0.42):
-        t = box("track", (0.12, ln, 0.012), (side, -ln / 2, 0.012), mat(p.get("color", "#94a3b8"), 0.9), parent=r, bevel=0)
+    for side in (-0.42, 0.42):  # dark grooves so they read clearly on white flour
+        box("track", (0.18, ln, 0.02), (side, -ln / 2, 0.015), mat(p.get("color", "#475569"), 0.9), parent=r, bevel=0)
+        for k in range(int(ln / 0.35)):
+            box("tread", (0.2, 0.06, 0.025), (side, -0.2 - k * 0.35, 0.02), mat("#334155", 0.9), parent=r, bevel=0)
     r.location = (a[0], a[1], p.get("z", 0.0))
     r.rotation_euler = (0, 0, yaw)
     p["_placed"] = True

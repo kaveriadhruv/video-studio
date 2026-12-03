@@ -32,12 +32,17 @@
       "action": "gasp",
       "mood": "surprised",
       "at": [
-       -2.2,
-       1.3
-      ]
+       -0.4,
+       1.0
+      ],
+      "face": -35
      }
     },
-    "focus": "baker",
+    "target": [
+     -1.2,
+     1.6
+    ],
+    "distance": 1.25,
     "shot": "medium",
     "camera": "dolly_in",
     "shake": 0.08
@@ -82,17 +87,17 @@
       "action": "scared",
       "mood": "surprised",
       "at": [
-       -2.2,
-       1.3
+       -0.5,
+       1.0
       ],
-      "face": 10
+      "face": -35
      },
      "bolt": {
       "action": "idle",
       "mood": "happy",
       "at": [
-       0.6,
-       1.6
+       1.4,
+       1.4
       ],
       "face": -20
      }
@@ -142,8 +147,9 @@
      {
       "type": "door",
       "locked": true,
+      "color": "#2563eb",
       "at": [
-       3.6,
+       2.3,
        4.3
       ]
      }
@@ -154,27 +160,27 @@
       "hold": "key",
       "mood": "happy",
       "at": [
-       2.4,
+       0.2,
        2.4
       ],
-      "face": -10
+      "face": -20
      },
      "nia": {
       "action": "think",
       "mood": "confused",
       "at": [
-       0.4,
-       1.8
+       -1.6,
+       1.9
       ],
       "face": 30
      }
     },
     "label": "Clue 1",
-    "shot": "medium",
-    "distance": 1.3,
+    "shot": "wide",
+    "distance": 0.85,
     "target": [
-     1.4,
-     2.2
+     0.0,
+     2.8
     ],
     "camera": "static"
    }
@@ -501,23 +507,27 @@
       "action": "place_in_belly",
       "mood": "happy",
       "at": [
-       -2.0,
-       1.5
+       -0.5,
+       1.0
       ],
-      "face": 25
+      "face": 10
      },
      "nia": {
       "action": "gasp",
       "mood": "surprised",
       "at": [
-       1.6,
-       0.7
+       1.3,
+       1.9
       ],
-      "face": -55
+      "face": -60
      }
     },
+    "focus": "bolt",
+    "tight": true,
     "shot": "medium",
-    "camera": "orbit_right"
+    "distance": 0.75,
+    "target_z": -0.5,
+    "camera": "dolly_in"
    }
   },
   {
@@ -627,8 +637,8 @@
      }
     },
     "shot": "medium",
-    "distance": 1.55,
-    "camera": "dolly_out"
+    "distance": 1.2,
+    "camera": "static"
    }
   },
   {
