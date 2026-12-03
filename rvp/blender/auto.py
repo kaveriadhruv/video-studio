@@ -21,7 +21,7 @@ SCENES = [  # first match wins
     ("kitchen", ("kitchen", "stove", "fridge", "cooking")),
     ("living_room", ("living room", "sofa", "couch", "lounge", "tv room")),
     ("classroom", ("classroom", "blackboard", "chalkboard", "class presentation")),
-    ("beach", ("beach", "sand castle", "ocean", "seaside", "waves")),
+    ("beach", ("beach", "sand castle", "ocean", "seaside", "ocean waves")),
     ("desert", ("desert", "cactus", "dunes", "sahara")),
     ("snow", ("snow", "winter", "snowman", "ice", "frozen", "blizzard")),
     ("rooftop", ("rooftop", "roof top", "on the roof", "skyline")),

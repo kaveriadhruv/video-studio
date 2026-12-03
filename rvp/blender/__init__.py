@@ -123,6 +123,8 @@ def resolve_blocks(ep: dict) -> dict:
         b = s["blender"]
         if "set" in b:
             b["scene"] = b["set"]
+        s["_auto"] = b  # the next shot may continue this place / time of day
+    for s in ep["shots"]:
         s.pop("_auto", None)
     return ep
 
