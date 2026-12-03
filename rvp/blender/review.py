@@ -33,9 +33,11 @@ def review(video: Path, cuts: list[float], fps: int = 30, sheet_dir: Path | None
     flat = [k for k in range(len(f)) if std[k] < 6 and not near_cut(k)]
     if flat:
         problems.append(f"{len(flat)} flat/blocked frames near {sorted({round(k / fps, 1) for k in flat})[:6]}s")
-    jumps = [k + 1 for k in range(len(diff)) if diff[k] > max(18.0, 8 * med) and not near_cut(k + 1)]
+    # a pop/flicker is a spike: one frame change much bigger than the motion just before and after it
+    nb = np.maximum(np.concatenate([[0], diff[:-1]]), np.concatenate([diff[1:], [0]]))
+    jumps = [k + 1 for k in range(len(diff)) if diff[k] > max(15.0, 3 * nb[k], 8 * med) and not near_cut(k + 1)]
     if jumps:
-        problems.append(f"{len(jumps)} sudden jumps inside shots at {sorted({round(k / fps, 2) for k in jumps})[:6]}s")
+        problems.append(f"{len(jumps)} sudden pops inside shots at {sorted({round(k / fps, 2) for k in jumps})[:6]}s")
     if sheet_dir:
         sheet_dir.mkdir(parents=True, exist_ok=True)
         cs = sorted(cut_frames)

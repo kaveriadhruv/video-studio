@@ -16,6 +16,7 @@ from mathutils import Vector
 SPEC = {}
 SET = {"on": False, "grp": 0, "objs": [], "sticky": False, "keep": False}  # scenery objects (for keeping the camera's view clear)
 CAMPATH = []
+FACE_CAMERA = []  # objects that always turn toward the camera (sound-wave rings)
 MATS = {}
 FPS = 30
 
@@ -895,10 +896,11 @@ def scene_props(sc, rigs, N):
                 alpha = rm.node_tree.nodes["Principled BSDF"].inputs["Alpha"]
                 rg.parent = src.neck
                 rg.visible_shadow = False
+                FACE_CAMERA.append(rg)  # always a full circle around the head, whatever the camera angle
                 for f in range(1, N + 1):
                     tt = ((f - 1) / FPS + k * 0.32) % 1.6  # ripples around the head: the face stays visible
                     sc_ = 1.6 + tt * 2.4
-                    key(rg, "location", (0, -0.7 - tt * 0.6, 0.4), f)
+                    key(rg, "location", (0, 0.8, 0.4), f)  # just behind the head: halo, body stays clear
                     key(rg, "scale", (sc_, sc_, sc_), f)
                     alpha.default_value = max(0.0, min(1.0, tt / 0.15, (1.55 - tt) / 0.6))  # fade in, then out
                     alpha.keyframe_insert("default_value", frame=f)
@@ -1170,6 +1172,12 @@ def build_shot(spec, shot, out):
             (pose_dog if r.kind == "dog" else pose_avatar)(r, act, t, f, ai)
     scene_props(sc, rigs, N)
     setup_camera(sc, rigs, {k: v for k, v in infos.items() if not k.startswith("x") or not sc.get("cast")}, N)
+    for ob in FACE_CAMERA:
+        c = ob.constraints.new("TRACK_TO")
+        c.target = scn.camera
+        c.track_axis = "TRACK_Z"
+        c.up_axis = "UP_Y"
+    FACE_CAMERA.clear()
     print("CLEARED %d set pieces from camera path" % clear_camera_view(), flush=True)
     setup_render(spec, N, out)
     if spec.get("stills"):  # preview: a few PNG frames instead of the clip
