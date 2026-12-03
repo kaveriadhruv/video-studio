@@ -1,0 +1,31 @@
+{
+  "time": "2026-12-02T06:17:29.380962Z",
+  "title": "My Town's Rain Falls UP Every Friday (Why?)",
+  "checks": {
+    "width": 1080,
+    "height": 1920,
+    "duration": 55.95,
+    "has_audio": true,
+    "brightness": [
+      99.2,
+      92.8,
+      107.6,
+      152.7,
+      162.2,
+      145.0,
+      105.7,
+      126.6
+    ],
+    "problems": []
+  },
+  "youtube": "https://youtu.be/8uunxiqX1RU",
+  "youtube_check": {
+    "found": true,
+    "uploadStatus": "processed",
+    "privacy": "private",
+    "processing": "succeeded",
+    "duration": "PT56S",
+    "ok": true
+  },
+  "done": true
+}

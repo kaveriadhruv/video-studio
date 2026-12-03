@@ -23,7 +23,7 @@ def _kaggle(*args) -> str:
     return p.stdout
 
 
-def generate(shots: dict, out_dir: Path, timeout_min: int = 90) -> Path:
+def generate(shots: dict, out_dir: Path, timeout_min: int = 200) -> Path:
     job = Path(tempfile.gettempdir()) / "video_studio_kaggle"
     shutil.rmtree(job, ignore_errors=True)
     job.mkdir(parents=True)
@@ -38,8 +38,15 @@ def generate(shots: dict, out_dir: Path, timeout_min: int = 90) -> Path:
         "kernel_type": "script", "is_private": True, "enable_gpu": True, "enable_internet": True,
         "dataset_sources": [], "competition_sources": [], "kernel_sources": []}))
     for attempt in range(60):  # wait for free session slot (max 2 at a time)
-        out = _kaggle("kernels", "push", "-p", str(job)).strip()
-        print(out[-120:], flush=True)
+        try:
+            out = _kaggle("kernels", "push", "-p", str(job)).strip()
+        except RuntimeError as e:  # e.g. 400 Bad Request while both session slots are busy: wait and retry
+            out = "error: " + str(e)[-600:]
+            try:
+                print("  kernel status:", _kaggle("kernels", "status", f"{USER}/{SLUG}").strip()[-120:], flush=True)
+            except RuntimeError as e2:
+                print("  kernel status failed:", str(e2)[-200:], flush=True)
+        print(out[-600:], flush=True)
         if "error" not in out.lower():
             break
         time.sleep(120)
@@ -49,7 +56,7 @@ def generate(shots: dict, out_dir: Path, timeout_min: int = 90) -> Path:
     return wait_download(out_dir, timeout_min)
 
 
-def wait_download(out_dir: Path, timeout_min: int = 90) -> Path:
+def wait_download(out_dir: Path, timeout_min: int = 200) -> Path:
     job = Path(tempfile.gettempdir()) / "video_studio_kaggle"
     t0 = time.time()
     t_run = None

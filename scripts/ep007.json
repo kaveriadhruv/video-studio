@@ -1,0 +1,137 @@
+{
+ "id": "ep007",
+ "title": "Someone Steals Every Cookie At Midnight... Who?",
+ "description": "Every morning the cookies in Maple Street Bakery were gone. I set a trap to catch the thief, and the footprints led somewhere I never expected...",
+ "tags": [
+  "mystery story",
+  "animated story",
+  "3d animation",
+  "storytime",
+  "detective"
+ ],
+ "thumbnail_text": "Who took the cookies?!",
+ "thumb_shot": 9,
+ "animate": true,
+ "voice": {
+  "name": "en-US-EmmaNeural",
+  "rate": "+6%"
+ },
+ "style": "3D render, blocky online game avatar style, cubic toy-like characters with simple cartoon faces, vibrant colors, cinematic lighting, high detail, vertical composition",
+ "characters": {
+  "nia": "a blocky avatar girl detective named Nia with a black afro puff, brown detective cap, tan trench coat, brown skin and a magnifying glass",
+  "baker": "a blocky avatar baker named Mr. Crumb, tall, with a tall white chef hat, round glasses, a flour-dusted apron and a sleepy smile",
+  "dog": "a small blocky avatar dog with floppy ears and a tiny blue collar"
+ },
+ "shots": [
+  {
+   "text": "Every morning, the bakery's cookies vanished!",
+   "prompt": "{nia} standing in front of an empty glass bakery display tray, shocked, crumbs left behind, morning light",
+   "motion": "zoom_in",
+   "shake": true
+  },
+  {
+   "text": "Mr. Crumb was heartbroken. Someone stole them every single night.",
+   "prompt": "{baker} slumped over the empty counter holding his chef hat, sad face, cozy bakery",
+   "motion": "zoom_out"
+  },
+  {
+   "text": "I'm Nia, the best detective on Maple Street.",
+   "prompt": "{nia} lifting her magnifying glass proudly in a sunny street, confident pose",
+   "motion": "pan_right"
+  },
+  {
+   "text": "I swore I'd catch the cookie thief.",
+   "prompt": "{nia} narrowing her eyes through a magnifying glass at the bakery door lock, determined",
+   "motion": "zoom_in"
+  },
+  {
+   "text": "First clue: the door was locked. No broken windows.",
+   "prompt": "{nia} checking a locked bakery door and a closed window, puzzled, night-blue shadows",
+   "motion": "pan_left"
+  },
+  {
+   "text": "So I sprinkled flour all over the floor.",
+   "prompt": "{nia} sprinkling white flour across the bakery floor from a bag, sneaky grin",
+   "motion": "pan_down"
+  },
+  {
+   "text": "Then I hid inside a giant empty cookie jar.",
+   "prompt": "{nia} peeking out of a huge cookie jar with her cap showing, bakery at night, moonlight through windows",
+   "motion": "zoom_in"
+  },
+  {
+   "text": "Midnight. The clock struck twelve. Footsteps!",
+   "prompt": "the bakery clock showing twelve, a dark silhouette creeping across the floor, spooky but cartoonish",
+   "motion": "zoom_in",
+   "shake": true
+  },
+  {
+   "text": "Something big was baking in the kitchen!",
+   "prompt": "glowing oven light, mixing bowls floating with flour puffs, mysterious silhouette, warm orange glow",
+   "motion": "pan_right",
+   "shake": true
+  },
+  {
+   "text": "I peeked out and followed the floury footprints.",
+   "prompt": "{nia} tiptoeing along white footprints on the floor, holding her breath, tense",
+   "motion": "pan_left"
+  },
+  {
+   "text": "The thief wore giant slippers. And a chef hat.",
+   "prompt": "big fuzzy slippers and a white chef hat visible in the dark, {nia} gasping behind a shelf",
+   "motion": "zoom_in",
+   "shake": true
+  },
+  {
+   "text": "It was Mr. Crumb himself. And he was fast asleep!",
+   "prompt": "{baker} with closed eyes and a sleeping bubble, sleepwalking with arms stretched out holding a tray of cookies",
+   "motion": "zoom_out",
+   "shake": true
+  },
+  {
+   "text": "He was sleepwalking, baking cookies in his dreams!",
+   "prompt": "{baker} stirring a bowl with eyes closed, snoring, cookies floating around him like dream clouds",
+   "motion": "pan_up"
+  },
+  {
+   "text": "But where were all the cookies going?",
+   "prompt": "{nia} scratching her head with a question mark above, {baker} walking out the front door with a tray",
+   "motion": "zoom_in"
+  },
+  {
+   "text": "I followed him out into the sleepy street.",
+   "prompt": "{nia} sneaking behind {baker} on a moonlit street, blocky houses, stars",
+   "motion": "pan_right"
+  },
+  {
+   "text": "He left a cookie on every doorstep, one by one.",
+   "prompt": "{baker} still asleep gently placing a cookie plate on a doorstep, cozy houses, {dog} watching",
+   "motion": "zoom_in"
+  },
+  {
+   "text": "He was baking for the whole street. In his sleep!",
+   "prompt": "wide view of a street with cookie plates on every doorstep, glowing windows, magical night",
+   "motion": "zoom_out"
+  },
+  {
+   "text": "In the morning, I told him. He blushed, bright red.",
+   "prompt": "{baker} blushing in surprise as {nia} explains, sunny bakery, flour puff",
+   "motion": "zoom_in"
+  },
+  {
+   "text": "The neighbors came with thank-you notes instead of anger.",
+   "prompt": "blocky neighbors holding thank-you cards and smiling at the bakery door, cheerful",
+   "motion": "pan_left"
+  },
+  {
+   "text": "Now Mr. Crumb sleepwalks with a cookie cart. Case closed!",
+   "prompt": "{baker} asleep pushing a cute cookie cart down the street, {nia} walking beside with a thumbs up, sunrise",
+   "motion": "pan_right"
+  },
+  {
+   "text": "Would YOU want a sleepwalking baker on your street?",
+   "prompt": "{nia} and {baker} and {dog} waving together in front of the bakery, happy sunrise",
+   "motion": "zoom_out"
+  }
+ ]
+}
