@@ -23,7 +23,7 @@ def _kaggle(*args) -> str:
     return p.stdout
 
 
-def generate(shots: dict, out_dir: Path, timeout_min: int = 90) -> Path:
+def generate(shots: dict, out_dir: Path, timeout_min: int = 200) -> Path:
     job = Path(tempfile.gettempdir()) / "video_studio_kaggle"
     shutil.rmtree(job, ignore_errors=True)
     job.mkdir(parents=True)
@@ -56,7 +56,7 @@ def generate(shots: dict, out_dir: Path, timeout_min: int = 90) -> Path:
     return wait_download(out_dir, timeout_min)
 
 
-def wait_download(out_dir: Path, timeout_min: int = 90) -> Path:
+def wait_download(out_dir: Path, timeout_min: int = 200) -> Path:
     job = Path(tempfile.gettempdir()) / "video_studio_kaggle"
     t0 = time.time()
     t_run = None
