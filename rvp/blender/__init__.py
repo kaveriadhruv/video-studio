@@ -241,8 +241,8 @@ def render_blender(episode_path: Path, shots: str | None = None, clips_only: boo
         mp4, h = clip_dir / f"b{s['index']:02d}.mp4", clip_dir / f"b{s['index']:02d}.hash"
         if not mp4.exists():
             return False
-        if not h.exists():
-            return True
+        if not h.exists():  # clip from before content hashing: rebuild to be safe
+            return False
         old = h.read_text().split()
         return old[0] == s["hash"].split()[0] and int(old[1]) >= s["frames"] - 6  # same shot, long enough
     todo = [s for s in spec["shots"] if s["index"] in want and not fresh(s)]
