@@ -200,10 +200,11 @@ def render_blender(episode_path: Path, shots: str | None = None, clips_only: boo
     build_mix(ep, work, spans, total, cfg.get("blender", {}).get("music_level", 0.22), cfg.get("blender", {}).get("music", True))
     cmd += ["-i", "work/mix.wav"]
     fc = []
+    # frame-exact cuts: shot i covers frames [round(start_i*fps), round(start_i+1*fps)), so cuts never drift
+    edges = [0] + [round(spans[i][0] * fps) for i in range(1, n)] + [round(total * fps) + 1]
     for i in range(n):
-        a = 0.0 if i == 0 else spans[i][0]
-        d = spans[i][1] - a
-        fc.append(f"[{i}:v]scale={W}:{H},fps={fps},tpad=stop_mode=clone:stop_duration=2,trim=duration={d:.4f},setpts=PTS-STARTPTS[v{i}]")
+        nf = edges[i + 1] - edges[i]
+        fc.append(f"[{i}:v]scale={W}:{H},fps={fps},tpad=stop_mode=clone:stop_duration=2,trim=end_frame={nf},setpts=PTS-STARTPTS[v{i}]")
     fc.append("".join(f"[v{i}]" for i in range(n)) + f"concat=n={n}:v=1:a=0[vc]")
     fc.append(f"[vc]ass=work/subs.ass:fontsdir={FONTS_DIR_FF}[v]")
     fc.append(f"[{n}:a]anull[a]")
@@ -214,7 +215,7 @@ def render_blender(episode_path: Path, shots: str | None = None, clips_only: boo
     if p.returncode:
         raise RuntimeError(p.stderr[-3000:])
 
-    cuts = [spans[i][0] for i in range(1, n)]
+    cuts = [edges[i] / fps for i in range(1, n)]
     (work / "cuts.json").write_text(json.dumps(cuts), encoding="utf-8")
     from .review import review
     rv = review(out_dir / "video.mp4", cuts, fps, out_dir / "review")
