@@ -1,9 +1,22 @@
 {
-  "title": "Someone Steals Every Cookie At Midnight... Who?",
+  "title": "The Cookie Thief Was Hiding In Plain Sight",
   "renderer": "blender",
   "done": true,
-  "youtube": "https://youtu.be/IPP-FgvidAI",
-  "youtube_check": {"found": true, "uploadStatus": "processed", "privacy": "private", "duration": "PT1M9S", "ok": true},
-  "checks": {"width": 1080, "height": 1920, "duration": 68.63, "has_audio": true, "problems": []},
-  "note": "status restored by hand: run 47039387032 uploaded but its status commit hit a merge conflict; frame review warned of 11 sudden jumps inside shots at ~32-48s"
+  "youtube": "https://youtu.be/NrOzsEg-eVo",
+  "youtube_check": {
+    "found": true,
+    "uploadStatus": "processed",
+    "privacy": "private",
+    "processing": "succeeded",
+    "duration": "PT1M14S",
+    "ok": true
+  },
+  "checks": {
+    "width": 1080,
+    "height": 1920,
+    "duration": 73.2,
+    "has_audio": true,
+    "problems": []
+  },
+  "replaces": "https://youtu.be/IPP-FgvidAI (old v1, user to delete)"
 }
