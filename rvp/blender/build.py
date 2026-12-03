@@ -13,6 +13,9 @@ import bmesh
 import bpy
 from mathutils import Vector
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import library as LIB  # noqa: E402  (sets, props, costumes; gets this module's helpers injected in main())
+
 SPEC = {}
 SET = {"on": False, "grp": 0, "objs": [], "sticky": False, "keep": False}  # scenery objects (for keeping the camera's view clear)
 CAMPATH = []
@@ -305,7 +308,12 @@ def make_avatar(name, p, rng):
              "sad": [(-0.11, 0, -0.04), (0, 0, 0.02), (0.11, 0, -0.04)],
              "scared": [(-0.08, 0, -0.01), (0, 0, 0.02), (0.08, 0, -0.01)],
              "determined": [(-0.1, 0, 0.0), (0, 0, -0.012), (0.1, 0, 0.0)],
-             "surprised": [(-0.06, 0, 0.0), (0, 0, -0.01), (0.06, 0, 0.0)]}.get(mood)
+             "surprised": [(-0.06, 0, 0.0), (0, 0, -0.01), (0.06, 0, 0.0)],
+             "angry": [(-0.11, 0, -0.03), (0, 0, 0.015), (0.11, 0, -0.03)],
+             "sleepy": [(-0.08, 0, 0.01), (0, 0, -0.015), (0.08, 0, 0.01)],
+             "blush": [(-0.1, 0, 0.025), (0, 0, -0.03), (0.1, 0, 0.025)],
+             "laughing": [(-0.15, 0, 0.05), (0, 0, -0.05), (0.15, 0, 0.05)],
+             "confused": [(-0.1, 0, -0.01), (0, 0, 0.01), (0.1, 0, 0.02)]}.get(mood)
     shape = shape or [(-0.13, 0, 0.035), (0, 0, -0.04), (0.13, 0, 0.035)]
     curve_line(name + "_smile", shape, 0.022, dark, r.face, (0, -0.01, -0.17))
     r.mouth = sphere(name + "_mouth", (0.2, 0.04, 0.16), (0, -0.015, -0.19), mat("#5b0f16", 0.5), r.face, seg=12)
@@ -365,9 +373,48 @@ def make_avatar(name, p, rng):
         box(name + "_lamp", (0.18, 0.06, 0.12), (0, -0.48, head_top + 0.05), mat("#fff7c2", 0.2, emit=8), parent=r.neck, bevel=0.02)
     elif hat == "crown":
         cyl(name + "_crown", 0.36, 0.25, (0, 0, head_top + 0.12), mat("#facc15", 0.25, metal=0.9), r.neck, seg=8)
+    if mood == "blush":
+        for x in (0.27, -0.27):
+            sphere(name + "_cheek", (0.17, 0.03, 0.1), (x, -0.012, -0.1), mat("#fb7185", 0.5, emit=0.4), r.face, seg=10)
+    LIB.costume(r, p, name)
     r.mood = mood
     r.height = (L_LEG + T_TORSO + 0.85) * s
     return r
+
+
+def make_bubble(r, txt):
+    """Thought/speech bubble above the head ("?", "Zzz", "!" or a short line); always faces the camera."""
+    root = empty("bubble", (0.55, 0, 1.2), r.neck)
+    long_ = len(txt) > 4
+    lines = txt.split("\n")
+    if long_ and len(lines) == 1:  # wrap into two lines
+        words = txt.split()
+        half = max(1, len(words) // 2)
+        lines = [" ".join(words[:half]), " ".join(words[half:])] if len(words) > 1 else [txt]
+    wd = max(0.75, 0.115 * max(len(l) for l in lines) + 0.25) if long_ else 0.75
+    ht = 0.75 if not long_ else 0.32 * len(lines) + 0.35
+    if long_:
+        box("bub", (wd, ht, 0.08), (0, 0, 0), mat("#ffffff", 0.5, emit=0.6), parent=root, bevel=0.12, rot=(0, 0, 0))
+        cyl("tail", 0.14, 0.4, (-wd * 0.3, -ht / 2 - 0.15, 0), mat("#ffffff", 0.5, emit=0.6), root, seg=3, r2=0.0, rot=(math.pi / 2, 0, 0))
+        root.location = (0.35, 0, 2.0)
+    else:
+        sphere("bub", (0.75, 0.75, 0.12), (0, 0, 0), mat("#ffffff", 0.5, emit=0.6), root, rot=(math.pi / 2, 0, 0), seg=16)
+        for k, (x, z, sz) in enumerate(((-0.3, -0.45, 0.16), (-0.42, -0.62, 0.1))):
+            sphere("bubt", (sz, sz, 0.06), (x, z, 0), mat("#ffffff", 0.5, emit=0.6), root, seg=8)
+    text("bubtxt", "\n".join(lines), 0.42 if len(txt) < 3 else (0.28 if not long_ else 0.22), (0, 0.0, 0.06),
+         mat("#7c3aed" if txt != "!" else "#dc2626", 0.4), root, rot=(0, 0, 0), extrude=0.02)
+    root["bx"], root["bz"] = root.location.x, root.location.z
+    FACE_CAMERA.append(root)
+    r.bubbles = getattr(r, "bubbles", []) + [root]
+    return root
+
+
+def make_tears(r, N):
+    for k, x in enumerate((0.17, -0.17)):
+        tr = sphere("tear", (0.07, 0.04, 0.1), (x, -0.03, -0.08), mat("#60a5fa", 0.1, emit=1.5), r.face, seg=8)
+        for f in range(1, N + 1, 2):
+            tt = ((f - 1) / FPS + k * 0.35) % 0.7
+            key(tr, "location", (x, -0.03, -0.06 - tt * 0.9), f)
 
 
 def make_dog(name, p, rng):
@@ -405,6 +452,113 @@ def make_dog(name, p, rng):
     return r
 
 
+def make_robot(name, p, rng):
+    """Boxy robot on two wheels: glowing eyes, LED smile, antenna, arms, hinged belly door (cookies inside)."""
+    metal = mat(p.get("color", "#cbd5e1"), 0.3, metal=0.6)
+    dark = mat("#334155", 0.4)
+    glow = mat(p.get("eyes", "#38bdf8"), 0.2, emit=8)
+    r = Rig()
+    r.kind = "robot"
+    r.root = empty(name)
+    s = p.get("scale", 1.0)
+    r.root.scale = (s, s, s)
+    r.wheels = []
+    for x in (0.42, -0.42):
+        w = empty(name + "_wheelp", (x, 0, 0.32), r.root)
+        cyl(name + "_wheel", 0.32, 0.2, (0, 0, 0), mat("#1f2937", 0.6), w, rot=(0, math.pi / 2, 0), seg=18)
+        cyl(name + "_hub", 0.12, 0.22, (0, 0, 0), mat("#facc15", 0.4), w, rot=(0, math.pi / 2, 0), seg=10)
+        r.wheels.append(w)
+    r.hips = empty(name + "_body", (0, 0, 0.62), r.root)
+    r.chest = empty(name + "_chest", (0, 0, 0), r.hips)
+    box(name + "_torso", (1.1, 0.8, 1.15), (0, 0, 0.58), metal, parent=r.chest, bevel=0.1)
+    box(name + "_cavity", (0.62, 0.05, 0.5), (0, -0.39, 0.55), mat("#1e293b", 0.6), parent=r.chest, bevel=0.02)
+    for k in range(p.get("belly_cookies", 5)):
+        e = empty("bc", (-0.2 + 0.1 * k, -0.36, 0.38 + 0.08 * (k % 3)), r.chest)
+        e.rotation_euler = (math.pi / 2, 0, 0)
+        e.scale = (0.45, 0.45, 0.45)
+        LIB.p_cookie({}, e)
+    r.door = empty(name + "_doorp", (-0.33, -0.42, 0.55), r.chest)  # hinge on the left edge
+    box(name + "_door", (0.66, 0.05, 0.54), (0.33, 0, 0), mat("#94a3b8", 0.3, metal=0.6), parent=r.door, bevel=0.03)
+    sphere(name + "_knob", (0.07, 0.05, 0.07), (0.58, -0.04, 0), mat("#facc15", 0.3, metal=0.8), r.door, seg=8)
+    r.arms = []
+    for x in (0.68, -0.68):
+        piv = empty(name + "_arm", (x, 0, 0.95), r.chest)
+        box(name + "_armm", (0.22, 0.26, 0.7), (0, 0, -0.3), dark, parent=piv, bevel=0.06)
+        sphere(name + "_claw", (0.3, 0.3, 0.26), (0, 0, -0.7), metal, piv, seg=10)
+        r.arms.append(piv)
+    r.neck = empty(name + "_neck", (0, 0, 1.15), r.chest)
+    box(name + "_head", (0.9, 0.75, 0.7), (0, 0, 0.4), metal, parent=r.neck, bevel=0.12)
+    r.face = empty(name + "_face", (0, -0.38, 0.42), r.neck)
+    box(name + "_visor", (0.78, 0.03, 0.44), (0, 0, 0.0), mat("#0f172a", 0.2), parent=r.face, bevel=0.06)
+    r.eyes = [sphere(name + "_eye", (0.17, 0.05, 0.17), (x, -0.03, 0.06), glow, r.face, seg=12) for x in (0.18, -0.18)]
+    mood = p.get("_mood", "happy")
+    shape = [(-0.12, 0, 0.03), (0, 0, -0.03), (0.12, 0, 0.03)] if mood not in ("sad", "scared") else \
+        [(-0.1, 0, -0.03), (0, 0, 0.02), (0.1, 0, -0.03)]
+    curve_line(name + "_led", shape, 0.018, glow, r.face, (0, -0.035, -0.13))
+    r.mouth = None
+    cyl(name + "_ant", 0.03, 0.35, (0, 0, 0.92), dark, r.neck, seg=6)
+    r.bulb = sphere(name + "_bulb", (0.14, 0.14, 0.14), (0, 0, 1.12), mat("#ef4444", 0.2, emit=8), r.neck, seg=10)
+    r.mood = mood
+    r.height = 2.4 * s
+    return r
+
+
+def pose_robot(r, action, t, f, info):
+    x0, y0 = info["at"]
+    mx, my = info["move"]
+    prog = t / max(0.1, info["dur"])
+    moving = (abs(mx) + abs(my)) > 0.1
+    aL, aR = [0.0, -0.1], [0.0, 0.1]
+    neck = [0.0, 0.0, 0.1 * math.sin(t * 0.9 + info["phase"])]
+    door = 0.0
+    bob = 0.02 * math.sin(t * 3)
+    if action in ("open_belly", "place_in_belly"):
+        door = -1.9 * ease(t / 0.6)
+        if action == "place_in_belly":
+            aR = [-1.2 + 0.25 * math.sin(t * 4), -0.6]
+            neck[0] = 0.25
+    elif action == "close_belly":
+        door = -1.9 * (1 - ease(t / 0.6))
+    elif action in ("spill", "tumble"):
+        door = -1.9 * ease(t / 0.3)
+        aL, aR = [-0.5, -1.2], [-0.5, 1.2]
+    elif action in ("wave", "cheer"):
+        aR = [0.0, 2.5 + 0.35 * math.sin(t * 9)]
+        if action == "cheer":
+            aL = [0.0, -2.5 - 0.35 * math.sin(t * 9)]
+    elif action in ("hand", "give", "point", "carry"):
+        aR = [-1.45, -0.1]
+        if action == "carry":
+            aL = [-1.45, 0.1]
+    elif action == "nod":
+        neck[0] = 0.25 * abs(math.sin(t * 4))
+    elif action in ("talk", "explain"):
+        aR = [-0.6 + 0.3 * math.sin(t * 3), 0.0]
+        neck[1] = 0.08 * math.sin(t * 2.5)
+    elif action == "salute":
+        aR = [-2.6, -0.8]
+    if info.get("door") == "open":
+        door = -1.9
+    if info.get("hold"):
+        aR = [-1.4, -0.25]
+    key(r.root, "location", (x0 + mx * prog, y0 + my * prog, info.get("z", 0.0)), f)
+    key(r.root, "rotation_euler", (0, 0, info["yaw"]), f)
+    key(r.hips, "location", (0, 0, 0.62 + bob), f)
+    spin = (math.hypot(mx, my) * prog / 0.32) if moving else 0.0
+    for w in r.wheels:
+        key(w, "rotation_euler", (-spin, 0, 0), f)
+    key(r.arms[0], "rotation_euler", (aL[0], aL[1], 0), f)
+    key(r.arms[1], "rotation_euler", (aR[0], aR[1], 0), f)
+    key(r.neck, "rotation_euler", tuple(neck), f)
+    key(r.door, "rotation_euler", (0, 0, door), f)
+    blink = 0.15 if ((t + info["phase"]) % 2.9) < 0.12 else 1.0
+    for e in r.eyes:
+        key(e, "scale", (1, 1, blink), f)
+    key(r.bulb, "scale", (1, 1, 1) if int(t * 2) % 2 else (0.8, 0.8, 0.8), f)
+    for bub in getattr(r, "bubbles", []):
+        key(bub, "location", (bub["bx"], 0, bub["bz"] + 0.05 * math.sin(t * 3)), f)
+
+
 # ---------------------------------------------------------------- held props
 
 def attach_prop(r, kind):
@@ -439,6 +593,15 @@ def attach_prop(r, kind):
         text("sign_t", SPEC.get("sign_text", "NO\nSINGING!"), 0.3, (0, -0.04, 0), mat("#dc2626", 0.4), board)
     elif kind == "backpack":
         box("pack2", (0.8, 0.36, 0.8), (0, 0.42, 0.55), mat("#16a34a", 0.8), parent=r.chest, bevel=0.08)
+    elif kind in CHEST_HOLD:  # carried in front with both hands
+        e = empty("carry", (0, -0.95, 0.42), r.chest)
+        e.scale = (0.7, 0.7, 0.7)
+        LIB.PROPS[kind]({"type": kind}, e) if kind in LIB.PROPS else None
+    elif kind in LIB.PROPS:  # small item in the right hand, upright when the arm points forward
+        e = empty("held", (0, -0.12, -0.95), hand)
+        e.rotation_euler = (math.pi / 2, 0, 0)
+        e.scale = (0.55, 0.55, 0.55)
+        LIB.PROPS[kind]({"type": kind}, e)
 
 
 # ---------------------------------------------------------------- animation
@@ -446,6 +609,7 @@ def attach_prop(r, kind):
 def pose_avatar(r, action, t, f, info):
     """Keyframe one frame of a named action. t = seconds into the shot."""
     w = 2 * math.pi
+    pitch = drop = 0.0
     legL = legR = 0.0
     aL = [0.0, -0.08]  # (x rot, y rot) for left arm; negative y = outward
     aR = [0.0, 0.08]
@@ -519,7 +683,7 @@ def pose_avatar(r, action, t, f, info):
         aL = [-1.3, 0.45 + 0.25 * math.sin(t * 14)]
         aR = [-1.3, -0.45 - 0.25 * math.sin(t * 14)]
         mouth = 0.5
-    elif action == "talk":
+    elif action == "talk":  # (idle and the others below keep the defaults)
         aR = [-0.5 + 0.25 * math.sin(t * 3), 0.1]
         aL = [-0.25 + 0.15 * math.sin(t * 2.3 + 1), -0.1]
         mouth = -1  # flap
@@ -527,6 +691,130 @@ def pose_avatar(r, action, t, f, info):
         aL = [0.0, -2.9]
         aR = [0.0, 2.9]
         neck[0] = 0.2
+    elif action == "sleepwalk":  # arms straight out, slow bob, eyes shut (mood sleepy)
+        aL = [-1.5 + 0.05 * math.sin(t * 1.5), 0.15]
+        aR = [-1.5 + 0.05 * math.sin(t * 1.5 + 1), -0.15]
+        neck[0] = 0.12 + 0.05 * math.sin(t * 1.2)
+        neck[1] = 0.15 * math.sin(t * 0.9)
+        chest[2] = 0.08 * math.sin(t * 1.3)
+    elif action in ("sneak", "tiptoe"):
+        chest[0] = 0.3
+        neck[0] = -0.2
+        aL = [-0.9, 0.3]
+        aR = [-0.9, -0.3]
+        drop = 0.18
+    elif action in ("hide", "crouch", "peek"):
+        drop = 0.55
+        legL = legR = -1.3
+        chest[0] = 0.15 if action != "peek" else -0.05
+        aL = [-1.6, 0.6]
+        aR = [-1.6, -0.6]
+        if action == "peek":
+            neck[2] = 0.35 * math.sin(t * 1.3)
+    elif action == "gasp":
+        e = ease(t / 0.35)
+        aL = [-2.4 * e, 0.55 * e]
+        aR = [-2.4 * e, -0.55 * e]
+        chest[0] = -0.15 * e
+        lift = 0.15 * math.sin(min(1.0, t / 0.4) * math.pi)
+        mouth = 0.9
+    elif action == "carry":
+        aL = [-1.35, 0.32]
+        aR = [-1.35, -0.32]
+        chest[0] = -0.04
+    elif action == "push":
+        aL = [-1.25, 0.15]
+        aR = [-1.25, -0.15]
+        chest[0] = 0.22
+    elif action == "sit":
+        drop = L_LEG - 0.85 + 0.02
+        legL = legR = -math.pi / 2
+        aL = [-0.4, -0.05]
+        aR = [-0.4, 0.05]
+    elif action == "fall":
+        e = ease(t / 0.7)
+        pitch = 1.45 * e
+        aL = [-2.6 * e, -0.5]
+        aR = [-2.6 * e, 0.5]
+        lift = 0.25 * e
+        mouth = 0.7
+    elif action == "float":
+        lift = 0.6 + 0.25 * math.sin(t * 2) + 0.4 * min(1.0, t / 2)
+        aL = [0.0, -1.2 + 0.15 * math.sin(t * 2)]
+        aR = [0.0, 1.2 - 0.15 * math.sin(t * 2)]
+        legL, legR = 0.2 * math.sin(t * 2), -0.2 * math.sin(t * 2)
+    elif action == "dance":
+        ph = math.sin(t * 7)
+        aL = [-0.3, -2.4 - 0.4 * ph]
+        aR = [-0.3, 2.4 - 0.4 * ph]
+        chest[2] = 0.35 * ph
+        legL, legR = 0.35 * ph, -0.35 * ph
+        bob = 0.08 * abs(ph)
+        mouth = 0.5
+    elif action == "cry":
+        chest[0] = 0.2
+        neck[0] = 0.3
+        aL = [-2.3, 0.6]
+        aR = [-2.3, -0.6]
+        bob = 0.02 * math.sin(t * 12)
+    elif action == "laugh":
+        chest[0] = -0.2 + 0.06 * math.sin(t * 14)
+        neck[0] = -0.3
+        aL = [-0.6, 0.6]
+        aR = [-0.6, -0.6]
+        bob = 0.04 * abs(math.sin(t * 14))
+        mouth = 0.8 + 0.2 * math.sin(t * 14)
+    elif action in ("think", "scratch_head"):
+        aR = [-2.5, -0.9] if action == "think" else [-2.9 + 0.1 * math.sin(t * 9), -0.6]
+        aL = [-1.0, 0.75]
+        neck[1] = 0.2
+        neck[0] = -0.1
+    elif action == "eat":
+        k = abs(math.sin(t * 3))
+        aR = [-2.0 - 0.4 * k, -0.6]
+        mouth = 0.6 * k
+    elif action == "sleep":
+        pitch = -1.45  # lying on the back
+        lift = 0.35
+        aL = [0.0, -0.2]
+        aR = [0.0, 0.2]
+    elif action == "shrug":
+        e = abs(math.sin(min(1.0, t / 0.8) * math.pi))
+        aL = [-0.6 * e, -0.7 * e]
+        aR = [-0.6 * e, 0.7 * e]
+        neck[1] = 0.2 * e
+    elif action == "stir":
+        aR = [-1.2 + 0.15 * math.sin(t * 6), -0.6 + 0.2 * math.cos(t * 6)]
+        aL = [-1.1, 0.4]
+        chest[0] = 0.12
+    elif action == "sprinkle":
+        aR = [-1.1 + 0.2 * math.sin(t * 8), -0.2]
+        aL = [-0.7, 0.2]
+        chest[0] = 0.25
+        neck[0] = 0.25
+    elif action == "place":  # bend down to put something on the ground
+        e = abs(math.sin(min(1.0, t / 1.6) * math.pi))
+        chest[0] = 0.9 * e
+        aL = [-0.6 - 0.6 * e, 0.3]
+        aR = [-0.6 - 0.6 * e, -0.3]
+        drop = 0.15 * e
+    elif action == "thumbs_up":
+        aR = [-1.7, -0.3]
+        mouth = 0.4
+    elif action == "explain":
+        aR = [-1.0 + 0.3 * math.sin(t * 3), -0.2]
+        aL = [-0.8 + 0.3 * math.sin(t * 3 + 2), 0.2]
+        mouth = -1
+    elif action == "look_up":
+        neck[0] = -0.5
+        aR = [-1.9, 0.0]
+    # moving characters that aren't in a walk action still step their legs
+    if action not in ("walk", "hike", "run", "float", "fall", "sit", "hide", "crouch", "peek", "sleep") and \
+            (abs(info["move"][0]) + abs(info["move"][1])) > 0.2:
+        sp = 1.2 if action in ("sleepwalk", "sneak", "tiptoe", "push", "carry") else 1.7
+        ph = math.sin(t * w * sp / 2 + info["phase"])
+        legL, legR = 0.45 * ph, -0.45 * ph
+        bob = max(bob, abs(math.cos(t * w * sp / 2 + info["phase"])) * 0.05)
     hold = info.get("hold")
     if hold in ("phone", "flashlight"):
         aR = [-1.3 if hold == "phone" else -1.45, -0.75 if hold == "phone" else 0.0]
@@ -539,6 +827,11 @@ def pose_avatar(r, action, t, f, info):
     elif hold == "sign":
         aL = [-1.0, 0.5]
         aR = [-1.0, -0.5]
+    elif hold in CHEST_HOLD and action not in ("place", "fall", "sleep", "sit"):
+        aL = [-1.35, 0.32]
+        aR = [-1.35, -0.32]
+    elif hold and hold not in ("backpack", "mic") and action in ("idle", "talk", "walk", "explain", "look_around"):
+        aR = [-1.25, -0.2]
     # mouth flapping from narration word timings (speaker) or synthetic
     if info.get("speaker"):
         on = any(a <= t <= b for a, b in info["words"])
@@ -548,6 +841,8 @@ def pose_avatar(r, action, t, f, info):
     mouth = max(0.0, mouth)
     if r.mood in ("scared", "surprised"):
         mouth = max(mouth, 0.45)
+    if r.mood == "laughing":
+        mouth = max(mouth, 0.7)
     # moving the root
     x0, y0 = info["at"]
     mx, my = info["move"]
@@ -556,9 +851,9 @@ def pose_avatar(r, action, t, f, info):
         prog = ease(prog)
     shake = info.get("shake", 0)
     jx = shake * math.sin(t * 50) if shake else 0
-    key(r.root, "location", (x0 + mx * prog + jx, y0 + my * prog, lift), f)
-    key(r.root, "rotation_euler", (0, 0, info["yaw"]), f)
-    key(r.hips, "location", (0, 0, L_LEG + bob), f)
+    key(r.root, "location", (x0 + mx * prog + jx, y0 + my * prog, lift + info.get("z", 0.0)), f)
+    key(r.root, "rotation_euler", (pitch, 0, info["yaw"]), f)
+    key(r.hips, "location", (0, 0, L_LEG + bob - drop), f)
     key(r.chest, "rotation_euler", tuple(chest), f)
     key(r.legs[0], "rotation_euler", (legL, 0, 0), f)
     key(r.legs[1], "rotation_euler", (legR, 0, 0), f)
@@ -568,15 +863,26 @@ def pose_avatar(r, action, t, f, info):
     key(r.mouth, "scale", (1, 1, max(0.001, mouth)), f)
     # blink + mood
     blink = 0.12 if ((t + info["phase"]) % 3.1) < 0.1 else (1.25 if r.mood in ("scared", "surprised") else 1.0)
+    if r.mood in ("sleepy", "laughing") or action in ("sleepwalk", "sleep"):
+        blink = 0.1  # eyes shut
+    for bub in getattr(r, "bubbles", []):
+        key(bub, "location", (bub["bx"], 0, bub["bz"] + 0.05 * math.sin(t * 3)), f)
     for e in r.eyes:
         key(e, "scale", (1, 1, blink), f)
+
+
+CHEST_HOLD = {"tray", "tray_cookies", "plate", "cookies_plate", "cake", "gift", "crate", "book", "magic_book", "flour_bag",
+              "mixing_bowl", "bowl", "cookie_jar", "pizza", "chest", "treasure_chest", "laptop", "map", "box", "bread"}
 
 
 def set_brows(r):
     if r.kind != "avatar":
         return
-    tilt = {"sad": 0.35, "scared": 0.3, "determined": -0.35, "angry": -0.45}.get(r.mood, 0.0)
-    up = {"scared": 0.05, "surprised": 0.07, "happy": 0.015, "proud": 0.02}.get(r.mood, 0.0)
+    tilt = {"sad": 0.35, "scared": 0.3, "determined": -0.35, "angry": -0.45, "confused": 0.0, "blush": 0.15}.get(r.mood, 0.0)
+    up = {"scared": 0.05, "surprised": 0.07, "happy": 0.015, "proud": 0.02, "laughing": 0.04}.get(r.mood, 0.0)
+    if r.mood == "confused":  # one brow up
+        r.brows[0].location.z += 0.06
+        r.brows[0].rotation_euler = (0, 0.25, 0)
     for b, sgn in zip(r.brows, (1, -1)):
         b.rotation_euler = (0, sgn * tilt, 0)
         b.location.z += up
@@ -656,6 +962,10 @@ def set_scene(sc, rng):
     tod = sc.get("time", "day")
     night = tod == "night"
     info = {"indoor": False, "night": night, "tod": tod}
+    if name in LIB.SETS:
+        info["indoor"] = name in LIB.INDOOR
+        LIB.SETS[name](sc, rng, info)
+        return info
     if name == "stage":
         info["indoor"] = True
         ground("#2b2118")
@@ -795,8 +1105,12 @@ def set_world_and_lights(sc, info):
     skies = {"day": ("#cfeaff", "#4aa3ff", 1.0), "sunset": ("#ffb36b", "#6a5acd", 0.9),
              "sunrise": ("#ffcf8a", "#7cb7ff", 0.9), "night": ("#4a64a8", "#1a2650", 1.4)}  # storybook night: blue, not black
     lo, hi, strength = skies.get(tod, skies["day"])
-    if info["indoor"]:
+    if info.get("sky") and tod != "night":
+        lo, hi, strength = info["sky"]
+    if info["indoor"] and not info.get("sky"):
         lo, hi, strength = ("#3a3030", "#1a1515", 0.5) if sc.get("scene") == "stage" else ("#fff4e0", "#e0ecff", 0.6)
+        if info["night"] and sc.get("scene") != "stage":
+            lo, hi, strength = ("#3a4a80", "#1c2448", 0.45)  # night interior: blue ambient
     ramp.color_ramp.elements[0].position = 0.5
     ramp.color_ramp.elements[0].color = (*lin(lo), 1)
     ramp.color_ramp.elements[1].position = 0.85
@@ -840,6 +1154,11 @@ def set_world_and_lights(sc, info):
         light("SPOT", 3500, "#fff1d6", (0, -6, 9), (math.radians(40), 0, 0), 0.4).data.spot_size = math.radians(45)
         light("AREA", 600, "#ffd6e7", (-6, -6, 5), (math.radians(60), 0, math.radians(-45)), 4)
         light("AREA", 400, "#c7d2fe", (6, -4, 5), (math.radians(60), 0, math.radians(45)), 4)
+    elif info["indoor"] and info["night"]:  # cosy night interior: moonlit blue fill + warm key, still readable
+        light("SUN", 0.7, "#9db4ff", (0, 0, 10), (math.radians(40), math.radians(15), math.radians(-30)), ang=8)
+        light("AREA", 520, "#ffe6c4", (0, -5, 6), (math.radians(55), 0, 0), 8)  # soft lamp key on faces
+        light("AREA", 1700, "#7393ff", (-6, -2, 5), (math.radians(30), math.radians(-60), 0), 6)  # blue moonlight fill
+        SPEC["exposure"] = 0.1
     elif info["indoor"]:
         light("SUN", 2.0, "#fff4e0", (0, 0, 10), (math.radians(40), math.radians(15), math.radians(-30)), ang=8)
         light("AREA", 900, "#fff4e6", (0, -5, 6), (math.radians(55), 0, 0), 8)
@@ -944,6 +1263,8 @@ def scene_props(sc, rigs, N):
                 for f in range(1, N + 1, 3):
                     ld.energy = 1500 if ((f // 9) + k) % 2 else 50
                     ld.keyframe_insert("energy", frame=f)
+        elif t in LIB.PROPS:
+            LIB.build_prop(p)
         elif t == "stars":
             rng = random.Random(3)
             for k in range(60):
@@ -983,6 +1304,16 @@ def setup_camera(sc, rigs, actor_infos, N):
         cd.dof.focus_object = tgt
         cd.dof.aperture_fstop = 2.2 if shot == "close" else 4.0
     pts = [a for a in actor_infos.values()]
+    if shot not in ("close",) and not sc.get("tight") and len(pts) > 1:  # widen until every cast member fits
+        az_ = math.radians(sc.get("angle", 0))
+        xs = []
+        for a in pts:
+            for pr in (0.0, 1.0):
+                px, py = a["at"][0] + a["move"][0] * pr, a["at"][1] + a["move"][1] * pr
+                xs.append(px * math.cos(az_) + py * math.sin(az_))
+        width = (max(xs) - min(xs)) + 2.0  # + about one body width of margin each side
+        half_h = math.tan(math.atan(18 / cd.lens)) * 9 / 16  # tan(horizontal half-FOV) for 9:16
+        D = max(D, width / (2 * half_h))
     for f in range(1, N + 1):
         t = (f - 1) / FPS
         u = ease((f - 1) / max(1, N - 1))
@@ -1081,7 +1412,7 @@ def setup_render(spec, N, out):
     try:
         scn.view_settings.view_transform = "AgX"
         scn.view_settings.look = "AgX - Punchy"
-        scn.view_settings.exposure = 0.35  # bright, cheerful look by default
+        scn.view_settings.exposure = SPEC.pop("exposure", 0.35)  # bright, cheerful look by default
     except Exception:
         try:
             scn.view_settings.view_transform = "Standard"
@@ -1119,6 +1450,8 @@ def build_shot(spec, shot, out):
     info = set_scene(sc, random.Random(sc.get("seed", 42)))
     SET["on"] = False
     set_world_and_lights(sc, info)
+    if shot.get("backdrop_image"):  # hybrid: AI-painted background on a big plane behind the 3D set
+        backdrop(shot["backdrop_image"], sc)
     rigs, infos = {}, {}
     dur = N / FPS
     chars = spec["characters"]
@@ -1156,6 +1489,17 @@ def build_shot(spec, shot, out):
             yaw = face_yaw(face, at)
         if pp.get("kind") == "dog":
             r = make_dog(nm, pp, rng)
+        elif pp.get("kind") == "robot":
+            pp["_mood"] = a.get("mood", "happy")
+            r = make_robot(nm, pp, rng)
+            if a.get("hold"):
+                e = empty("held", (0, -0.1, -0.85), r.arms[1])
+                e.rotation_euler = (math.pi / 2, 0, 0)
+                e.scale = (0.55, 0.55, 0.55)
+                if a["hold"] in LIB.PROPS:
+                    LIB.PROPS[a["hold"]]({"type": a["hold"]}, e)
+            if a.get("say") or a.get("bubble"):
+                make_bubble(r, a.get("say") or a.get("bubble"))
         else:
             if a.get("hold") == "backpack" or a.get("backpack"):
                 pp["backpack"] = pp.get("backpack") or "#16a34a"
@@ -1163,16 +1507,31 @@ def build_shot(spec, shot, out):
             set_brows(r)
             if a.get("hold") and a["hold"] != "backpack":
                 attach_prop(r, a["hold"])
+            act0 = a.get("action", "idle")
+            bub = a.get("say") or a.get("bubble") or {"think": "?", "scratch_head": "?", "sleepwalk": "Zzz", "sleep": "Zzz",
+                                      "gasp": "!"}.get(act0)
+            if bub:
+                make_bubble(r, bub)
+            if act0 == "cry":
+                make_tears(r, N)
+            if a.get("hat_off"):  # hat pops off and tumbles away (laughing so hard...)
+                tags = ("_chef", "_puff", "_dcap", "_dbrim", "_bea", "_pom", "_brim", "_top", "_wbrim", "_wcone", "_ph", "_cbrim", "_ctop", "_cap")
+                for ob in [o for o in r.neck.children if any(tg in o.name for tg in tags)]:
+                    x0_, y0_, z0_ = ob.location
+                    for f in range(1, N + 1, 2):
+                        tt = max(0.0, (f - 1) / FPS - 0.4)
+                        key(ob, "location", (x0_ + 0.5 * tt, y0_ + 0.6 * tt, z0_ + 2.2 * tt - 2.6 * tt * tt), f)
+                        key(ob, "rotation_euler", (1.8 * tt, 0.9 * tt, 0), f)
         speaker = sc.get("speaker") == nm
         words = [(w0, w1) for w0, w1 in shot.get("words", [])] if speaker else []
-        ai = {"at": at, "move": mv, "yaw": yaw, "dur": dur, "phase": a.get("_phase", rng.uniform(0, 3)),
-              "hold": a.get("hold"), "speaker": speaker, "words": words, "scale": pp.get("scale", 1.0),
+        ai = {"at": at, "move": mv, "yaw": yaw, "dur": dur, "phase": a.get("_phase", rng.uniform(0, 3)), "z": a.get("z", 0.0),
+              "hold": a.get("hold"), "speaker": speaker, "door": a.get("door"), "words": words, "scale": pp.get("scale", 1.0),
               "move_ease": a.get("move_ease"), "shake": a.get("shake", 0)}
         rigs[nm] = r
         infos[nm] = ai
         for f in range(1, N + 1):
             t = (f - 1) / FPS
-            (pose_dog if r.kind == "dog" else pose_avatar)(r, act, t, f, ai)
+            {"dog": pose_dog, "robot": pose_robot}.get(r.kind, pose_avatar)(r, act, t, f, ai)
     scene_props(sc, rigs, N)
     setup_camera(sc, rigs, {k: v for k, v in infos.items() if not k.startswith("x") or not sc.get("cast")}, N)
     for ob in FACE_CAMERA:
@@ -1222,7 +1581,39 @@ def random_person(rng, kind, g):
     return p
 
 
+def backdrop(path, sc):
+    img = bpy.data.images.load(path)
+    w, h = img.size
+    H_ = 26.0
+    W_ = H_ * w / max(1, h) * 1.6
+    m = bpy.data.materials.new("backdrop")
+    m.use_nodes = True
+    nt = m.node_tree
+    for n in list(nt.nodes):
+        nt.nodes.remove(n)
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    em = nt.nodes.new("ShaderNodeEmission")
+    tex = nt.nodes.new("ShaderNodeTexImage")
+    tex.image = img
+    tex.extension = "EXTEND"
+    nt.links.new(tex.outputs["Color"], em.inputs["Color"])
+    em.inputs["Strength"].default_value = 1.0
+    nt.links.new(em.outputs[0], out.inputs["Surface"])
+    bm = bmesh.new()
+    bmesh.ops.create_grid(bm, x_segments=1, y_segments=1, size=0.5)
+    uv = bm.loops.layers.uv.new()
+    for f in bm.faces:
+        for lp in f.loops:
+            lp[uv].uv = (lp.vert.co.x + 0.5, lp.vert.co.y + 0.5)
+    for v in bm.verts:
+        v.co.x *= W_; v.co.y *= H_
+    ob = finish_mesh("backdrop", bm, m, (0, sc.get("backdrop_y", 16), H_ / 2 - 3), None, rot=(math.pi / 2, 0, 0), smooth=False)
+    ob.visible_shadow = False
+
+
 def main():
+    # share this module's helpers and state with the library
+    LIB.__dict__.update({k: v for k, v in globals().items() if not k.startswith("__") and k != "LIB"})
     argv = sys.argv[sys.argv.index("--") + 1:]
     spec = json.load(open(argv[0], encoding="utf-8"))
     out_dir = argv[1]

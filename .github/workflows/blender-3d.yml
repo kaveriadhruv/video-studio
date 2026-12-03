@@ -6,7 +6,7 @@ on:
     inputs:
       script:
         description: "episode script"
-        default: "scripts/tests/ep005_blender.json"
+        default: "scripts/tests/ep007_blender.json"
       engine:
         description: "eevee | cycles | workbench"
         default: "eevee"
@@ -14,7 +14,7 @@ on:
     branches: ["claude/blender-3d-*"]
     paths: ["rvp/blender/**", "scripts/*_blender.json", ".github/workflows/blender-3d.yml"]
 env:
-  SCRIPT: ${{ inputs.script || 'scripts/tests/ep005_blender.json' }}
+  SCRIPT: ${{ inputs.script || 'scripts/tests/ep007_blender.json' }}
   BLENDER_ENGINE: ${{ inputs.engine || 'eevee' }}
   BLENDER_VER: "4.5.17"
   PARTS: 20

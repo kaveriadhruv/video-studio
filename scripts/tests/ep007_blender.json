@@ -1,0 +1,818 @@
+{
+ "id": "ep007_blender",
+ "renderer": "blender",
+ "title": "The Cookie Thief Was Hiding In Plain Sight",
+ "description": "Every night the bakery's cookies vanished, even after Mr. Crumb bought a robot guard. Detective Nia set a flour trap, and the tracks led somewhere nobody expected...",
+ "tags": [
+  "mystery story",
+  "animated story",
+  "3d animation",
+  "storytime",
+  "robot"
+ ],
+ "thumbnail_text": "WHO took the cookies?!",
+ "thumb_shot": 12,
+ "voice": {
+  "name": "en-US-EmmaNeural",
+  "rate": "+6%"
+ },
+ "characters": {
+  "nia": "a blocky avatar girl detective named Nia with a black afro puff, brown detective cap, tan trench coat, brown skin and a magnifying glass",
+  "baker": "a blocky avatar baker named Mr. Crumb, tall, with a tall white chef hat, round glasses, a flour-dusted apron and a sleepy smile",
+  "bolt": "a friendly boxy silver robot guard named Bolt on two small wheels, with a square head, round blue glowing eyes, a short antenna and a small square door on its belly"
+ },
+ "shots": [
+  {
+   "text": "Every night, all the cookies in Mr. Crumb's bakery disappeared.",
+   "scene": {
+    "set": "bakery",
+    "empty_case": true,
+    "cast": {
+     "baker": {
+      "action": "gasp",
+      "mood": "surprised",
+      "at": [
+       -2.2,
+       1.3
+      ]
+     }
+    },
+    "focus": "baker",
+    "shot": "medium",
+    "camera": "dolly_in",
+    "shake": 0.08
+   }
+  },
+  {
+   "text": "So he bought a robot guard named Bolt to stop the thief.",
+   "scene": {
+    "set": "bakery",
+    "cast": {
+     "baker": {
+      "action": "point",
+      "mood": "proud",
+      "at": [
+       -1.5,
+       0.8
+      ],
+      "face": 70
+     },
+     "bolt": {
+      "action": "wave",
+      "mood": "happy",
+      "at": [
+       1.4,
+       0.9
+      ],
+      "face": -20
+     }
+    },
+    "shot": "medium",
+    "distance": 1.35,
+    "camera": "orbit_right"
+   }
+  },
+  {
+   "text": "But the next morning, the cookies were gone again!",
+   "scene": {
+    "set": "bakery",
+    "empty_case": true,
+    "cast": {
+     "baker": {
+      "action": "scared",
+      "mood": "surprised",
+      "at": [
+       -2.2,
+       1.3
+      ],
+      "face": 10
+     },
+     "bolt": {
+      "action": "idle",
+      "mood": "happy",
+      "at": [
+       0.6,
+       1.6
+      ],
+      "face": -20
+     }
+    },
+    "shot": "medium",
+    "distance": 1.3,
+    "camera": "orbit_left"
+   }
+  },
+  {
+   "text": "I'm Nia, the best kid detective in town. I took the case.",
+   "scene": {
+    "set": "street",
+    "props": [
+     {
+      "type": "sign",
+      "text": "BAKERY",
+      "at": [
+       2.6,
+       3.4
+      ]
+     }
+    ],
+    "cast": {
+     "nia": {
+      "action": "point",
+      "hold": "magnifier",
+      "mood": "proud",
+      "at": [
+       0,
+       0.6
+      ],
+      "face": -15
+     }
+    },
+    "speaker": "nia",
+    "focus": "nia",
+    "shot": "medium",
+    "camera": "dolly_in"
+   }
+  },
+  {
+   "text": "Clue one: the door was locked. Only Mr. Crumb has the key.",
+   "scene": {
+    "set": "bakery",
+    "props": [
+     {
+      "type": "door",
+      "locked": true,
+      "at": [
+       3.6,
+       4.3
+      ]
+     }
+    ],
+    "cast": {
+     "baker": {
+      "action": "point",
+      "hold": "key",
+      "mood": "happy",
+      "at": [
+       2.4,
+       2.4
+      ],
+      "face": -10
+     },
+     "nia": {
+      "action": "think",
+      "mood": "confused",
+      "at": [
+       0.4,
+       1.8
+      ],
+      "face": 30
+     }
+    },
+    "label": "Clue 1",
+    "shot": "medium",
+    "distance": 1.3,
+    "target": [
+     1.4,
+     2.2
+    ],
+    "camera": "static"
+   }
+  },
+  {
+   "text": "Clue two: Bolt said All cookies safe! every single morning.",
+   "scene": {
+    "set": "bakery",
+    "cast": {
+     "bolt": {
+      "action": "talk",
+      "say": "ALL COOKIES SAFE!",
+      "mood": "happy",
+      "at": [
+       1.0,
+       1.2
+      ],
+      "face": -15
+     },
+     "nia": {
+      "action": "idle",
+      "mood": "confused",
+      "at": [
+       -1.3,
+       0.9
+      ],
+      "face": 40
+     }
+    },
+    "label": "Clue 2",
+    "shot": "medium",
+    "distance": 1.35,
+    "camera": "orbit_right"
+   }
+  },
+  {
+   "text": "Weird. Then I spotted a tiny crumb on Bolt's belly door.",
+   "scene": {
+    "set": "bakery",
+    "props": [
+     {
+      "type": "cookie",
+      "at": [
+       0.95,
+       0.2
+      ],
+      "z": 1.05,
+      "scale": 0.4
+     }
+    ],
+    "cast": {
+     "nia": {
+      "action": "point",
+      "hold": "magnifier",
+      "mood": "surprised",
+      "at": [
+       -0.7,
+       0.1
+      ],
+      "face": 65
+     },
+     "bolt": {
+      "action": "idle",
+      "mood": "happy",
+      "at": [
+       0.95,
+       0.62
+      ],
+      "face": -10
+     }
+    },
+    "speaker": "nia",
+    "target": [
+     0.2,
+     0.4
+    ],
+    "shot": "close",
+    "distance": 1.45,
+    "target_z": -0.7,
+    "camera": "dolly_in"
+   }
+  },
+  {
+   "text": "That night, I sprinkled flour all over the bakery floor.",
+   "scene": {
+    "set": "bakery",
+    "time": "night",
+    "label": "That night",
+    "props": [
+     {
+      "type": "flour_floor",
+      "at": [
+       0.4,
+       0.4
+      ],
+      "size": 2.4
+     },
+     {
+      "type": "flour_bag",
+      "at": [
+       1.6,
+       0.2
+      ]
+     },
+     {
+      "type": "flour_cloud",
+      "at": [
+       0.5,
+       -0.3
+      ],
+      "scale": 0.5
+     }
+    ],
+    "cast": {
+     "nia": {
+      "action": "sprinkle",
+      "mood": "happy",
+      "at": [
+       -0.6,
+       0.6
+      ],
+      "face": 30
+     }
+    },
+    "speaker": "nia",
+    "focus": "nia",
+    "shot": "medium",
+    "distance": 1.3,
+    "camera": "crane_down"
+   }
+  },
+  {
+   "text": "Then I hid behind the counter and waited.",
+   "scene": {
+    "set": "bakery",
+    "time": "night",
+    "props": [
+     {
+      "type": "counter",
+      "w": 3.2,
+      "at": [
+       0,
+       0
+      ]
+     },
+     {
+      "type": "flour_floor",
+      "at": [
+       0,
+       -1.5
+      ],
+      "size": 2
+     }
+    ],
+    "cast": {
+     "nia": {
+      "action": "peek",
+      "mood": "determined",
+      "at": [
+       0,
+       0.9
+      ]
+     }
+    },
+    "speaker": "nia",
+    "focus": "nia",
+    "shot": "medium",
+    "target_z": -0.4,
+    "camera": "static"
+   }
+  },
+  {
+   "text": "At midnight, I heard a soft beep and wheels rolling.",
+   "scene": {
+    "set": "bakery",
+    "time": "night",
+    "label": "Midnight",
+    "props": [
+     {
+      "type": "clock",
+      "time": "12:00",
+      "at": [
+       0,
+       4.3
+      ],
+      "z": 3.4,
+      "size": 0.9
+     }
+    ],
+    "cast": {
+     "bolt": {
+      "action": "idle",
+      "mood": "happy",
+      "at": [
+       1.7,
+       2.6
+      ],
+      "face": -40
+     }
+    },
+    "target": [
+     0.6,
+     3.4
+    ],
+    "shot": "medium",
+    "target_z": 1.4,
+    "camera": "dolly_in",
+    "shake": 0.05
+   }
+  },
+  {
+   "text": "In the flour, there were no footprints. Only wheel tracks!",
+   "scene": {
+    "set": "bakery",
+    "time": "night",
+    "props": [
+     {
+      "type": "flour_floor",
+      "at": [
+       0,
+       1.2
+      ],
+      "size": 3
+     },
+     {
+      "type": "tracks",
+      "at": [
+       -0.6,
+       -0.6
+      ],
+      "to": [
+       1.6,
+       4.0
+      ],
+      "color": "#9ca3af"
+     }
+    ],
+    "cast": {
+     "nia": {
+      "action": "gasp",
+      "mood": "surprised",
+      "at": [
+       -1.2,
+       0.5
+      ],
+      "face": 40
+     }
+    },
+    "target": [
+     0,
+     1.2
+    ],
+    "shot": "high",
+    "distance": 0.75,
+    "camera": "static"
+   }
+  },
+  {
+   "text": "I followed the tracks, straight to Bolt.",
+   "scene": {
+    "set": "bakery",
+    "time": "night",
+    "props": [
+     {
+      "type": "flour_floor",
+      "at": [
+       0,
+       0.6
+      ],
+      "size": 3
+     },
+     {
+      "type": "tracks",
+      "at": [
+       1.6,
+       -1.2
+      ],
+      "to": [
+       -2.2,
+       1.3
+      ]
+     }
+    ],
+    "cast": {
+     "nia": {
+      "action": "sneak",
+      "mood": "determined",
+      "at": [
+       2.2,
+       -0.8
+      ],
+      "move": [
+       -1.6,
+       1.0
+      ]
+     },
+     "bolt": {
+      "action": "idle",
+      "mood": "happy",
+      "at": [
+       -2.2,
+       1.6
+      ],
+      "face": "back"
+     }
+    },
+    "speaker": "nia",
+    "target": [
+     -0.3,
+     0.8
+    ],
+    "shot": "wide",
+    "distance": 0.9,
+    "camera": "orbit_left"
+   }
+  },
+  {
+   "text": "Bolt was opening his belly door and putting cookies inside!",
+   "scene": {
+    "set": "bakery",
+    "time": "night",
+    "cast": {
+     "bolt": {
+      "action": "place_in_belly",
+      "mood": "happy",
+      "at": [
+       -2.0,
+       1.5
+      ],
+      "face": 25
+     },
+     "nia": {
+      "action": "gasp",
+      "mood": "surprised",
+      "at": [
+       1.6,
+       0.7
+      ],
+      "face": -55
+     }
+    },
+    "shot": "medium",
+    "camera": "orbit_right"
+   }
+  },
+  {
+   "text": "Bolt wasn't stealing. Mr. Crumb told him: Keep every cookie safe.",
+   "scene": {
+    "set": "bakery",
+    "grade": "flashback",
+    "label": "Flashback",
+    "cast": {
+     "baker": {
+      "action": "point",
+      "say": "KEEP EVERY COOKIE SAFE!",
+      "mood": "determined",
+      "at": [
+       -1.2,
+       0.7
+      ],
+      "face": 65
+     },
+     "bolt": {
+      "action": "nod",
+      "mood": "happy",
+      "at": [
+       1.3,
+       0.9
+      ],
+      "face": -40
+     }
+    },
+    "shot": "medium",
+    "distance": 1.35,
+    "camera": "static"
+   }
+  },
+  {
+   "text": "So every night, Bolt locked them in his belly. The safest place he knew.",
+   "scene": {
+    "set": "bakery",
+    "time": "night",
+    "props": [
+     {
+      "type": "lock_icon",
+      "at": [
+       0,
+       -0.55
+      ],
+      "z": 1.5,
+      "scale": 0.7
+     }
+    ],
+    "cast": {
+     "bolt": {
+      "action": "close_belly",
+      "mood": "proud",
+      "at": [
+       0,
+       0.2
+      ]
+     }
+    },
+    "focus": "bolt",
+    "shot": "medium",
+    "distance": 0.85,
+    "camera": "dolly_in"
+   }
+  },
+  {
+   "text": "He'd been hiding all the cookies for a week!",
+   "scene": {
+    "set": "bakery",
+    "props": [
+     {
+      "type": "cookie_pile",
+      "at": [
+       0,
+       -0.4
+      ],
+      "count": 36
+     }
+    ],
+    "cast": {
+     "bolt": {
+      "action": "spill",
+      "mood": "happy",
+      "at": [
+       0,
+       0.5
+      ]
+     },
+     "nia": {
+      "action": "gasp",
+      "mood": "surprised",
+      "at": [
+       -1.8,
+       0.2
+      ],
+      "face": 40
+     },
+     "baker": {
+      "action": "gasp",
+      "mood": "surprised",
+      "at": [
+       1.9,
+       0.3
+      ],
+      "face": -40
+     }
+    },
+    "shot": "medium",
+    "distance": 1.55,
+    "camera": "dolly_out"
+   }
+  },
+  {
+   "text": "Mr. Crumb laughed so hard his chef hat fell off.",
+   "scene": {
+    "set": "bakery",
+    "cast": {
+     "baker": {
+      "action": "laugh",
+      "mood": "laughing",
+      "hat_off": true,
+      "at": [
+       0.4,
+       0.6
+      ],
+      "face": -10
+     },
+     "nia": {
+      "action": "laugh",
+      "mood": "laughing",
+      "at": [
+       -1.7,
+       0.5
+      ],
+      "face": 30
+     }
+    },
+    "shot": "medium",
+    "camera": "static"
+   }
+  },
+  {
+   "text": "He gave Bolt a new rule: Keep every customer happy.",
+   "scene": {
+    "set": "bakery",
+    "cast": {
+     "baker": {
+      "action": "explain",
+      "say": "KEEP EVERY CUSTOMER HAPPY!",
+      "mood": "happy",
+      "at": [
+       -1.2,
+       0.7
+      ],
+      "face": 60
+     },
+     "bolt": {
+      "action": "nod",
+      "mood": "happy",
+      "at": [
+       1.3,
+       0.9
+      ],
+      "face": -40
+     }
+    },
+    "shot": "medium",
+    "distance": 1.35,
+    "camera": "orbit_left"
+   }
+  },
+  {
+   "text": "Now Bolt hands a free cookie to every kid who walks in.",
+   "scene": {
+    "set": "bakery",
+    "cast": {
+     "bolt": {
+      "action": "hand",
+      "hold": "cookie",
+      "mood": "happy",
+      "at": [
+       -0.7,
+       1.0
+      ],
+      "face": 60
+     },
+     "nia": {
+      "action": "clap",
+      "mood": "happy",
+      "at": [
+       -2.0,
+       2.2
+      ],
+      "face": 20
+     },
+     "baker": {
+      "action": "thumbs_up",
+      "mood": "happy",
+      "at": [
+       2.1,
+       2.2
+      ],
+      "face": -20
+     }
+    },
+    "extras": [
+     {
+      "n": 1,
+      "seed": 31,
+      "action": "cheer",
+      "mood": "happy",
+      "at": [
+       0.9,
+       0.7
+      ],
+      "spread": [
+       0,
+       0
+      ],
+      "face": -60
+     }
+    ],
+    "shot": "medium",
+    "distance": 1.2,
+    "target": [
+     0.1,
+     1.0
+    ],
+    "camera": "orbit_right"
+   }
+  },
+  {
+   "text": "What funny mistake would YOUR robot make?",
+   "scene": {
+    "set": "street",
+    "props": [
+     {
+      "type": "sign",
+      "text": "BAKERY",
+      "at": [
+       0,
+       3.6
+      ]
+     },
+     {
+      "type": "balloons",
+      "at": [
+       -3.2,
+       2.6
+      ]
+     },
+     {
+      "type": "balloons",
+      "at": [
+       3.2,
+       2.6
+      ]
+     }
+    ],
+    "cast": {
+     "nia": {
+      "action": "wave",
+      "mood": "happy",
+      "at": [
+       -1.8,
+       0.3
+      ]
+     },
+     "baker": {
+      "action": "wave",
+      "mood": "happy",
+      "at": [
+       0,
+       0.6
+      ]
+     },
+     "bolt": {
+      "action": "wave",
+      "mood": "happy",
+      "at": [
+       1.8,
+       0.4
+      ]
+     }
+    },
+    "speaker": "nia",
+    "target": [
+     0,
+     0.4
+    ],
+    "shot": "wide",
+    "distance": 0.8,
+    "camera": "dolly_out"
+   }
+  }
+ ]
+}
