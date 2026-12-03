@@ -19,4 +19,12 @@
   detector, captions never cross a cut, lens-blocking set pieces hidden, frame-exact cuts (ep007's "jumps" were real
   cuts drifting ~1 frame per shot, also nudging video vs narration).
 
-**In progress**: dry run of this branch + final ep005_blender video.
+- Story-telling upgrade (ep007 feedback): structured `"scene"` spec per shot with a fixed vocabulary
+  (`rvp/blender/LIBRARY.md`): 26 sets (bakery, kitchen, classroom, living room, lab, library, hospital, castle,
+  spaceship, street, park, beach, desert, snow, rooftop, sky, space, ...), 120+ props, 45 actions, 12 moods,
+  costumes, robot and dog characters, speech/thought bubbles, on-screen labels, colour grades (flashback),
+  optional AI backdrop. Older scripts are auto-mapped from their prompts. Camera auto-widens so all cast fit.
+- Per-shot clip reuse: only shots whose spec or builder code changed re-render.
+- Test: `scripts/tests/ep007_blender.json` (the approved v2 ep007 script).
+
+**In progress**: final cloud render of ep007_blender + dry run.
