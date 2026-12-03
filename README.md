@@ -81,7 +81,12 @@ orbits/dollies. Characters look identical in every shot; the camera never clips 
 3 runs in a row (`blender.max_attempts`), that episode falls back to the AI image pipeline. Episodes already started on
 the AI pipeline before the switch keep using it.
 
-**Daily scripts need no changes:** shots without a `"blender"` block get one automatically from their `prompt` text
+**Scene specs (recommended):** each shot can carry a structured `"scene"` (set, time, props with positions, each
+character's action/mood/held item/speech bubble, camera, on-screen `label`, colour `grade`, optional AI `backdrop`)
+using the fixed vocabulary in [rvp/blender/LIBRARY.md](rvp/blender/LIBRARY.md): 26 sets, 120+ props, 45 actions,
+12 moods, costumes, robots/dogs. Example: `scripts/tests/ep007_blender.json`.
+
+**Daily scripts without specs still work:** shots without a `"blender"` block get one automatically from their `prompt` text
 (scene, time of day, fog, who is in it, action, mood, props, camera). Hand-written `"blender"` blocks (below) look
 better, especially for fantasy elements that can't be built automatically.
 
