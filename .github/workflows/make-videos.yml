@@ -53,8 +53,8 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: output/${{ needs.plan.outputs.id }}/blender
-          key: shots-${{ needs.plan.outputs.id }}-${{ matrix.part }}-${{ github.run_id }}
-          restore-keys: shots-${{ needs.plan.outputs.id }}-${{ matrix.part }}-
+          key: shots-${{ needs.plan.outputs.id }}-${{ hashFiles(needs.plan.outputs.script, 'rvp/blender/build.py') }}-${{ matrix.part }}-${{ github.run_id }}
+          restore-keys: shots-${{ needs.plan.outputs.id }}-${{ hashFiles(needs.plan.outputs.script, 'rvp/blender/build.py') }}-${{ matrix.part }}-
       - name: Install Blender + tools
         run: |
           sudo apt-get update -q
@@ -78,7 +78,7 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: output/${{ needs.plan.outputs.id }}/blender
-          key: shots-${{ needs.plan.outputs.id }}-${{ matrix.part }}-${{ github.run_id }}
+          key: shots-${{ needs.plan.outputs.id }}-${{ hashFiles(needs.plan.outputs.script, 'rvp/blender/build.py') }}-${{ matrix.part }}-${{ github.run_id }}
       - uses: actions/upload-artifact@v4
         with:
           name: shots-${{ matrix.part }}
