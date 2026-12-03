@@ -70,22 +70,36 @@ Cast options: `name`, `skin`, `shirt`, `pants`, `accent`, `hair` (`short` `spiky
 - YouTube demonetizes "mass-produced / repetitive" content. Keep stories original, vary voices and footage, and mix in videos you play and commentate yourself.
 - The audience is young: keep it clean, and leave "made for kids" off only if the content is genuinely aimed at teens+.
 
-## Optional: 3D Blender renderer (true 3D animation, opt-in)
+## 3D Blender renderer (default for daily episodes)
 
-Instead of AI images, an episode can be rendered as real 3D animation with Blender (free): procedurally built blocky
-characters that walk, jump, wave, sing and talk (mouth flaps on the narration's word timings), stylized sets, lights,
-fog, and camera orbits/dollies. Characters look identical in every shot. Narration, captions and muxing are the same
-as the cinematic pipeline. Code: `rvp/blender/` (`build.py` runs inside Blender, `__init__.py` drives it).
+Episodes are rendered as real 3D animation with Blender (free): procedurally built blocky characters that walk,
+jump, wave, sing and talk (mouth flaps on the narration's word timings), bright stylized sets, fog, and camera
+orbits/dollies. Characters look identical in every shot; the camera never clips through scenery. Code: `rvp/blender/`
+(`build.py` runs inside Blender, `__init__.py` drives it, `auto.py` converts plain shots, `review.py` checks frames).
 
-**Enable:** add `"renderer": "blender"` to the episode JSON (example: `scripts/tests/ep005_blender.json`). The daily cloud
-run skips these episodes unless `blender.daily: true` in `config.yaml`. Setting `video.renderer: blender` would make it
-the default for all cinematic episodes.
+**Default:** `video.renderer: blender` in `config.yaml`. A script can opt out with `"renderer": "ai"`. If Blender fails
+3 runs in a row (`blender.max_attempts`), that episode falls back to the AI image pipeline. Episodes already started on
+the AI pipeline before the switch keep using it.
+
+**Daily scripts need no changes:** shots without a `"blender"` block get one automatically from their `prompt` text
+(scene, time of day, fog, who is in it, action, mood, props, camera). Hand-written `"blender"` blocks (below) look
+better, especially for fantasy elements that can't be built automatically.
+
+**Sound** (`rvp/audio.py`): newer edge-tts voices, cleaned narration, free procedural background music (cheerful by day,
+soft at night, ducked under the voice), synthesized effects (whoosh on scene changes, rumble on shakes, pops for
+confetti, chimes, bird flutter), loudness-normalised to -14 LUFS with true peak <= -2 dBTP. No licensed audio.
+
+**Checks:** besides the usual video check, every frame is reviewed for blank/blocked frames and pops inside shots
+(`metadata.json` → `review`, reported as warnings).
 
 **Run locally:** install Blender 4.5 LTS (or set `BLENDER_BIN`), then
-`python studio.py blender scripts/tests/ep005_blender.json` (`--shots 0-3` renders a subset; clips cache in `output/<id>/blender/`).
+`python studio.py blender scripts/tests/ep005_blender.json` (`--shots 0-3` renders a subset; clips cache in
+`output/<id>/blender/`). A weak laptop GPU takes ~1 h at 40 % size (`BLENDER_PERCENT=40`).
 
-**Cloud:** `.github/workflows/blender-3d.yml` (Actions → blender-3d → Run workflow) renders the shots on up to 20 parallel free
-runners (Eevee on software OpenGL, ~18 s/frame, one runner per shot ≈ 30–45 min), stitches the video and attaches it as the `blender-video` artifact. It never uploads.
+**Cloud:** `make-videos.yml` runs `plan` → one free runner per shot (up to 20 in parallel, Eevee on software OpenGL,
+~18 s/frame, 20–60 min per shot; finished shots are cached between runs) → the usual render/check/upload/ntfy job.
+Pushes to `claude/blender-3d-*` branches run a dry-run test on `scripts/tests/ep005_auto.json`: no upload, no status
+commit. `blender-3d.yml` renders `scripts/tests/ep005_blender.json` (hand-written 3D blocks) as an artifact.
 
 **Per-shot `"blender"` block** (characters come from the episode's `characters` text: colours, hoodie, skirt, glasses,
 ponytail, curly, cap, etc.; override with `"blender_cast": {"lily": {"shirt": "#7c3aed"}}`):
