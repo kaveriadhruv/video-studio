@@ -4,7 +4,13 @@ Claude produces this channel's videos: writes episodes, renders, uploads (privat
 
 ## Rules
 - NEVER mention the name of the game platform this art style resembles (or its currency) in titles, narration, captions, tags or descriptions. Visual style is generic "blocky online game avatar".
-- 50–90 s vertical 9:16 (1080x1920), 16–26 shots, ~140–240 words. Simple, clear, original story (don't copy reference/ videos), hooky first line, satisfying ending + a question for viewers.
+- 35–45 s vertical 9:16 (1080x1920), 12–16 shots, ~90–120 words (short = watched to the end + replayed). Simple, clear, original story (don't copy reference/ videos).
+- VIRAL FORMAT (user-approved):
+  - HOOK in the first second: shot 1 is the most shocking/curious moment (start in the middle of the action, e.g. the robot caught with 500 cookies), and its narration is a punchy hook line. Shot 1's scene gets a big `label` hook text, 2–5 words + 1 emoji (e.g. "He stole 500 cookies 😱"). Then rewind: "It all started when...".
+  - LOOP ending: the last line flows back into the first line, so the video replays seamlessly (e.g. last line "...and that's why my robot..." → first line "...stole 500 cookies!"). Keep the viewer question in the description/pinned text instead of the last line when it would break the loop.
+  - CURIOSITY TITLE: under 60 chars, makes people need the answer ("My Robot Stole 500 Cookies... For A Reason"). No clickbait that the video doesn't deliver.
+  - SERIES: about every 3rd episode, bring back a recurring cast (Nia the kid detective + Bolt the robot) in a new case; mention "Case #N" in the title. Other episodes use new characters.
+  - Fast pace: no line over ~10 words, something changes on screen every shot.
 - STORY CLARITY (most important; the user rejected a confusing script). A viewer must understand the whole story from the narration alone, on one watch:
   - One main character, one goal, one problem. At most 2 other named characters. Introduce the hero by name in shot 1–2.
   - Clear three-act shape: setup (problem stated plainly by shot 3) → attempts/escalation → twist/solution → ending. Every line follows from the previous one (cause → effect). No time jumps or scene changes without saying so ("That night...", "Next morning...").
@@ -22,7 +28,7 @@ Claude produces this channel's videos: writes episodes, renders, uploads (privat
 - GROWTH: if growth.md exists, read it before writing and follow its guidance (themes, title style, series to continue) while still obeying all rules above.
 
 ## Current format: Blender 3D (default renderer, `video.renderer: blender` in config.yaml)
-- 16–26 shots, one narration line each (`"shots"` in scripts/epNNN.json). Each shot has `text`, `prompt` (AI fallback) AND a `"scene"` spec built ONLY from words in rvp/blender/LIBRARY.md (set, props, cast with action/mood/hold, speech/thought bubbles, labels, camera). Example: scripts/tests/ep007_blender.json. Read LIBRARY.md before writing.
+- 12–16 shots, one narration line each (`"shots"` in scripts/epNNN.json). Each shot has `text`, `prompt` (AI fallback) AND a `"scene"` spec built ONLY from words in rvp/blender/LIBRARY.md (set, props, cast with action/mood/hold, speech/thought bubbles, labels, camera). Example: scripts/tests/ep007_blender.json. Read LIBRARY.md before writing.
 - Every scene must SHOW its narration line: the right set, the props the line mentions, characters doing the action. Pick story settings/props that exist in the library; if something truly isn't there, use the optional AI backdrop described in LIBRARY.md.
 - Characters must be buildable as blocky avatars, robots or dogs (see LIBRARY.md); describe outfits/colors in `characters`.
 - Cloud: make-videos.yml renders each shot on its own runner, falls back to the AI pipeline after 3 Blender failures.

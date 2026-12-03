@@ -43,8 +43,8 @@ def check_video(video: Path, sheet: Path) -> dict:
     problems = []
     if (info["width"], info["height"]) != (1080, 1920):
         problems.append(f"resolution {info['width']}x{info['height']} (need 1080x1920)")
-    if not 40 <= info["duration"] <= 100:
-        problems.append(f"duration {info['duration']:.1f}s (need 40-100s)")
+    if not 30 <= info["duration"] <= 100:
+        problems.append(f"duration {info['duration']:.1f}s (need 30-100s)")
     if not info["has_audio"]:
         problems.append("no audio")
     if sum(b < 12 for b in info["brightness"]) >= 3:
