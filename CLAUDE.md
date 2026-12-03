@@ -21,8 +21,14 @@ Claude produces this channel's videos: writes episodes, renders, uploads (privat
 
 - GROWTH: if growth.md exists, read it before writing and follow its guidance (themes, title style, series to continue) while still obeying all rules above.
 
-## Current format: cinematic (`"shots"` in scripts/epNNN.json, see ep004.json)
-- 16–26 shots, one narration line each; `characters` descriptions are injected via `{key}` in prompts; `style` prefix shared.
+## Current format: Blender 3D (default renderer, `video.renderer: blender` in config.yaml)
+- 16–26 shots, one narration line each (`"shots"` in scripts/epNNN.json). Each shot has `text`, `prompt` (AI fallback) AND a `"scene"` spec built ONLY from words in rvp/blender/LIBRARY.md (set, props, cast with action/mood/hold, speech/thought bubbles, labels, camera). Example: scripts/tests/ep007_blender.json. Read LIBRARY.md before writing.
+- Every scene must SHOW its narration line: the right set, the props the line mentions, characters doing the action. Pick story settings/props that exist in the library; if something truly isn't there, use the optional AI backdrop described in LIBRARY.md.
+- Characters must be buildable as blocky avatars, robots or dogs (see LIBRARY.md); describe outfits/colors in `characters`.
+- Cloud: make-videos.yml renders each shot on its own runner, falls back to the AI pipeline after 3 Blender failures.
+
+## AI fallback pipeline (cinematic images)
+- `characters` descriptions are injected via `{key}` in prompts; `style` prefix shared.
 - Render: `python studio.py render scripts/epNNN.json` → images (Hugging Face FLUX free, ~15/day; falls back to Kaggle free GPU, max 2 sessions, user is dhruvkaveria) → motion + narrator + 1-word captions.
 - Images cache in output/epNNN/images — rerun render to resume.
 - Upload: `python studio.py upload output/epNNN` (private by default).
@@ -33,7 +39,7 @@ No credentials/ here; all secrets live in GitHub Actions secrets. Don't run rend
 - Status: read status/REVIEW.md (hourly checker), status/epNNN.json (`done`, youtube link, problems), status/stats.md (views), growth.md. Run logs: `gh run list` / `gh run view` if gh is available.
 - Retry a stuck episode: delete its `first_attempt`/problem fields in status/epNNN.json (or the file) and push.
 - Publishing/making public is done by the user in the YouTube Studio app.
-- Experimental Blender 3D pipeline: branch `claude/blender-3d-1468fe` (see status/BLENDER.md there). Never merge to main without user approval.
+- Blender 3D is live on main (merged with user approval). Code in rvp/blender/, vocabulary in rvp/blender/LIBRARY.md.
 - Reply in 1–3 short lines; user reads on a phone.
 
 ## Code map
