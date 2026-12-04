@@ -8,6 +8,7 @@
   python studio.py blender scripts/tests/ep005_blender.json [--shots 0-3]   3D Blender render
 """
 import argparse
+import os
 import sys
 import json
 from pathlib import Path
@@ -59,9 +60,45 @@ def main() -> None:
     sub.add_parser("whoami"); sub.add_parser("status"); sub.add_parser("cloud-run"); sub.add_parser("stats")
     sub.add_parser("plan")
     li = sub.add_parser("lint"); li.add_argument("script")
+    sub.add_parser("ig-sync")
     a = ap.parse_args()
 
-    if a.cmd == "lint":  # viral-format checker the writer must pass before committing
+    if a.cmd == "ig-sync":  # post a Reel for each video the user has made public on YouTube
+        from rvp import instagram
+        from rvp.notify import notify
+        if not instagram.configured():
+            sys.exit(print("Instagram not configured") or 0)
+        from rvp.youtube import get_service
+        yt = get_service()
+        for sf in sorted((ROOT / "status").glob("ep*.json")):
+            d = json.loads(sf.read_text(encoding="utf-8"))
+            if not d.get("done") or not d.get("youtube") or d.get("instagram"):
+                continue
+            vid = d["youtube"].rsplit("/", 1)[-1]
+            it = yt.videos().list(part="status", id=vid).execute().get("items", [])
+            if not it or it[0]["status"]["privacyStatus"] != "public":
+                continue
+            video = ROOT / "output" / sf.stem / "video.mp4"
+            if not video.exists() and d.get("run_id"):
+                import subprocess
+                subprocess.run(["gh", "run", "download", d["run_id"], "-n", d["artifact"], "-D", str(ROOT / "dl")], check=False)
+                found = list((ROOT / "dl").rglob(f"{sf.stem}/video.mp4"))
+                video = found[0] if found else video
+            if not video.exists():
+                print(f"{sf.stem}: public, but video file not found; skipping"); continue
+            ep = json.loads((ROOT / "scripts" / f"{sf.stem}.json").read_text(encoding="utf-8"))
+            from rvp.core import load_config
+            cfg = load_config()
+            meta = {"title": ep["title"], "description": ep.get("description", ""), "tags": ep.get("tags", []) + cfg["channel"]["default_tags"]}
+            try:
+                d["instagram"] = instagram.post_reel(video, instagram.caption_for(meta))
+                notify(f"Posted on Instagram: {sf.stem}", ep["title"], click=d["instagram"] if d["instagram"].startswith("http") else None, tags="camera")
+            except Exception as e:
+                d["instagram_error"] = str(e)[:300]
+                notify(f"Instagram problem: {sf.stem}", str(e)[:200], priority="high", tags="warning")
+            sf.write_text(json.dumps(d, indent=2))
+            print(sf.stem, d.get("instagram") or d.get("instagram_error"))
+    elif a.cmd == "lint":  # viral-format checker the writer must pass before committing
         from rvp.lint import lint
         probs = lint(a.script)
         print("OK" if not probs else "FIX:\n- " + "\n- ".join(probs))
@@ -157,6 +194,9 @@ def main() -> None:
                 info["note"] = "no YouTube credentials"
             st.write_text(json.dumps(info, indent=2))
             print(json.dumps(info, indent=2))
+            if os.environ.get("GITHUB_RUN_ID"):  # lets ig-sync fetch this video later
+                info["run_id"], info["artifact"] = os.environ["GITHUB_RUN_ID"], f"videos-{os.environ.get('GITHUB_RUN_NUMBER')}"
+                st.write_text(json.dumps(info, indent=2))
             if info["done"]:
                 vid = info["youtube"].rsplit("/", 1)[-1]
                 notify(f"Video ready: {ep['id']}", f"{ep['title']}\nUploaded as private. Tap to review and publish.",

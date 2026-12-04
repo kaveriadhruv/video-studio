@@ -1,0 +1,40 @@
+name: instagram
+on:
+  schedule:
+    - cron: "*/30 * * * *"   # every 30 min: post a Reel for each video the user made public on YouTube
+  workflow_dispatch:
+concurrency:
+  group: instagram
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q -r requirements.txt
+      - name: Post new public videos as Reels
+        env:
+          YT_TOKEN_JSON: ${{ secrets.YT_TOKEN_JSON }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p credentials
+          printf %s "$YT_TOKEN_JSON" > credentials/token.json
+          printf %s "$YT_CLIENT_SECRET" > credentials/client_secret.json
+          python studio.py ig-sync
+      - name: Record status
+        if: always()
+        run: |
+          git config user.name "video-bot"
+          git config user.email "video-bot@users.noreply.github.com"
+          git add status
+          git diff --cached --quiet || { git commit -m "Instagram sync"; for i in 1 2 3 4 5; do git pull --rebase -X theirs && git push && break; git rebase --abort 2>/dev/null; sleep 10; done; }
