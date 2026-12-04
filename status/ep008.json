@@ -31,5 +31,7 @@
     "duration": "PT42S",
     "ok": true
   },
-  "done": true
+  "done": true,
+  "run_id": "47264004848",
+  "artifact": "videos-34"
 }

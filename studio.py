@@ -145,7 +145,6 @@ def main() -> None:
         (ROOT / "status" / "stats.md").write_text(text, encoding="utf-8")
         print(text)
     elif a.cmd == "plan":  # GitHub Actions: which episode is next, and does it need the parallel Blender jobs?
-        import os
         from rvp.core import uses_blender
         sp = next_episode()
         ep = json.loads(sp.read_text(encoding="utf-8")) if sp else {}
