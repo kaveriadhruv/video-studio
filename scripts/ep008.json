@@ -627,5 +627,6 @@
       },
       "shake": true
     }
-  ]
+  ],
+  "hold_for_review": true
 }

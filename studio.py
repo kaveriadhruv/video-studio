@@ -182,6 +182,13 @@ def main() -> None:
                 notify(f"Test render OK: {ep['id']}", f"{ep['title']}\n{info['renderer']} render passed checks (not uploaded).",
                        tags="white_check_mark")
                 break
+            if ep.get("hold_for_review"):  # re-made video: Dhruv approves before any upload
+                info["done"], info["held"] = True, True
+                if os.environ.get("GITHUB_RUN_ID"):
+                    info["run_id"], info["artifact"] = os.environ["GITHUB_RUN_ID"], f"videos-{os.environ.get('GITHUB_RUN_NUMBER')}"
+                st.write_text(json.dumps(info, indent=2))
+                notify(f"Ready for review: {ep['id']}", f"{ep['title']} - rendered, NOT uploaded. Waiting for your approval.", tags="eyes")
+                break
             if (ROOT / "credentials" / "token.json").exists():
                 from rvp.youtube import upload
                 url = upload(out)

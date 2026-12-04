@@ -617,63 +617,80 @@ OBSTACLES = {"bed": 1.1, "table": 0.9, "desk": 0.9, "sofa": 1.1, "couch": 1.1, "
 
 
 def stage_cast(sc, dur):
-    """Fix the things that make movement look wrong: running on the spot, legs out of sync with the
-    ground speed (sliding), walking sideways, characters overlapping each other or passing through furniture."""
+    """Fix what makes movement look wrong: running on the spot, sliding feet, walking sideways,
+    characters overlapping each other, running into furniture, story props hidden."""
     cast = sc.get("cast", {})
     obs = [(p["at"][0], p["at"][1], OBSTACLES[p["type"]] * p.get("scale", 1.0))
            for p in sc.get("props", []) if p.get("type") in OBSTACLES and "at" in p and not p.get("rot")]
     if sc.get("set") == "bedroom":  # the set's own bed (2.4 x 3.6 at bed_x, 1.6)
         bx = sc.get("bed_x", 1.6)
         obs += [(bx, y, 1.25) for y in (0.1, 1.6, 3.1)]
-    for nm, a in cast.items():
+
+    def blocked(x, y, pad=0.45):
+        return any(math.hypot(x - ox, y - oy) < r + pad for ox, oy, r in obs)
+
+    def free_len(at, mv):  # fraction of the path that is clear
+        for s_ in range(1, 21):
+            u = s_ / 20
+            if blocked(at[0] + mv[0] * u, at[1] + mv[1] * u, 0.4):
+                return max(0.0, u - 0.1)
+        return 1.0
+
+    for a in cast.values():
         act = a.get("action", "idle")
-        at = list(a.get("at", [0, 0]))
-        mv = list(a.get("move", [0, 0]))
+        at = [float(v) for v in a.get("at", [0, 0])]
+        mv = [float(v) for v in a.get("move", [0, 0])]
         if act in ("walk", "hike", "run") and abs(mv[0]) + abs(mv[1]) < 0.2:  # no running on the spot
             yaw = face_yaw(a.get("face"), at) if a.get("face") is not None else 0.0
             dist = min((RUN_SPEED if act == "run" else WALK_SPEED) * dur, 2.4 if act == "run" else 1.6)
             mv = [math.sin(yaw) * dist, -math.cos(yaw) * dist]
-        for ox, oy, r in obs:  # start outside furniture
-            dx, dy = at[0] - ox, at[1] - oy
-            d = math.hypot(dx, dy)
-            if d < r + 0.45:
-                k = (r + 0.45) / max(d, 1e-3)
-                at = [ox + dx * k if d > 1e-3 else ox + r + 0.45, oy + dy * k if d > 1e-3 else oy]
-        if abs(mv[0]) + abs(mv[1]) > 0.01:  # stop before walking into furniture
-            stop = 1.0
-            for s in range(1, 21):
-                u = s / 20
-                px, py = at[0] + mv[0] * u, at[1] + mv[1] * u
-                if any(math.hypot(px - ox, py - oy) < r + 0.4 for ox, oy, r in obs):
-                    stop = max(0.0, u - 0.1)
-                    break
-            mv = [mv[0] * stop, mv[1] * stop]
+        for _ in range(3):  # start outside furniture
+            for ox, oy, r in obs:
+                dx, dy = at[0] - ox, at[1] - oy
+                d = math.hypot(dx, dy)
+                if d < r + 0.45:
+                    k = (r + 0.45) / max(d, 1e-3)
+                    at = [ox + dx * k, oy + dy * k] if d > 1e-3 else [ox - r - 0.45, oy]
+        if abs(mv[0]) + abs(mv[1]) > 0.01:  # don't run into furniture: go the clear way instead
+            alts = [mv, [-mv[0], mv[1]], [0.0, -abs(math.hypot(*mv))]]
+            best = max(alts, key=lambda m: free_len(at, m) * math.hypot(*m))
+            k = free_len(at, best)
+            mv = [best[0] * k, best[1] * k]
         a["at"], a["move"] = at, mv
         if abs(mv[0]) + abs(mv[1]) > 0.3:
             a.pop("face", None)  # face where you're going, never moonwalk sideways
-    names = [n for n in cast]  # keep at least ~1 body width between characters, start and end
-    for _ in range(4):
+    # people moving together go the same way, side by side
+    movers = [a for a in cast.values() if abs(a["move"][0]) + abs(a["move"][1]) > 0.3]
+    if len(movers) > 1:
+        mx = sum(a["move"][0] for a in movers) / len(movers)
+        my = sum(a["move"][1] for a in movers) / len(movers)
+        for a in movers:
+            a["move"] = [mx, my]
+    names = list(cast)  # side-by-side spacing (camera looks along y), away from furniture
+    for _ in range(6):
+        moved = False
         for i, n1 in enumerate(names):
             for n2 in names[i + 1:]:
                 a1, a2 = cast[n1], cast[n2]
-                for u in (0.0, 0.5, 1.0):
-                    p1 = (a1["at"][0] + a1["move"][0] * u, a1["at"][1] + a1["move"][1] * u)
-                    p2 = (a2["at"][0] + a2["move"][0] * u, a2["at"][1] + a2["move"][1] * u)
-                    d = abs(p1[0] - p2[0])  # camera looks along y: side-by-side spacing is what reads
-                    if d < 1.5:
-                        push = (1.5 - d) / 2 + 0.02
-                        sx = 1 if p2[0] >= p1[0] else -1
-                        a1["at"][0] -= push * sx
-                        a2["at"][0] += push * sx
+                if abs(a1["at"][0] - a2["at"][0]) < 1.5:
+                    push = (1.5 - abs(a1["at"][0] - a2["at"][0])) / 2 + 0.02
+                    sx = 1 if a2["at"][0] >= a1["at"][0] else -1
+                    for a, sgn in ((a1, -sx), (a2, sx)):
+                        nx = a["at"][0] + push * sgn
+                        if blocked(nx, a["at"][1]):  # can't go that way: the other one moves double
+                            continue
+                        a["at"][0] = nx
+                        moved = True
+        if not moved:
+            break
     for a in cast.values():
-        mv = a["move"]
-        a["_speed"] = math.hypot(*mv) / max(0.1, dur)
+        a["_speed"] = math.hypot(*a["move"]) / max(0.1, dur)
     xs = [a["at"][0] + a["move"][0] * u for a in cast.values() for u in (0, 1)]
     for p in sc.get("props", []):  # story props (the ghost...) never hide in furniture or in front of faces
         if p.get("type") in KEY_PROPS and "at" in p:
             x, y = p["at"][:2]
-            if any(abs(x - ox) < r + 0.6 and abs(y - oy) < r + 0.6 for ox, oy, r in obs) or                     any(abs(x - cx) < 1.0 for cx in xs):
-                side = -1 if sum(ox for ox, _, _ in obs) >= 0 else 1  # the side of the room away from furniture
+            if blocked(x, y, 0.6) or any(abs(x - cx) < 1.0 for cx in xs):
+                side = -1 if sum(ox for ox, _, _ in obs) >= 0 else 1
                 edge = (min(xs) if side < 0 else max(xs)) if xs else 0
                 p["at"] = [edge + side * 1.4, max(y, max((a["at"][1] for a in cast.values()), default=0) + 0.6)]
 
