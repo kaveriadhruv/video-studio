@@ -12,6 +12,7 @@ from pathlib import Path
 from .core import ROOT
 
 API = "https://graph.facebook.com/v21.0"
+RELEASE = "ig-media"
 
 
 def _cred(env: str, file: str) -> str | None:
@@ -44,13 +45,28 @@ def caption_for(meta: dict) -> str:
 
 
 def post_reel(video: Path, caption: str) -> str:
+    # Resumable upload is rejected for system-user tokens, so host the file briefly on a public GitHub
+    # release asset and give Instagram the URL; the asset is deleted after publishing.
+    import subprocess, shutil, tempfile
     token, uid = _cred("IG_TOKEN", "ig_token.txt"), _cred("IG_USER_ID", "ig_user_id.txt")
-    c = _call("POST", f"{API}/{uid}/media", {"media_type": "REELS", "upload_type": "resumable",
-                                              "caption": caption, "share_to_feed": "true", "access_token": token})
-    cid = c["id"]
-    data = video.read_bytes()
-    _call("POST", c.get("uri", f"https://rupload.facebook.com/ig-api-upload/v21.0/{cid}"), body=data,
-          headers={"Authorization": f"OAuth {token}", "offset": "0", "file_size": str(len(data))})
+    name = f"{video.parent.name}-{int(time.time())}.mp4"
+    tmp = Path(tempfile.gettempdir()) / name
+    shutil.copy(video, tmp)
+    repo = os.environ.get("GITHUB_REPOSITORY", "kaveriadhruv/video-studio")
+    subprocess.run(["gh", "release", "view", RELEASE, "-R", repo], capture_output=True).returncode == 0 or \
+        subprocess.run(["gh", "release", "create", RELEASE, "-R", repo, "--title", "Instagram media (temp)",
+                        "--notes", "Temporary video hosting for Instagram Reels uploads"], check=True)
+    subprocess.run(["gh", "release", "upload", RELEASE, str(tmp), "-R", repo, "--clobber"], check=True)
+    url = f"https://github.com/{repo}/releases/download/{RELEASE}/{name}"
+    try:
+        cid = _call("POST", f"{API}/{uid}/media", {"media_type": "REELS", "video_url": url, "caption": caption,
+                                                    "share_to_feed": "true", "access_token": token})["id"]
+        return _finish(cid, uid, token)
+    finally:
+        subprocess.run(["gh", "release", "delete-asset", RELEASE, name, "-R", repo, "-y"], capture_output=True)
+
+
+def _finish(cid: str, uid: str, token: str) -> str:
     for _ in range(60):  # Instagram processes the video (usually 1-3 min)
         st = _call("GET", f"{API}/{cid}?fields=status_code,status&access_token={token}")
         if st.get("status_code") == "FINISHED":
