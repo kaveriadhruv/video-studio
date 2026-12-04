@@ -1,0 +1,522 @@
+{
+ "id": "ep009",
+ "title": "I Couldn't Speak For A Whole Day... Here's Why",
+ "description": "Sam had to stay silent all school day to win a prize. The reason behind the contest was a total surprise! Could YOU stay silent for a whole day? Tell me below!",
+ "tags": [
+  "funny story",
+  "school story",
+  "comedy",
+  "animated story",
+  "3d animation",
+  "storytime",
+  "plot twist"
+ ],
+ "thumbnail_text": "Don't say a word!",
+ "thumb_shot": 11,
+ "animate": true,
+ "voice": {
+  "name": "en-US-AvaNeural",
+  "rate": "+6%"
+ },
+ "style": "3D render, blocky online game avatar style, cubic toy-like characters with simple cartoon faces, vibrant colors, cinematic lighting, high detail, vertical composition, bright and colorful",
+ "characters": {
+  "sam": "a blocky avatar boy named Sam with spiky black hair, a green hoodie and a determined face",
+  "tara": "a blocky avatar girl named Tara with a yellow beanie, long brown hair, an orange hoodie and a cheeky grin",
+  "bell": "a blocky avatar teacher named Mrs. Bell with a gray bun, round glasses, a purple cape-like cardigan and a warm smile"
+ },
+ "shots": [
+  {
+   "text": "I couldn't say one word all day!",
+   "prompt": "{sam} with both hands over his mouth, cheeks puffed, while classmates laugh wildly in a classroom",
+   "motion": "zoom_in",
+   "scene": {
+    "set": "classroom",
+    "time": "day",
+    "label": "Don't say a word 🤐",
+    "cast": {
+     "sam": {
+      "action": "scared",
+      "mood": "scared",
+      "at": [
+       0,
+       0.6
+      ],
+      "face": "camera"
+     },
+     "tara": {
+      "action": "laugh",
+      "mood": "laughing",
+      "at": [
+       1.6,
+       0.8
+      ],
+      "face": -20
+     }
+    },
+    "shot": "medium",
+    "camera": "dolly_in",
+    "board_text": "SILENCE"
+   },
+   "shake": true
+  },
+  {
+   "text": "I'm Sam. Mrs. Bell offered a silence prize.",
+   "prompt": "{bell} writing 'Silent all day wins a prize' on a classroom board while {sam} watches",
+   "motion": "pan_right",
+   "scene": {
+    "set": "classroom",
+    "time": "day",
+    "label": "The contest",
+    "cast": {
+     "bell": {
+      "action": "explain",
+      "mood": "happy",
+      "at": [
+       -0.9,
+       1.6
+      ],
+      "face": "back"
+     },
+     "sam": {
+      "action": "idle",
+      "mood": "surprised",
+      "at": [
+       1.2,
+       0.5
+      ],
+      "face": -20
+     }
+    },
+    "shot": "medium",
+    "camera": "pan_right",
+    "board_text": "SILENT ALL DAY = PRIZE"
+   }
+  },
+  {
+   "text": "I wanted that prize. The rule: no talking.",
+   "prompt": "{sam} looking at a golden trophy on a desk with determined face",
+   "motion": "zoom_in",
+   "scene": {
+    "set": "classroom",
+    "time": "day",
+    "props": [
+     {
+      "type": "trophy",
+      "at": [
+       1.4,
+       1.4
+      ],
+      "z": 1.4
+     }
+    ],
+    "cast": {
+     "sam": {
+      "action": "brave",
+      "mood": "determined",
+      "at": [
+       0,
+       0.6
+      ],
+      "face": "camera"
+     }
+    },
+    "shot": "close",
+    "camera": "dolly_in"
+   }
+  },
+  {
+   "text": "My friend Tara tried to make me laugh.",
+   "prompt": "{tara} making a silly face at {sam} across a desk",
+   "motion": "pan_left",
+   "scene": {
+    "set": "classroom",
+    "time": "day",
+    "cast": {
+     "tara": {
+      "action": "dance",
+      "mood": "laughing",
+      "at": [
+       0.9,
+       0.6
+      ],
+      "face": -30
+     },
+     "sam": {
+      "action": "idle",
+      "mood": "determined",
+      "at": [
+       -0.9,
+       0.6
+      ],
+      "face": 30
+     }
+    },
+    "shot": "medium",
+    "camera": "orbit_left"
+   }
+  },
+  {
+   "text": "I pressed my lips shut.",
+   "prompt": "{sam} pressing lips tightly shut with eyes squeezed, face red",
+   "motion": "zoom_in",
+   "scene": {
+    "set": "classroom",
+    "time": "day",
+    "cast": {
+     "sam": {
+      "action": "cover_ears",
+      "mood": "scared",
+      "at": [
+       0,
+       0.6
+      ],
+      "face": "camera"
+     }
+    },
+    "shot": "close",
+    "camera": "dolly_in"
+   },
+   "shake": true
+  },
+  {
+   "text": "Tara balanced a pencil on her nose!",
+   "prompt": "{tara} balancing a pencil on her nose while {sam} shakes holding in laughter",
+   "motion": "orbit_right",
+   "scene": {
+    "set": "classroom",
+    "time": "day",
+    "cast": {
+     "tara": {
+      "action": "idle",
+      "mood": "laughing",
+      "at": [
+       -0.8,
+       0.6
+      ],
+      "face": 20
+     },
+     "sam": {
+      "action": "laugh",
+      "mood": "laughing",
+      "at": [
+       0.9,
+       0.6
+      ],
+      "face": -20
+     }
+    },
+    "shot": "medium",
+    "camera": "orbit_right"
+   }
+  },
+  {
+   "text": "At lunch, kids yelled. I stayed quiet.",
+   "prompt": "{sam} sitting at a lunch table holding a sandwich, silent, while kids shout around him",
+   "motion": "pan_right",
+   "scene": {
+    "set": "school",
+    "time": "day",
+    "label": "Lunch time",
+    "cast": {
+     "sam": {
+      "action": "sit",
+      "mood": "determined",
+      "at": [
+       0,
+       0.6
+      ],
+      "face": "camera",
+      "hold": "apple"
+     },
+     "tara": {
+      "action": "cheer",
+      "mood": "happy",
+      "at": [
+       1.6,
+       0.8
+      ],
+      "face": -20
+     }
+    },
+    "shot": "wide",
+    "camera": "pan_right"
+   }
+  },
+  {
+   "text": "One by one, the other kids gave up.",
+   "prompt": "classroom of {tara} and kids chatting and groaning while {sam} sits calmly",
+   "motion": "dolly_out",
+   "scene": {
+    "set": "classroom",
+    "time": "day",
+    "cast": {
+     "tara": {
+      "action": "talk",
+      "mood": "sad",
+      "at": [
+       1.4,
+       0.8
+      ],
+      "face": -20
+     },
+     "sam": {
+      "action": "sit",
+      "mood": "determined",
+      "at": [
+       -0.6,
+       0.6
+      ],
+      "face": "camera"
+     }
+    },
+    "shot": "wide",
+    "camera": "dolly_out",
+    "board_text": "SILENT ALL DAY = PRIZE"
+   }
+  },
+  {
+   "text": "Mrs. Bell never spoke. She only pointed.",
+   "prompt": "{bell} silently pointing at the board and holding a cup of tea",
+   "motion": "pan_left",
+   "scene": {
+    "set": "classroom",
+    "time": "day",
+    "label": "Quiet teacher",
+    "cast": {
+     "bell": {
+      "action": "point",
+      "mood": "happy",
+      "at": [
+       0,
+       1.4
+      ],
+      "face": -30,
+      "hold": "potion"
+     }
+    },
+    "shot": "medium",
+    "camera": "pan_left",
+    "board_text": "OPEN YOUR BOOKS"
+   }
+  },
+  {
+   "text": "The bell rang. I was the last one silent!",
+   "prompt": "{sam} jumping with joy in the classroom as a bell rings, confetti flying",
+   "motion": "zoom_in",
+   "scene": {
+    "set": "classroom",
+    "time": "sunset",
+    "label": "Final bell 🔔",
+    "props": [
+     {
+      "type": "confetti",
+      "at": [
+       0,
+       1.5
+      ]
+     }
+    ],
+    "cast": {
+     "sam": {
+      "action": "cheer",
+      "mood": "happy",
+      "at": [
+       0,
+       0.6
+      ],
+      "face": "camera"
+     }
+    },
+    "shot": "medium",
+    "camera": "crane_up",
+    "clock": "3:00"
+   },
+   "shake": true
+  },
+  {
+   "text": "Mrs. Bell whispered, 'Thank you, Sam.'",
+   "prompt": "{bell} leaning toward {sam} whispering with a tiny hoarse voice",
+   "motion": "orbit_left",
+   "scene": {
+    "set": "classroom",
+    "time": "day",
+    "cast": {
+     "bell": {
+      "action": "talk",
+      "mood": "sad",
+      "at": [
+       -0.8,
+       0.6
+      ],
+      "face": 20
+     },
+     "sam": {
+      "action": "idle",
+      "mood": "surprised",
+      "at": [
+       0.8,
+       0.6
+      ],
+      "face": -20
+     }
+    },
+    "shot": "close",
+    "camera": "dolly_in"
+   }
+  },
+  {
+   "text": "Her voice was gone. She'd lost it that morning!",
+   "prompt": "{bell} holding her throat with a worried look and a cracked voice bubble",
+   "motion": "dolly_in",
+   "scene": {
+    "set": "classroom",
+    "time": "day",
+    "label": "No voice! 😮",
+    "cast": {
+     "bell": {
+      "action": "sad",
+      "mood": "sad",
+      "at": [
+       0,
+       0.6
+      ],
+      "face": "camera",
+      "say": "..."
+     }
+    },
+    "shot": "close",
+    "camera": "dolly_in"
+   },
+   "shake": true
+  },
+  {
+   "text": "So she made a contest. Silence let us hear her.",
+   "prompt": "{bell} whispering a lesson to a perfectly quiet class that listens closely",
+   "motion": "orbit_wide",
+   "scene": {
+    "set": "classroom",
+    "time": "day",
+    "cast": {
+     "bell": {
+      "action": "explain",
+      "mood": "happy",
+      "at": [
+       0,
+       1.4
+      ],
+      "face": "camera"
+     },
+     "sam": {
+      "action": "sit",
+      "mood": "happy",
+      "at": [
+       -1.4,
+       0.4
+      ],
+      "face": 30
+     },
+     "tara": {
+      "action": "sit",
+      "mood": "happy",
+      "at": [
+       1.4,
+       0.4
+      ],
+      "face": -30
+     }
+    },
+    "shot": "wide",
+    "camera": "orbit_wide",
+    "board_text": "TODAY'S LESSON"
+   }
+  },
+  {
+   "text": "My prize was a trophy: Best Listener.",
+   "prompt": "{sam} proudly holding a golden trophy with a sign Best Listener",
+   "motion": "push_low",
+   "scene": {
+    "set": "classroom",
+    "time": "day",
+    "label": "Best Listener 🏆",
+    "cast": {
+     "sam": {
+      "action": "cheer",
+      "mood": "proud",
+      "at": [
+       0,
+       0.6
+      ],
+      "face": "camera",
+      "hold": "trophy"
+     }
+    },
+    "shot": "medium",
+    "camera": "push_low"
+   }
+  },
+  {
+   "text": "It was our calmest, best lesson ever.",
+   "prompt": "{sam} {tara} and {bell} smiling together in a peaceful classroom",
+   "motion": "dolly_out",
+   "scene": {
+    "set": "classroom",
+    "time": "day",
+    "cast": {
+     "sam": {
+      "action": "thumbs_up",
+      "mood": "happy",
+      "at": [
+       -1.2,
+       0.6
+      ],
+      "face": 20
+     },
+     "tara": {
+      "action": "clap",
+      "mood": "happy",
+      "at": [
+       1.2,
+       0.6
+      ],
+      "face": -20
+     },
+     "bell": {
+      "action": "wave",
+      "mood": "happy",
+      "at": [
+       0,
+       1.4
+      ],
+      "face": "camera"
+     }
+    },
+    "shot": "wide",
+    "camera": "dolly_out"
+   }
+  },
+  {
+   "text": "And that's why I stayed silent...",
+   "prompt": "{sam} winking at the camera with a finger over his lips, holding the trophy",
+   "motion": "zoom_in",
+   "scene": {
+    "set": "classroom",
+    "time": "day",
+    "label": "Could you? 🤫",
+    "cast": {
+     "sam": {
+      "action": "think",
+      "mood": "happy",
+      "at": [
+       0,
+       0.6
+      ],
+      "face": "camera",
+      "hold": "trophy"
+     }
+    },
+    "shot": "close",
+    "camera": "dolly_in"
+   }
+  }
+ ]
+}
