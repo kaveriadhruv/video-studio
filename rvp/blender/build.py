@@ -605,6 +605,79 @@ def attach_prop(r, kind):
         LIB.PROPS[kind]({"type": kind}, e)
 
 
+# ---------------------------------------------------------------- staging (natural movement)
+
+WALK_SPEED, RUN_SPEED = 1.1, 2.3          # units per second
+STRIDE = {"walk": 1.0, "hike": 1.0, "run": 1.45}  # ground covered per full leg cycle
+KEY_PROPS = {"ghost", "robot", "monster", "dragon", "alien", "ufo", "treasure", "cake", "cookies_plate"}
+OBSTACLES = {"bed": 1.1, "table": 0.9, "desk": 0.9, "sofa": 1.1, "couch": 1.1, "counter": 1.0, "shelf": 0.8,
+             "bookshelf": 0.8, "tree": 0.7, "house": 2.2, "car": 1.4, "bus": 2.0, "oven": 0.7, "fridge": 0.6,
+             "piano": 1.0, "chest": 0.6, "box": 0.5, "crate": 0.5, "rock": 0.7, "tent": 1.2, "case": 0.9,
+             "display_case": 0.9, "cart": 0.7, "bench": 0.9, "statue": 0.6, "fountain": 1.2}
+
+
+def stage_cast(sc, dur):
+    """Fix the things that make movement look wrong: running on the spot, legs out of sync with the
+    ground speed (sliding), walking sideways, characters overlapping each other or passing through furniture."""
+    cast = sc.get("cast", {})
+    obs = [(p["at"][0], p["at"][1], OBSTACLES[p["type"]] * p.get("scale", 1.0))
+           for p in sc.get("props", []) if p.get("type") in OBSTACLES and "at" in p and not p.get("rot")]
+    if sc.get("set") == "bedroom":  # the set's own bed (2.4 x 3.6 at bed_x, 1.6)
+        bx = sc.get("bed_x", 1.6)
+        obs += [(bx, y, 1.25) for y in (0.1, 1.6, 3.1)]
+    for nm, a in cast.items():
+        act = a.get("action", "idle")
+        at = list(a.get("at", [0, 0]))
+        mv = list(a.get("move", [0, 0]))
+        if act in ("walk", "hike", "run") and abs(mv[0]) + abs(mv[1]) < 0.2:  # no running on the spot
+            yaw = face_yaw(a.get("face"), at) if a.get("face") is not None else 0.0
+            dist = min((RUN_SPEED if act == "run" else WALK_SPEED) * dur, 2.4 if act == "run" else 1.6)
+            mv = [math.sin(yaw) * dist, -math.cos(yaw) * dist]
+        for ox, oy, r in obs:  # start outside furniture
+            dx, dy = at[0] - ox, at[1] - oy
+            d = math.hypot(dx, dy)
+            if d < r + 0.45:
+                k = (r + 0.45) / max(d, 1e-3)
+                at = [ox + dx * k if d > 1e-3 else ox + r + 0.45, oy + dy * k if d > 1e-3 else oy]
+        if abs(mv[0]) + abs(mv[1]) > 0.01:  # stop before walking into furniture
+            stop = 1.0
+            for s in range(1, 21):
+                u = s / 20
+                px, py = at[0] + mv[0] * u, at[1] + mv[1] * u
+                if any(math.hypot(px - ox, py - oy) < r + 0.4 for ox, oy, r in obs):
+                    stop = max(0.0, u - 0.1)
+                    break
+            mv = [mv[0] * stop, mv[1] * stop]
+        a["at"], a["move"] = at, mv
+        if abs(mv[0]) + abs(mv[1]) > 0.3:
+            a.pop("face", None)  # face where you're going, never moonwalk sideways
+    names = [n for n in cast]  # keep at least ~1 body width between characters, start and end
+    for _ in range(4):
+        for i, n1 in enumerate(names):
+            for n2 in names[i + 1:]:
+                a1, a2 = cast[n1], cast[n2]
+                for u in (0.0, 0.5, 1.0):
+                    p1 = (a1["at"][0] + a1["move"][0] * u, a1["at"][1] + a1["move"][1] * u)
+                    p2 = (a2["at"][0] + a2["move"][0] * u, a2["at"][1] + a2["move"][1] * u)
+                    d = abs(p1[0] - p2[0])  # camera looks along y: side-by-side spacing is what reads
+                    if d < 1.5:
+                        push = (1.5 - d) / 2 + 0.02
+                        sx = 1 if p2[0] >= p1[0] else -1
+                        a1["at"][0] -= push * sx
+                        a2["at"][0] += push * sx
+    for a in cast.values():
+        mv = a["move"]
+        a["_speed"] = math.hypot(*mv) / max(0.1, dur)
+    xs = [a["at"][0] + a["move"][0] * u for a in cast.values() for u in (0, 1)]
+    for p in sc.get("props", []):  # story props (the ghost...) never hide in furniture or in front of faces
+        if p.get("type") in KEY_PROPS and "at" in p:
+            x, y = p["at"][:2]
+            if any(abs(x - ox) < r + 0.6 and abs(y - oy) < r + 0.6 for ox, oy, r in obs) or                     any(abs(x - cx) < 1.0 for cx in xs):
+                side = -1 if sum(ox for ox, _, _ in obs) >= 0 else 1  # the side of the room away from furniture
+                edge = (min(xs) if side < 0 else max(xs)) if xs else 0
+                p["at"] = [edge + side * 1.4, max(y, max((a["at"][1] for a in cast.values()), default=0) + 0.6)]
+
+
 # ---------------------------------------------------------------- animation
 
 def pose_avatar(r, action, t, f, info):
@@ -626,6 +699,8 @@ def pose_avatar(r, action, t, f, info):
     if action in ("walk", "hike", "run"):
         sp = 2.6 if action == "run" else 1.7
         amp = 0.85 if action == "run" else 0.55
+        if info.get("speed", 0) > 0.1:  # legs match ground speed: no sliding feet
+            sp = 2 * info["speed"] / STRIDE[action]
         ph = math.sin(t * w * sp / 2 + info["phase"])
         legL, legR = amp * ph, -amp * ph
         aL[0], aR[0] = -amp * 0.9 * ph, amp * 0.9 * ph
@@ -812,7 +887,7 @@ def pose_avatar(r, action, t, f, info):
     # moving characters that aren't in a walk action still step their legs
     if action not in ("walk", "hike", "run", "float", "fall", "sit", "hide", "crouch", "peek", "sleep") and \
             (abs(info["move"][0]) + abs(info["move"][1])) > 0.2:
-        sp = 1.2 if action in ("sleepwalk", "sneak", "tiptoe", "push", "carry") else 1.7
+        sp = 2 * info.get("speed", 0.6) / 0.75  # short steps, synced to ground speed
         ph = math.sin(t * w * sp / 2 + info["phase"])
         legL, legR = 0.45 * ph, -0.45 * ph
         bob = max(bob, abs(math.cos(t * w * sp / 2 + info["phase"])) * 0.05)
@@ -1455,6 +1530,7 @@ def build_shot(spec, shot, out):
         backdrop(shot["backdrop_image"], sc)
     rigs, infos = {}, {}
     dur = N / FPS
+    stage_cast(sc, dur)
     chars = spec["characters"]
     cast = []  # (name, params, actor spec)
     for nm, a in sc.get("cast", {}).items():
@@ -1528,14 +1604,18 @@ def build_shot(spec, shot, out):
         words = [(w0, w1) for w0, w1 in shot.get("words", [])] if speaker else []
         ai = {"at": at, "move": mv, "yaw": yaw, "dur": dur, "phase": a.get("_phase", rng.uniform(0, 3)), "z": a.get("z", 0.0),
               "hold": a.get("hold"), "speaker": speaker, "door": a.get("door"), "words": words, "scale": pp.get("scale", 1.0),
-              "move_ease": a.get("move_ease"), "shake": a.get("shake", 0)}
+              "move_ease": a.get("move_ease"), "shake": a.get("shake", 0), "speed": a.get("_speed", 0.0)}
         rigs[nm] = r
         infos[nm] = ai
         for f in range(1, N + 1):
             t = (f - 1) / FPS
             {"dog": pose_dog, "robot": pose_robot}.get(r.kind, pose_avatar)(r, act, t, f, ai)
     scene_props(sc, rigs, N)
-    setup_camera(sc, rigs, {k: v for k, v in infos.items() if not k.startswith("x") or not sc.get("cast")}, N)
+    frame = {k: v for k, v in infos.items() if not k.startswith("x") or not sc.get("cast")}
+    for k_, p_ in enumerate(sc.get("props", [])):  # story-critical props (the ghost...) must be in frame too
+        if p_.get("type") in KEY_PROPS and "at" in p_:
+            frame["_prop%d" % k_] = {"at": p_["at"][:2], "move": [0, 0], "dur": dur, "scale": 1.0}
+    setup_camera(sc, rigs, frame, N)
     for ob in FACE_CAMERA:
         c = ob.constraints.new("TRACK_TO")
         c.target = scn.camera
