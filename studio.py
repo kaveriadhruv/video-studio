@@ -8,6 +8,7 @@
   python studio.py blender scripts/tests/ep005_blender.json [--shots 0-3]   3D Blender render
 """
 import argparse
+import sys
 import json
 from pathlib import Path
 
@@ -57,9 +58,15 @@ def main() -> None:
     bl = sub.add_parser("blender"); bl.add_argument("script"); bl.add_argument("--shots"); bl.add_argument("--clips-only", action="store_true")
     sub.add_parser("whoami"); sub.add_parser("status"); sub.add_parser("cloud-run"); sub.add_parser("stats")
     sub.add_parser("plan")
+    li = sub.add_parser("lint"); li.add_argument("script")
     a = ap.parse_args()
 
-    if a.cmd == "render":
+    if a.cmd == "lint":  # viral-format checker the writer must pass before committing
+        from rvp.lint import lint
+        probs = lint(a.script)
+        print("OK" if not probs else "FIX:\n- " + "\n- ".join(probs))
+        sys.exit(1 if probs else 0)
+    elif a.cmd == "render":
         render(Path(a.script), a.placeholder)
     elif a.cmd == "render-all":
         for sp in sorted((ROOT / "scripts").glob("*.json")):

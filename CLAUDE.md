@@ -22,6 +22,7 @@ Claude produces this channel's videos: writes episodes, renders, uploads (privat
   - Before saving: re-read the narration alone as a first-time 10-year-old viewer. If any line raises "wait, why?/who?/what?", rewrite it. Cut lines that don't move the story.
 - ROTATE GENRES (never the same genre two days in a row; hero/underdog at most once per 7 days; check the [genre] tags in stories.md and prefer the genre used least recently): hero/underdog, comedy twist, "what if" world (strange rule of a town/world), mystery with a twist, wholesome friendship/family, mild spooky (teen-safe, no gore), sci-fi/fantasy adventure, lesson/moral. Keep it teen-friendly: no violence, romance or swearing.
 - Show the user the script (plain summary) and get approval before generating (interactive sessions only; the daily cloud agent publishes directly, videos upload as private for review).
+- SCRIPT CHECK (mandatory): after writing scripts/epNNN.json run `python studio.py lint scripts/epNNN.json`. If it prints FIX, rewrite the script and run it again until it prints OK (max 5 tries). Never commit a script that fails the check.
 - NO REPEATS: before writing, read stories.md and every scripts/*.json. The new story's premise, superpower/gimmick, twist and title must be clearly different from all of them. Vary setting, characters, names and voice too. Append a one-line summary of each new story to stories.md.
 - All output is 1080x1920 (1080p vertical). Never change config.yaml short_size.
 
