@@ -1,4 +1,37 @@
 {
   "blender_failures": 1,
-  "blender_error": "1 Blender clips missing (limit 0 here)"
+  "blender_error": "1 Blender clips missing (limit 0 here)",
+  "time": "2026-12-04T23:18:19.434255Z",
+  "title": "I Couldn't Speak For A Whole Day... Here's Why",
+  "renderer": "blender",
+  "checks": {
+    "width": 1080,
+    "height": 1920,
+    "duration": 49.2,
+    "has_audio": true,
+    "brightness": [
+      145.9,
+      122.5,
+      138.8,
+      148.5,
+      135.0,
+      128.4,
+      144.0,
+      154.2
+    ],
+    "problems": [],
+    "warnings": []
+  },
+  "youtube": "https://youtu.be/KNnZSb0L4W8",
+  "youtube_check": {
+    "found": true,
+    "uploadStatus": "processed",
+    "privacy": "private",
+    "processing": "succeeded",
+    "duration": "PT50S",
+    "ok": true
+  },
+  "done": true,
+  "run_id": "47440426095",
+  "artifact": "videos-39"
 }
