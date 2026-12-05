@@ -1,0 +1,692 @@
+{
+ "id": "ep010",
+ "title": "Case #2: The Street Lights Went Out... On Purpose",
+ "description": "Every night at nine, Maple Street went dark. Nia and Bolt hid and caught the culprit, and the reason was a surprise! Would YOU switch off the lights to see a comet? Tell me below!",
+ "tags": [
+  "mystery story",
+  "detective",
+  "animated story",
+  "3d animation",
+  "storytime",
+  "plot twist",
+  "robot"
+ ],
+ "thumbnail_text": "Who turned off the lights?!",
+ "thumb_shot": 9,
+ "animate": true,
+ "voice": {
+  "name": "en-GB-RyanNeural",
+  "rate": "+6%"
+ },
+ "style": "3D render, blocky online game avatar style, cubic toy-like characters with simple cartoon faces, vibrant colors, cinematic lighting, high detail, vertical composition, bright and colorful",
+ "characters": {
+  "nia": "a blocky avatar girl detective named Nia with a black afro puff, brown detective cap, tan trench coat, brown skin and a magnifying glass",
+  "bolt": "a friendly boxy silver robot guard named Bolt on two small wheels, with a square head, round blue glowing eyes, a short antenna and a small square door on its belly",
+  "moss": "a blocky avatar old man named Mr. Moss, grumpy, with a gray beard, a green beanie, a brown scarf, glasses and a frowning face"
+ },
+ "shots": [
+  {
+   "text": "...went out every night! Who switched them off?",
+   "prompt": "dark street with all lamp posts off, {nia} and {bolt} looking around worried",
+   "motion": "zoom_in",
+   "scene": {
+    "set": "street",
+    "time": "night",
+    "cast": {
+     "nia": {
+      "action": "gasp",
+      "mood": "surprised",
+      "at": [
+       -0.8,
+       0.5
+      ],
+      "face": "camera"
+     },
+     "bolt": {
+      "action": "idle",
+      "mood": "surprised",
+      "at": [
+       1.0,
+       0.5
+      ],
+      "face": -20
+     }
+    },
+    "shot": "medium",
+    "camera": "dolly_in",
+    "props": [
+     {
+      "type": "lamp_post",
+      "at": [
+       -2,
+       1.8
+      ]
+     },
+     {
+      "type": "lamp_post",
+      "at": [
+       0.2,
+       1.8
+      ]
+     },
+     {
+      "type": "lamp_post",
+      "at": [
+       2.2,
+       1.8
+      ]
+     }
+    ],
+    "label": "Lights out! 😱",
+    "shake": 0.08
+   }
+  },
+  {
+   "text": "I'm Nia. This is my robot, Bolt.",
+   "prompt": "{nia} with magnifying glass beside {bolt} waving",
+   "motion": "zoom_in",
+   "scene": {
+    "set": "street",
+    "time": "day",
+    "cast": {
+     "nia": {
+      "action": "point",
+      "mood": "proud",
+      "at": [
+       -0.8,
+       0.5
+      ],
+      "face": "camera",
+      "hold": "magnifier"
+     },
+     "bolt": {
+      "action": "wave",
+      "mood": "happy",
+      "at": [
+       1.0,
+       0.5
+      ],
+      "face": -20
+     }
+    },
+    "shot": "medium",
+    "camera": "dolly_in",
+    "label": "Case #2"
+   }
+  },
+  {
+   "text": "At nine each night, Maple Street goes dark.",
+   "prompt": "street lamp posts glowing at sunset then going dark, {nia} watching",
+   "motion": "zoom_in",
+   "scene": {
+    "set": "street",
+    "time": "sunset",
+    "cast": {
+     "nia": {
+      "action": "look_up",
+      "mood": "confused",
+      "at": [
+       0,
+       0.5
+      ],
+      "face": "camera"
+     }
+    },
+    "shot": "wide",
+    "camera": "dolly_in",
+    "props": [
+     {
+      "type": "lamp_post",
+      "at": [
+       -2,
+       1.8
+      ]
+     },
+     {
+      "type": "lamp_post",
+      "at": [
+       0.2,
+       1.8
+      ]
+     },
+     {
+      "type": "lamp_post",
+      "at": [
+       2.2,
+       1.8
+      ]
+     }
+    ],
+    "label": "9 PM"
+   }
+  },
+  {
+   "text": "Grumpy Mr. Moss yelled, 'Fix them!' Then stared skyward.",
+   "prompt": "{moss} shouting by his roof telescope, then looking up at the stars",
+   "motion": "zoom_in",
+   "scene": {
+    "set": "street",
+    "time": "night",
+    "cast": {
+     "moss": {
+      "action": "point",
+      "mood": "angry",
+      "at": [
+       0,
+       0.8
+      ],
+      "face": -30,
+      "say": "Fix them!"
+     }
+    },
+    "shot": "medium",
+    "camera": "dolly_in",
+    "props": [
+     {
+      "type": "telescope",
+      "at": [
+       1.6,
+       0.8
+      ]
+     },
+     {
+      "type": "stars",
+      "at": [
+       0,
+       2
+      ]
+     }
+    ],
+    "label": "Mr. Moss"
+   }
+  },
+  {
+   "text": "That night, we hid behind a bush.",
+   "prompt": "{nia} and {bolt} hiding behind a bush at night near lamp posts",
+   "motion": "zoom_in",
+   "scene": {
+    "set": "street",
+    "time": "night",
+    "cast": {
+     "nia": {
+      "action": "hide",
+      "mood": "determined",
+      "at": [
+       -0.6,
+       0.5
+      ],
+      "face": "camera"
+     },
+     "bolt": {
+      "action": "idle",
+      "mood": "happy",
+      "at": [
+       0.8,
+       0.5
+      ],
+      "face": -20
+     }
+    },
+    "shot": "medium",
+    "camera": "dolly_in",
+    "props": [
+     {
+      "type": "lamp_post",
+      "at": [
+       -2,
+       1.8
+      ]
+     },
+     {
+      "type": "lamp_post",
+      "at": [
+       0.2,
+       1.8
+      ]
+     },
+     {
+      "type": "lamp_post",
+      "at": [
+       2.2,
+       1.8
+      ]
+     },
+     {
+      "type": "bush",
+      "at": [
+       0,
+       0.2
+      ]
+     }
+    ],
+    "label": "That night"
+   }
+  },
+  {
+   "text": "At nine, every light went click, click!",
+   "prompt": "all lamp posts turning off one by one on a street at night",
+   "motion": "zoom_in",
+   "scene": {
+    "set": "street",
+    "time": "night",
+    "cast": {
+     "nia": {
+      "action": "gasp",
+      "mood": "surprised",
+      "at": [
+       -1.0,
+       0.5
+      ],
+      "face": "camera"
+     }
+    },
+    "shot": "wide",
+    "camera": "pan_right",
+    "props": [
+     {
+      "type": "lamp_post",
+      "at": [
+       -2,
+       1.8
+      ]
+     },
+     {
+      "type": "lamp_post",
+      "at": [
+       0.2,
+       1.8
+      ]
+     },
+     {
+      "type": "lamp_post",
+      "at": [
+       2.2,
+       1.8
+      ]
+     }
+    ],
+    "label": "9 PM 🕘"
+   }
+  },
+  {
+   "text": "Bolt's eyes found footprints in the dust.",
+   "prompt": "{bolt} with glowing eyes lighting up footprints on the ground",
+   "motion": "zoom_in",
+   "scene": {
+    "set": "street",
+    "time": "night",
+    "cast": {
+     "bolt": {
+      "action": "point",
+      "mood": "surprised",
+      "at": [
+       0.8,
+       0.5
+      ],
+      "face": -20
+     },
+     "nia": {
+      "action": "crouch",
+      "mood": "determined",
+      "at": [
+       -0.8,
+       0.5
+      ],
+      "face": "camera"
+     }
+    },
+    "shot": "high",
+    "camera": "push_low",
+    "props": [
+     {
+      "type": "footprints",
+      "at": [
+       -1.5,
+       2.5
+      ],
+      "to": [
+       0.5,
+       0.8
+      ],
+      "count": 6
+     }
+    ]
+   }
+  },
+  {
+   "text": "They stopped at a ladder on a lamp post.",
+   "prompt": "a ladder leaning on a lamp post, footprints ending beside it",
+   "motion": "zoom_in",
+   "scene": {
+    "set": "street",
+    "time": "night",
+    "cast": {
+     "nia": {
+      "action": "point",
+      "mood": "surprised",
+      "at": [
+       -1.0,
+       0.5
+      ],
+      "face": 20
+     }
+    },
+    "shot": "medium",
+    "camera": "crane_up",
+    "props": [
+     {
+      "type": "lamp_post",
+      "at": [
+       0.8,
+       1.8
+      ]
+     },
+     {
+      "type": "ladder",
+      "at": [
+       0.8,
+       1.6
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "text": "Up the ladder climbed... grumpy Mr. Moss!",
+   "prompt": "{moss} climbing a ladder at a lamp post in the dark, {nia} gasping below",
+   "motion": "zoom_in",
+   "scene": {
+    "set": "street",
+    "time": "night",
+    "cast": {
+     "moss": {
+      "action": "hike",
+      "mood": "determined",
+      "at": [
+       0.8,
+       1.2
+      ],
+      "face": "back",
+      "z": 0.6
+     },
+     "nia": {
+      "action": "gasp",
+      "mood": "surprised",
+      "at": [
+       -1.0,
+       0.4
+      ],
+      "face": 20
+     }
+    },
+    "shot": "medium",
+    "camera": "dolly_in",
+    "props": [
+     {
+      "type": "lamp_post",
+      "at": [
+       0.8,
+       1.8
+      ]
+     },
+     {
+      "type": "ladder",
+      "at": [
+       0.8,
+       1.6
+      ]
+     }
+    ],
+    "label": "Mr. Moss?! 😮"
+   }
+  },
+  {
+   "text": "But he complained the loudest!",
+   "prompt": "{nia} and {bolt} stunned, pointing at {moss}",
+   "motion": "zoom_in",
+   "scene": {
+    "set": "street",
+    "time": "night",
+    "cast": {
+     "nia": {
+      "action": "gasp",
+      "mood": "surprised",
+      "at": [
+       -1.2,
+       0.5
+      ],
+      "face": 20
+     },
+     "moss": {
+      "action": "scared",
+      "mood": "scared",
+      "at": [
+       0,
+       0.8
+      ],
+      "face": "camera"
+     },
+     "bolt": {
+      "action": "idle",
+      "mood": "surprised",
+      "at": [
+       1.2,
+       0.5
+      ],
+      "face": -20
+     }
+    },
+    "shot": "medium",
+    "camera": "dolly_in",
+    "shake": 0.05
+   }
+  },
+  {
+   "text": "'A comet passes tonight! Once in fifty years!'",
+   "prompt": "{moss} pointing at a glowing comet in the night sky",
+   "motion": "zoom_in",
+   "scene": {
+    "set": "street",
+    "time": "night",
+    "cast": {
+     "moss": {
+      "action": "look_up",
+      "mood": "happy",
+      "at": [
+       0,
+       0.6
+      ],
+      "face": "camera",
+      "say": "A comet!"
+     }
+    },
+    "shot": "low",
+    "camera": "crane_up",
+    "props": [
+     {
+      "type": "star",
+      "at": [
+       0.6,
+       2.5
+      ],
+      "z": 4,
+      "scale": 3
+     }
+    ]
+   }
+  },
+  {
+   "text": "Bright lights hide stars. He wanted everyone to see.",
+   "prompt": "dim stars glowing in dark sky above a street with lamps off",
+   "motion": "zoom_in",
+   "scene": {
+    "set": "street",
+    "time": "night",
+    "cast": {
+     "moss": {
+      "action": "explain",
+      "mood": "happy",
+      "at": [
+       0,
+       0.6
+      ],
+      "face": "camera"
+     }
+    },
+    "shot": "low",
+    "camera": "dolly_in",
+    "props": [
+     {
+      "type": "stars",
+      "at": [
+       0,
+       2
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "text": "Nobody listened, so he secretly switched them off.",
+   "prompt": "{moss} embarrassed scratching head beside {nia}",
+   "motion": "zoom_in",
+   "scene": {
+    "set": "street",
+    "time": "night",
+    "cast": {
+     "moss": {
+      "action": "scratch_head",
+      "mood": "blush",
+      "at": [
+       -0.8,
+       0.6
+      ],
+      "face": 20
+     },
+     "nia": {
+      "action": "think",
+      "mood": "confused",
+      "at": [
+       0.9,
+       0.6
+      ],
+      "face": -20
+     }
+    },
+    "shot": "medium",
+    "camera": "dolly_in"
+   }
+  },
+  {
+   "text": "The whole street gasped at the shining comet!",
+   "prompt": "neighbors on a street looking up at a bright comet, sparkles",
+   "motion": "zoom_in",
+   "scene": {
+    "set": "street",
+    "time": "night",
+    "cast": {
+     "nia": {
+      "action": "look_up",
+      "mood": "surprised",
+      "at": [
+       -1.4,
+       0.5
+      ],
+      "face": "camera"
+     },
+     "moss": {
+      "action": "cheer",
+      "mood": "happy",
+      "at": [
+       0,
+       0.6
+      ],
+      "face": "camera"
+     },
+     "bolt": {
+      "action": "cheer",
+      "mood": "happy",
+      "at": [
+       1.4,
+       0.5
+      ],
+      "face": -20
+     }
+    },
+    "shot": "wide",
+    "camera": "crane_up",
+    "props": [
+     {
+      "type": "star",
+      "at": [
+       0,
+       2.5
+      ],
+      "z": 4,
+      "scale": 3
+     },
+     {
+      "type": "sparkles",
+      "at": [
+       0,
+       1.5
+      ]
+     }
+    ],
+    "label": "The comet ☄️"
+   }
+  },
+  {
+   "text": "Case closed! And that's why Maple Street's lights",
+   "prompt": "{moss} smiling, {nia} and {bolt} high-fiving under the comet",
+   "motion": "zoom_in",
+   "scene": {
+    "set": "street",
+    "time": "night",
+    "cast": {
+     "nia": {
+      "action": "thumbs_up",
+      "mood": "proud",
+      "at": [
+       -1.2,
+       0.5
+      ],
+      "face": "camera"
+     },
+     "moss": {
+      "action": "wave",
+      "mood": "happy",
+      "at": [
+       0,
+       0.6
+      ],
+      "face": "camera"
+     },
+     "bolt": {
+      "action": "salute",
+      "mood": "happy",
+      "at": [
+       1.2,
+       0.5
+      ],
+      "face": -20
+     }
+    },
+    "shot": "wide",
+    "camera": "dolly_out",
+    "props": [
+     {
+      "type": "star",
+      "at": [
+       0,
+       2.5
+      ],
+      "z": 4,
+      "scale": 3
+     }
+    ],
+    "label": "Case closed ✅"
+   }
+  }
+ ]
+}
