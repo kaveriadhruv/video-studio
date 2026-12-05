@@ -1,5 +1,29 @@
 {
   "title": "The Ghost That Dragged Us Out At 3 AM",
   "replaces": "https://youtu.be/h_-610yt104",
-  "note": "v4: scene fixes; held for review"
+  "note": "v4: scene fixes; held for review",
+  "time": "2026-12-05T04:57:13.326698Z",
+  "renderer": "blender",
+  "checks": {
+    "width": 1080,
+    "height": 1920,
+    "duration": 41.433008,
+    "has_audio": true,
+    "brightness": [
+      116.4,
+      137.6,
+      136.6,
+      122.9,
+      132.4,
+      118.3,
+      136.3,
+      101.4
+    ],
+    "problems": [],
+    "warnings": []
+  },
+  "done": true,
+  "held": true,
+  "run_id": "47477015128",
+  "artifact": "videos-42"
 }
