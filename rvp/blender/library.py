@@ -37,7 +37,7 @@ def wall_window(x, z, back=4.6, w=2.2, h=1.8, night=False):
 
 def place(root, p):
     root.location = (p.get("at", [0, 0])[0], p.get("at", [0, 0])[1], p.get("z", 0))
-    root.rotation_euler = (0, 0, math.radians(p.get("rot", 0)))
+    root.rotation_euler = (0, math.radians(p.get("tilt", 0)), math.radians(p.get("rot", 0)))  # tilt = fallen over
     s = p.get("scale", 1.0)
     root.scale = (s, s, s)
     return root
@@ -793,6 +793,12 @@ def p_rainbow(p, r):
 
 # nature
 def p_tree(p, r):
+    if p.get("tilt"):  # fallen tree: build at the origin so place() can tip it over
+        h = 2.8
+        box("trunk", (0.5, 0.5, h), (0, 0, h / 2), mat("#6b4423", 0.9), parent=r, bevel=0.05)
+        box("leaf", (2.4, 2.4, 2.0), (0, 0, h + 0.7), mat("#37b24d", 0.85), parent=r, bevel=0.2)
+        box("leaf2", (1.5, 1.5, 1.2), (0.1, 0, h + 2.0), mat("#2f9e44", 0.85), parent=r, bevel=0.15)
+        return
     at = p.get("at", [0, 0])
     tree(at[0], at[1], random.Random(p.get("seed", 1)), p.get("scale", 1.0))
     p["_placed"] = True

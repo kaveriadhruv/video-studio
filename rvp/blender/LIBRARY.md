@@ -29,6 +29,7 @@ Room back walls stand at y = 4.6 (wall props: `"at": [x, 4.3]`, `"z"` = height).
 ## `time`, `fog`, look
 - `time`: `day` `sunrise` `sunset` `night` (night stays bright and readable: storybook blue).
 - `fog`: density like `0.03`, or `[start, end]` to animate (e.g. `[0.05, 0.004]` = fog clears).
+- prop `tilt`: degrees to tip a prop over (e.g. a fallen tree `"tilt": 75`); `rot` turns it around.
 - `label`: short on-screen text at the top for this shot (`"Midnight"`, `"Clue 1"`, `"One week later"`).
 - `grade`: `flashback` `sepia` `dream` `warm` `cool` `bw`.
 - `backdrop`: optional text prompt for an AI-painted background behind the 3D set, only for places not in the list

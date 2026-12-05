@@ -689,7 +689,7 @@ def stage_cast(sc, dur):
     for p in sc.get("props", []):  # story props (the ghost...) never hide in furniture or in front of faces
         if p.get("type") in KEY_PROPS and "at" in p:
             x, y = p["at"][:2]
-            if blocked(x, y, 0.6) or any(abs(x - cx) < 1.0 for cx in xs):
+            if blocked(x, y, 0.3) or any(abs(x - cx) < 1.0 for cx in xs):
                 side = -1 if sum(ox for ox, _, _ in obs) >= 0 else 1
                 edge = (min(xs) if side < 0 else max(xs)) if xs else 0
                 p["at"] = [edge + side * 1.4, max(y, max((a["at"][1] for a in cast.values()), default=0) + 0.6)]
