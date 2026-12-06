@@ -7,3 +7,4 @@
 - ep008: Ruby's new old house has a ghost that wakes her and Dad every night; on night three they follow it outside just before a storm drops the rotting oak onto their bedroom. [spooky] (friendly ghost warning, old house/storm)
 - ep009: Sam must stay silent all school day to win Mrs. Bell's prize; twist: she'd lost her voice and invented the contest so the class would be quiet enough to hear her whisper. [comedy] (silence contest, classroom)
 - ep010: (v2) Case #2 (Nia & Bolt): the school Lost & Found box is emptied every night; clues (blue thread, squeaky wheel tracks) lead to quiet janitor Mr. Ade, who secretly washes, mends and returns everything to kids' doorsteps. [mystery] (series case, lost & found/school)
+- ep011: Tia's dog Biscuit digs up the yard every night and Dad threatens no park walks; twist: Biscuit heard a broken water pipe under the wet patch and was saving the house from a flood. [wholesome] (hero dog, backyard)

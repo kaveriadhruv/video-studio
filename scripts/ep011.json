@@ -1,0 +1,749 @@
+{
+  "id": "ep011",
+  "title": "My Dog Dug Up Our Whole Yard... Here's Why",
+  "description": "Biscuit the dog dug holes all over the yard and Dad was NOT happy... until Tia found out the secret reason. What would you have done? Tell me below!",
+  "tags": [
+    "dog story",
+    "animated story",
+    "3d animation",
+    "storytime",
+    "plot twist",
+    "wholesome",
+    "hero dog"
+  ],
+  "thumbnail_text": "Why did he dig?!",
+  "thumb_shot": 8,
+  "animate": true,
+  "voice": {
+    "name": "en-US-GuyNeural",
+    "rate": "+4%"
+  },
+  "style": "3D render, blocky online game avatar style, cubic toy-like characters with simple cartoon faces, vibrant colors, cinematic lighting, high detail, vertical composition, bright and colorful",
+  "characters": {
+    "tia": "a blocky avatar girl named Tia with a ponytail, yellow hoodie, and light brown skin",
+    "biscuit": "a happy brown dog named Biscuit with floppy ears and a wagging tail",
+    "dad": "a blocky avatar dad named Dad with short black hair, a green sweater, glasses and a beard",
+    "plumber": "a blocky avatar plumber with a red cap and blue overalls"
+  },
+  "shots": [
+    {
+      "text": "Biscuit dug up our whole yard!",
+      "prompt": "{biscuit} digging holes in a messy yard, {tia} shocked",
+      "motion": "zoom_in",
+      "scene": {
+        "set": "park",
+        "time": "day",
+        "props": [
+          {
+            "type": "fence",
+            "at": [
+              0,
+              3.6
+            ]
+          },
+          {
+            "type": "shovel",
+            "at": [
+              1.8,
+              1.6
+            ]
+          },
+          {
+            "type": "flowers",
+            "at": [
+              -1.8,
+              1.8
+            ]
+          }
+        ],
+        "cast": {
+          "tia": {
+            "action": "gasp",
+            "mood": "surprised",
+            "at": [
+              -1.2,
+              0.4
+            ],
+            "face": [
+              0.8,
+              1.6
+            ]
+          },
+          "biscuit": {
+            "action": "walk",
+            "mood": "happy",
+            "at": [
+              0.8,
+              1.4
+            ],
+            "face": "camera"
+          }
+        },
+        "focus": "biscuit",
+        "shot": "medium",
+        "camera": "dolly_in",
+        "label": "Dog ruined our yard 😱"
+      }
+    },
+    {
+      "text": "I'm Tia, and Biscuit is my dog.",
+      "prompt": "{tia} hugging {biscuit}",
+      "motion": "zoom_in",
+      "scene": {
+        "set": "park",
+        "time": "day",
+        "cast": {
+          "tia": {
+            "action": "wave",
+            "mood": "happy",
+            "at": [
+              -0.8,
+              0.5
+            ],
+            "face": "camera"
+          },
+          "biscuit": {
+            "action": "idle",
+            "mood": "happy",
+            "at": [
+              1.0,
+              0.6
+            ],
+            "face": -20
+          }
+        },
+        "speaker": "tia",
+        "shot": "medium",
+        "camera": "dolly_in"
+      }
+    },
+    {
+      "text": "Dad said, one more hole and no park walks!",
+      "prompt": "{dad} pointing at holes in the yard, stern",
+      "motion": "zoom_in",
+      "scene": {
+        "set": "park",
+        "time": "day",
+        "props": [
+          {
+            "type": "fence",
+            "at": [
+              0,
+              3.6
+            ]
+          },
+          {
+            "type": "bucket",
+            "at": [
+              0.8,
+              1.6
+            ],
+            "tilt": 90,
+            "scale": 0.7
+          }
+        ],
+        "cast": {
+          "dad": {
+            "action": "point",
+            "mood": "angry",
+            "at": [
+              -1.0,
+              0.6
+            ],
+            "face": [
+              0.8,
+              1.6
+            ]
+          },
+          "tia": {
+            "action": "sad",
+            "mood": "sad",
+            "at": [
+              1.2,
+              0.4
+            ],
+            "face": "camera"
+          },
+          "biscuit": {
+            "action": "idle",
+            "mood": "sad",
+            "at": [
+              0.2,
+              1.2
+            ],
+            "face": "camera"
+          }
+        },
+        "focus": "dad",
+        "shot": "medium",
+        "camera": "dolly_in",
+        "label": "The rule"
+      }
+    },
+    {
+      "text": "That night, I tied Biscuit's leash to my bed.",
+      "prompt": "{tia} tying leash to bed, {biscuit} lying beside",
+      "motion": "zoom_in",
+      "scene": {
+        "set": "bedroom",
+        "time": "night",
+        "props": [
+          {
+            "type": "bed",
+            "at": [
+              0.4,
+              1.8
+            ]
+          }
+        ],
+        "cast": {
+          "tia": {
+            "action": "place",
+            "mood": "determined",
+            "at": [
+              -1.0,
+              0.6
+            ],
+            "face": [
+              0.4,
+              1.8
+            ]
+          },
+          "biscuit": {
+            "action": "idle",
+            "mood": "happy",
+            "at": [
+              1.0,
+              0.7
+            ],
+            "face": "camera"
+          }
+        },
+        "shot": "medium",
+        "camera": "dolly_in",
+        "label": "That night"
+      }
+    },
+    {
+      "text": "Next morning, the leash was loose. New holes!",
+      "prompt": "loose leash on bed, new holes in the yard",
+      "motion": "zoom_in",
+      "scene": {
+        "set": "park",
+        "time": "sunrise",
+        "props": [
+          {
+            "type": "bucket",
+            "at": [
+              0.8,
+              1.6
+            ],
+            "tilt": 90,
+            "scale": 0.7
+          },
+          {
+            "type": "bucket",
+            "at": [
+              -1.0,
+              1.4
+            ],
+            "tilt": 90,
+            "scale": 0.7
+          },
+          {
+            "type": "shovel",
+            "at": [
+              2.0,
+              1.6
+            ]
+          }
+        ],
+        "cast": {
+          "tia": {
+            "action": "scratch_head",
+            "mood": "confused",
+            "at": [
+              -1.6,
+              0.3
+            ],
+            "face": [
+              0.8,
+              1.6
+            ]
+          },
+          "biscuit": {
+            "action": "idle",
+            "mood": "happy",
+            "at": [
+              0.8,
+              0.8
+            ],
+            "face": "camera"
+          }
+        },
+        "shot": "wide",
+        "camera": "dolly_in",
+        "label": "Next morning"
+      }
+    },
+    {
+      "text": "Dad sighed. Biscuit just wagged his tail.",
+      "prompt": "{dad} sighing, {biscuit} wagging",
+      "motion": "zoom_in",
+      "scene": {
+        "set": "park",
+        "time": "day",
+        "cast": {
+          "dad": {
+            "action": "shrug",
+            "mood": "sad",
+            "at": [
+              -0.9,
+              0.6
+            ],
+            "face": "camera"
+          },
+          "biscuit": {
+            "action": "idle",
+            "mood": "happy",
+            "at": [
+              1.0,
+              0.6
+            ],
+            "face": "camera"
+          }
+        },
+        "focus": "dad",
+        "shot": "medium",
+        "camera": "dolly_in"
+      }
+    },
+    {
+      "text": "Next night, I watched from the window.",
+      "prompt": "{tia} watching through a window at night",
+      "motion": "zoom_in",
+      "scene": {
+        "set": "bedroom",
+        "time": "night",
+        "props": [
+          {
+            "type": "window",
+            "at": [
+              0.4,
+              4.3
+            ],
+            "z": 1.4
+          }
+        ],
+        "cast": {
+          "tia": {
+            "action": "peek",
+            "mood": "determined",
+            "at": [
+              -0.3,
+              1.2
+            ],
+            "face": [
+              0.4,
+              4.3
+            ]
+          }
+        },
+        "shot": "medium",
+        "camera": "dolly_in",
+        "label": "Next night"
+      }
+    },
+    {
+      "text": "Biscuit dug in the same spot again.",
+      "prompt": "{biscuit} digging in one muddy patch at night",
+      "motion": "zoom_in",
+      "scene": {
+        "set": "park",
+        "time": "night",
+        "props": [
+          {
+            "type": "pond",
+            "at": [
+              0.8,
+              1.6
+            ],
+            "scale": 0.5
+          },
+          {
+            "type": "bucket",
+            "at": [
+              0.8,
+              1.6
+            ],
+            "tilt": 90,
+            "scale": 0.7
+          }
+        ],
+        "cast": {
+          "biscuit": {
+            "action": "hide",
+            "mood": "determined",
+            "at": [
+              0.8,
+              1.2
+            ],
+            "face": [
+              0.8,
+              1.6
+            ]
+          }
+        },
+        "shot": "close",
+        "target": [
+          0.8,
+          1.6
+        ],
+        "camera": "dolly_in"
+      }
+    },
+    {
+      "text": "Wait. Why is that patch so wet?",
+      "prompt": "{tia} noticing a puddle in the yard",
+      "motion": "zoom_in",
+      "scene": {
+        "set": "park",
+        "time": "sunrise",
+        "props": [
+          {
+            "type": "pond",
+            "at": [
+              0.8,
+              1.6
+            ],
+            "scale": 0.5
+          }
+        ],
+        "cast": {
+          "tia": {
+            "action": "think",
+            "mood": "confused",
+            "at": [
+              -0.6,
+              0.6
+            ],
+            "face": [
+              0.8,
+              1.6
+            ]
+          }
+        },
+        "shot": "medium",
+        "focus": "tia",
+        "camera": "dolly_in",
+        "label": "Hmm... 🤔"
+      }
+    },
+    {
+      "text": "I got Dad. We dug right where Biscuit dug.",
+      "prompt": "{dad} and {tia} digging with shovels",
+      "motion": "zoom_in",
+      "scene": {
+        "set": "park",
+        "time": "day",
+        "props": [
+          {
+            "type": "pond",
+            "at": [
+              0.8,
+              1.6
+            ],
+            "scale": 0.5
+          }
+        ],
+        "cast": {
+          "dad": {
+            "action": "stir",
+            "mood": "determined",
+            "at": [
+              0.2,
+              0.8
+            ],
+            "face": [
+              0.8,
+              1.6
+            ],
+            "hold": "shovel"
+          },
+          "tia": {
+            "action": "point",
+            "mood": "determined",
+            "at": [
+              -1.2,
+              0.6
+            ],
+            "face": [
+              0.8,
+              1.6
+            ]
+          },
+          "biscuit": {
+            "action": "idle",
+            "mood": "happy",
+            "at": [
+              1.8,
+              0.8
+            ],
+            "face": -30
+          }
+        },
+        "shot": "wide",
+        "camera": "orbit_left"
+      }
+    },
+    {
+      "text": "Whoosh! A broken pipe sprayed water everywhere!",
+      "prompt": "water spraying from a broken pipe in the yard",
+      "motion": "zoom_in",
+      "scene": {
+        "set": "park",
+        "time": "day",
+        "props": [
+          {
+            "type": "snowfall",
+            "at": [
+              0.8,
+              1.6
+            ],
+            "z": 2
+          },
+          {
+            "type": "pond",
+            "at": [
+              0.8,
+              1.6
+            ],
+            "scale": 0.5
+          },
+          {
+            "type": "sound_waves",
+            "at": [
+              0.8,
+              1.6
+            ]
+          }
+        ],
+        "cast": {
+          "dad": {
+            "action": "scared",
+            "mood": "surprised",
+            "at": [
+              -0.8,
+              0.6
+            ],
+            "face": [
+              0.8,
+              1.6
+            ]
+          },
+          "tia": {
+            "action": "cover_ears",
+            "mood": "surprised",
+            "at": [
+              1.6,
+              0.4
+            ],
+            "face": [
+              0.8,
+              1.6
+            ]
+          }
+        },
+        "shot": "wide",
+        "shake": 0.06,
+        "camera": "dolly_in",
+        "label": "Whoosh! 💦"
+      }
+    },
+    {
+      "text": "The plumber said it would flood our house.",
+      "prompt": "{plumber} explaining beside the pipe",
+      "motion": "zoom_in",
+      "scene": {
+        "set": "park",
+        "time": "day",
+        "props": [
+          {
+            "type": "house",
+            "at": [
+              0.5,
+              3.6
+            ]
+          },
+          {
+            "type": "pond",
+            "at": [
+              0.8,
+              1.6
+            ],
+            "scale": 0.5
+          }
+        ],
+        "cast": {
+          "dad": {
+            "action": "gasp",
+            "mood": "surprised",
+            "at": [
+              -1.0,
+              0.6
+            ],
+            "face": "camera"
+          },
+          "tia": {
+            "action": "gasp",
+            "mood": "surprised",
+            "at": [
+              1.0,
+              0.6
+            ],
+            "face": "camera"
+          },
+          "plumber": {
+            "action": "explain",
+            "mood": "proud",
+            "at": [
+              0.0,
+              1.6
+            ],
+            "face": "camera"
+          }
+        },
+        "shot": "medium",
+        "camera": "dolly_in",
+        "label": "Almost a flood!"
+      }
+    },
+    {
+      "text": "Biscuit could hear the water under the ground.",
+      "prompt": "{biscuit} with ear to the ground listening",
+      "motion": "zoom_in",
+      "scene": {
+        "set": "park",
+        "time": "day",
+        "props": [
+          {
+            "type": "pond",
+            "at": [
+              0.8,
+              1.6
+            ],
+            "scale": 0.5
+          }
+        ],
+        "cast": {
+          "biscuit": {
+            "action": "idle",
+            "mood": "proud",
+            "at": [
+              0.8,
+              1.0
+            ],
+            "face": "camera"
+          }
+        },
+        "shot": "close",
+        "focus": "biscuit",
+        "camera": "dolly_in",
+        "label": "The secret 🐶"
+      }
+    },
+    {
+      "text": "Dad hugged him. Biscuit got a big bone!",
+      "prompt": "{dad} hugging {biscuit} with a bone",
+      "motion": "zoom_in",
+      "scene": {
+        "set": "park",
+        "time": "sunset",
+        "props": [
+          {
+            "type": "confetti",
+            "at": [
+              0.2,
+              1.0
+            ],
+            "z": 2
+          }
+        ],
+        "cast": {
+          "dad": {
+            "action": "hug",
+            "mood": "happy",
+            "at": [
+              -0.4,
+              0.8
+            ],
+            "face": "camera"
+          },
+          "tia": {
+            "action": "cheer",
+            "mood": "happy",
+            "at": [
+              1.4,
+              0.5
+            ],
+            "face": "camera"
+          },
+          "biscuit": {
+            "action": "idle",
+            "mood": "proud",
+            "at": [
+              0.6,
+              0.8
+            ],
+            "face": "camera"
+          }
+        },
+        "shot": "medium",
+        "camera": "dolly_in",
+        "label": "Hero dog 🏅"
+      }
+    },
+    {
+      "text": "That's why Biscuit dug up our whole yard!",
+      "prompt": "{biscuit} proudly standing in the yard",
+      "motion": "zoom_in",
+      "scene": {
+        "set": "park",
+        "time": "day",
+        "props": [
+          {
+            "type": "flowers",
+            "at": [
+              -1.8,
+              1.8
+            ]
+          }
+        ],
+        "cast": {
+          "tia": {
+            "action": "thumbs_up",
+            "mood": "happy",
+            "at": [
+              -1.0,
+              0.5
+            ],
+            "face": "camera"
+          },
+          "biscuit": {
+            "action": "idle",
+            "mood": "proud",
+            "at": [
+              1.0,
+              0.6
+            ],
+            "face": "camera"
+          }
+        },
+        "speaker": "tia",
+        "camera": "dolly_out",
+        "shot": "medium",
+        "label": "Good boy ✅"
+      }
+    }
+  ]
+}
