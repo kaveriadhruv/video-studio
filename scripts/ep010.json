@@ -1,692 +1,661 @@
 {
- "id": "ep010",
- "title": "Case #2: The Street Lights Went Out... On Purpose",
- "description": "Every night at nine, Maple Street went dark. Nia and Bolt hid and caught the culprit, and the reason was a surprise! Would YOU switch off the lights to see a comet? Tell me below!",
- "tags": [
-  "mystery story",
-  "detective",
-  "animated story",
-  "3d animation",
-  "storytime",
-  "plot twist",
-  "robot"
- ],
- "thumbnail_text": "Who turned off the lights?!",
- "thumb_shot": 9,
- "animate": true,
- "voice": {
-  "name": "en-GB-RyanNeural",
-  "rate": "+6%"
- },
- "style": "3D render, blocky online game avatar style, cubic toy-like characters with simple cartoon faces, vibrant colors, cinematic lighting, high detail, vertical composition, bright and colorful",
- "characters": {
-  "nia": "a blocky avatar girl detective named Nia with a black afro puff, brown detective cap, tan trench coat, brown skin and a magnifying glass",
-  "bolt": "a friendly boxy silver robot guard named Bolt on two small wheels, with a square head, round blue glowing eyes, a short antenna and a small square door on its belly",
-  "moss": "a blocky avatar old man named Mr. Moss, grumpy, with a gray beard, a green beanie, a brown scarf, glasses and a frowning face"
- },
- "shots": [
-  {
-   "text": "...went out every night! Who switched them off?",
-   "prompt": "dark street with all lamp posts off, {nia} and {bolt} looking around worried",
-   "motion": "zoom_in",
-   "scene": {
-    "set": "street",
-    "time": "night",
-    "cast": {
-     "nia": {
-      "action": "gasp",
-      "mood": "surprised",
-      "at": [
-       -0.8,
-       0.5
-      ],
-      "face": "camera"
-     },
-     "bolt": {
-      "action": "idle",
-      "mood": "surprised",
-      "at": [
-       1.0,
-       0.5
-      ],
-      "face": -20
-     }
-    },
-    "shot": "medium",
-    "camera": "dolly_in",
-    "props": [
-     {
-      "type": "lamp_post",
-      "at": [
-       -2,
-       1.8
-      ]
-     },
-     {
-      "type": "lamp_post",
-      "at": [
-       0.2,
-       1.8
-      ]
-     },
-     {
-      "type": "lamp_post",
-      "at": [
-       2.2,
-       1.8
-      ]
-     }
-    ],
-    "label": "Lights out! 😱",
-    "shake": 0.08
-   }
+  "id": "ep010",
+  "title": "Case #2: The Lost & Found Thief",
+  "description": "Every night the school's Lost and Found box gets emptied. Nia and Bolt follow the clues, and the thief's secret is not what you think! Should Nia tell everyone who it was? Tell me below!",
+  "tags": [
+    "mystery story",
+    "detective",
+    "animated story",
+    "3d animation",
+    "storytime",
+    "plot twist",
+    "robot"
+  ],
+  "thumbnail_text": "Who's stealing lost stuff?!",
+  "thumb_shot": 9,
+  "animate": true,
+  "voice": {
+    "name": "en-GB-RyanNeural",
+    "rate": "+6%"
   },
-  {
-   "text": "I'm Nia. This is my robot, Bolt.",
-   "prompt": "{nia} with magnifying glass beside {bolt} waving",
-   "motion": "zoom_in",
-   "scene": {
-    "set": "street",
-    "time": "day",
-    "cast": {
-     "nia": {
-      "action": "point",
-      "mood": "proud",
-      "at": [
-       -0.8,
-       0.5
-      ],
-      "face": "camera",
-      "hold": "magnifier"
-     },
-     "bolt": {
-      "action": "wave",
-      "mood": "happy",
-      "at": [
-       1.0,
-       0.5
-      ],
-      "face": -20
-     }
-    },
-    "shot": "medium",
-    "camera": "dolly_in",
-    "label": "Case #2"
-   }
+  "style": "3D render, blocky online game avatar style, cubic toy-like characters with simple cartoon faces, vibrant colors, cinematic lighting, high detail, vertical composition, bright and colorful",
+  "characters": {
+    "nia": "a blocky avatar girl detective named Nia with a black afro puff, brown detective cap, tan trench coat, brown skin and a magnifying glass",
+    "bolt": "a friendly boxy silver robot guard named Bolt on two small wheels, with a square head, round blue glowing eyes, a short antenna and a small square door on its belly",
+    "ade": "a blocky avatar tall man named Mr. Ade, a kind quiet school janitor with brown skin, a short black beard, a blue cap and a blue apron"
   },
-  {
-   "text": "At nine each night, Maple Street goes dark.",
-   "prompt": "street lamp posts glowing at sunset then going dark, {nia} watching",
-   "motion": "zoom_in",
-   "scene": {
-    "set": "street",
-    "time": "sunset",
-    "cast": {
-     "nia": {
-      "action": "look_up",
-      "mood": "confused",
-      "at": [
-       0,
-       0.5
-      ],
-      "face": "camera"
-     }
+  "shots": [
+    {
+      "text": "Every morning, our Lost and Found box is totally empty.",
+      "prompt": "{nia} staring into an empty lost and found box in a school hallway",
+      "motion": "zoom_in",
+      "scene": {
+        "set": "school",
+        "time": "day",
+        "label": "Who's stealing? 🧐",
+        "props": [
+          {
+            "type": "crate",
+            "at": [
+              0.6,
+              1.2
+            ],
+            "scale": 1.3
+          },
+          {
+            "type": "sign",
+            "at": [
+              0.6,
+              1.9
+            ],
+            "text": "LOST & FOUND"
+          }
+        ],
+        "cast": {
+          "nia": {
+            "action": "gasp",
+            "mood": "surprised",
+            "at": [
+              -0.9,
+              0.6
+            ],
+            "face": [
+              0.6,
+              1.2
+            ]
+          }
+        },
+        "shot": "medium",
+        "camera": "dolly_in",
+        "focus": "nia"
+      }
     },
-    "shot": "wide",
-    "camera": "dolly_in",
-    "props": [
-     {
-      "type": "lamp_post",
-      "at": [
-       -2,
-       1.8
-      ]
-     },
-     {
-      "type": "lamp_post",
-      "at": [
-       0.2,
-       1.8
-      ]
-     },
-     {
-      "type": "lamp_post",
-      "at": [
-       2.2,
-       1.8
-      ]
-     }
-    ],
-    "label": "9 PM"
-   }
-  },
-  {
-   "text": "Grumpy Mr. Moss yelled, 'Fix them!' Then stared skyward.",
-   "prompt": "{moss} shouting by his roof telescope, then looking up at the stars",
-   "motion": "zoom_in",
-   "scene": {
-    "set": "street",
-    "time": "night",
-    "cast": {
-     "moss": {
-      "action": "point",
-      "mood": "angry",
-      "at": [
-       0,
-       0.8
-      ],
-      "face": -30,
-      "say": "Fix them!"
-     }
+    {
+      "text": "I'm Nia, detective. This is Bolt, my robot partner.",
+      "prompt": "{nia} with magnifier beside {bolt} waving",
+      "motion": "zoom_in",
+      "scene": {
+        "set": "school",
+        "time": "day",
+        "label": "Case #2",
+        "cast": {
+          "nia": {
+            "action": "point",
+            "mood": "proud",
+            "at": [
+              -0.8,
+              0.5
+            ],
+            "face": "camera",
+            "hold": "magnifier"
+          },
+          "bolt": {
+            "action": "wave",
+            "mood": "happy",
+            "at": [
+              1.0,
+              0.5
+            ],
+            "face": -20
+          }
+        },
+        "speaker": "nia",
+        "shot": "medium",
+        "camera": "dolly_in"
+      }
     },
-    "shot": "medium",
-    "camera": "dolly_in",
-    "props": [
-     {
-      "type": "telescope",
-      "at": [
-       1.6,
-       0.8
-      ]
-     },
-     {
-      "type": "stars",
-      "at": [
-       0,
-       2
-      ]
-     }
-    ],
-    "label": "Mr. Moss"
-   }
-  },
-  {
-   "text": "That night, we hid behind a bush.",
-   "prompt": "{nia} and {bolt} hiding behind a bush at night near lamp posts",
-   "motion": "zoom_in",
-   "scene": {
-    "set": "street",
-    "time": "night",
-    "cast": {
-     "nia": {
-      "action": "hide",
-      "mood": "determined",
-      "at": [
-       -0.6,
-       0.5
-      ],
-      "face": "camera"
-     },
-     "bolt": {
-      "action": "idle",
-      "mood": "happy",
-      "at": [
-       0.8,
-       0.5
-      ],
-      "face": -20
-     }
+    {
+      "text": "Jackets, scarves, socks. All gone overnight.",
+      "prompt": "empty lost and found box with a sign",
+      "motion": "zoom_in",
+      "scene": {
+        "set": "school",
+        "time": "night",
+        "label": "Gone!",
+        "props": [
+          {
+            "type": "crate",
+            "at": [
+              0.6,
+              1.2
+            ],
+            "scale": 1.3
+          },
+          {
+            "type": "sign",
+            "at": [
+              0.6,
+              1.9
+            ],
+            "text": "LOST & FOUND"
+          }
+        ],
+        "cast": {},
+        "shot": "close",
+        "camera": "push_low",
+        "target": [
+          0.6,
+          1.2
+        ]
+      }
     },
-    "shot": "medium",
-    "camera": "dolly_in",
-    "props": [
-     {
-      "type": "lamp_post",
-      "at": [
-       -2,
-       1.8
-      ]
-     },
-     {
-      "type": "lamp_post",
-      "at": [
-       0.2,
-       1.8
-      ]
-     },
-     {
-      "type": "lamp_post",
-      "at": [
-       2.2,
-       1.8
-      ]
-     },
-     {
-      "type": "bush",
-      "at": [
-       0,
-       0.2
-      ]
-     }
-    ],
-    "label": "That night"
-   }
-  },
-  {
-   "text": "At nine, every light went click, click!",
-   "prompt": "all lamp posts turning off one by one on a street at night",
-   "motion": "zoom_in",
-   "scene": {
-    "set": "street",
-    "time": "night",
-    "cast": {
-     "nia": {
-      "action": "gasp",
-      "mood": "surprised",
-      "at": [
-       -1.0,
-       0.5
-      ],
-      "face": "camera"
-     }
+    {
+      "text": "Clue one: a blue thread stuck on the box.",
+      "prompt": "{nia} with magnifier inspecting a thread on the box",
+      "motion": "zoom_in",
+      "scene": {
+        "set": "school",
+        "time": "day",
+        "label": "Clue 1",
+        "props": [
+          {
+            "type": "crate",
+            "at": [
+              0.6,
+              1.2
+            ],
+            "scale": 1.3
+          },
+          {
+            "type": "sign",
+            "at": [
+              0.6,
+              1.9
+            ],
+            "text": "LOST & FOUND"
+          }
+        ],
+        "cast": {
+          "nia": {
+            "action": "crouch",
+            "mood": "determined",
+            "at": [
+              -0.4,
+              0.8
+            ],
+            "face": [
+              0.6,
+              1.2
+            ],
+            "hold": "magnifier"
+          }
+        },
+        "shot": "close",
+        "camera": "dolly_in",
+        "focus": "nia"
+      }
     },
-    "shot": "wide",
-    "camera": "pan_right",
-    "props": [
-     {
-      "type": "lamp_post",
-      "at": [
-       -2,
-       1.8
-      ]
-     },
-     {
-      "type": "lamp_post",
-      "at": [
-       0.2,
-       1.8
-      ]
-     },
-     {
-      "type": "lamp_post",
-      "at": [
-       2.2,
-       1.8
-      ]
-     }
-    ],
-    "label": "9 PM 🕘"
-   }
-  },
-  {
-   "text": "Bolt's eyes found footprints in the dust.",
-   "prompt": "{bolt} with glowing eyes lighting up footprints on the ground",
-   "motion": "zoom_in",
-   "scene": {
-    "set": "street",
-    "time": "night",
-    "cast": {
-     "bolt": {
-      "action": "point",
-      "mood": "surprised",
-      "at": [
-       0.8,
-       0.5
-      ],
-      "face": -20
-     },
-     "nia": {
-      "action": "crouch",
-      "mood": "determined",
-      "at": [
-       -0.8,
-       0.5
-      ],
-      "face": "camera"
-     }
+    {
+      "text": "Clue two: squeaky wheel tracks down the hallway.",
+      "prompt": "wheel tracks on a school hallway floor, {bolt} looking",
+      "motion": "pan_right",
+      "scene": {
+        "set": "school",
+        "time": "day",
+        "label": "Clue 2",
+        "props": [
+          {
+            "type": "tracks",
+            "at": [
+              -2.5,
+              0.2
+            ],
+            "to": [
+              2.5,
+              2.5
+            ]
+          }
+        ],
+        "cast": {
+          "bolt": {
+            "action": "point",
+            "mood": "surprised",
+            "at": [
+              -1.6,
+              0.4
+            ],
+            "face": [
+              2,
+              2
+            ]
+          }
+        },
+        "shot": "high",
+        "camera": "pan_right"
+      }
     },
-    "shot": "high",
-    "camera": "push_low",
-    "props": [
-     {
-      "type": "footprints",
-      "at": [
-       -1.5,
-       2.5
-      ],
-      "to": [
-       0.5,
-       0.8
-      ],
-      "count": 6
-     }
-    ]
-   }
-  },
-  {
-   "text": "They stopped at a ladder on a lamp post.",
-   "prompt": "a ladder leaning on a lamp post, footprints ending beside it",
-   "motion": "zoom_in",
-   "scene": {
-    "set": "street",
-    "time": "night",
-    "cast": {
-     "nia": {
-      "action": "point",
-      "mood": "surprised",
-      "at": [
-       -1.0,
-       0.5
-      ],
-      "face": 20
-     }
+    {
+      "text": "Bolt follows them to the basement.",
+      "prompt": "{bolt} rolling to a door, {nia} following",
+      "motion": "zoom_in",
+      "scene": {
+        "set": "school",
+        "time": "sunset",
+        "label": "The basement",
+        "props": [
+          {
+            "type": "door",
+            "at": [
+              1.8,
+              4.3
+            ]
+          },
+          {
+            "type": "tracks",
+            "at": [
+              -2,
+              0.5
+            ],
+            "to": [
+              1.8,
+              3.8
+            ]
+          }
+        ],
+        "cast": {
+          "bolt": {
+            "action": "idle",
+            "mood": "determined",
+            "at": [
+              -1.2,
+              0.8
+            ],
+            "face": [
+              1.8,
+              4
+            ],
+            "move": [
+              1.5,
+              1.5
+            ]
+          },
+          "nia": {
+            "action": "walk",
+            "mood": "determined",
+            "at": [
+              -2.2,
+              0.4
+            ],
+            "face": [
+              1.8,
+              4
+            ],
+            "move": [
+              1.2,
+              1.2
+            ]
+          }
+        },
+        "shot": "wide",
+        "camera": "dolly_in"
+      }
     },
-    "shot": "medium",
-    "camera": "crane_up",
-    "props": [
-     {
-      "type": "lamp_post",
-      "at": [
-       0.8,
-       1.8
-      ]
-     },
-     {
-      "type": "ladder",
-      "at": [
-       0.8,
-       1.6
-      ]
-     }
-    ]
-   }
-  },
-  {
-   "text": "Up the ladder climbed... grumpy Mr. Moss!",
-   "prompt": "{moss} climbing a ladder at a lamp post in the dark, {nia} gasping below",
-   "motion": "zoom_in",
-   "scene": {
-    "set": "street",
-    "time": "night",
-    "cast": {
-     "moss": {
-      "action": "hike",
-      "mood": "determined",
-      "at": [
-       0.8,
-       1.2
-      ],
-      "face": "back",
-      "z": 0.6
-     },
-     "nia": {
-      "action": "gasp",
-      "mood": "surprised",
-      "at": [
-       -1.0,
-       0.4
-      ],
-      "face": 20
-     }
+    {
+      "text": "At midnight, we hide and wait.",
+      "prompt": "{nia} and {bolt} hiding behind crates at night",
+      "motion": "zoom_in",
+      "scene": {
+        "set": "school",
+        "time": "night",
+        "label": "Midnight",
+        "props": [
+          {
+            "type": "crate",
+            "at": [
+              -0.3,
+              0.1
+            ]
+          },
+          {
+            "type": "clock",
+            "at": [
+              1.5,
+              4.3
+            ],
+            "z": 2.4,
+            "time": "12:00"
+          }
+        ],
+        "cast": {
+          "nia": {
+            "action": "hide",
+            "mood": "scared",
+            "at": [
+              -0.9,
+              0.6
+            ],
+            "face": "right"
+          },
+          "bolt": {
+            "action": "idle",
+            "mood": "scared",
+            "at": [
+              0.4,
+              0.7
+            ],
+            "face": "right"
+          }
+        },
+        "shot": "medium",
+        "camera": "static"
+      }
     },
-    "shot": "medium",
-    "camera": "dolly_in",
-    "props": [
-     {
-      "type": "lamp_post",
-      "at": [
-       0.8,
-       1.8
-      ]
-     },
-     {
-      "type": "ladder",
-      "at": [
-       0.8,
-       1.6
-      ]
-     }
-    ],
-    "label": "Mr. Moss?! 😮"
-   }
-  },
-  {
-   "text": "But he complained the loudest!",
-   "prompt": "{nia} and {bolt} stunned, pointing at {moss}",
-   "motion": "zoom_in",
-   "scene": {
-    "set": "street",
-    "time": "night",
-    "cast": {
-     "nia": {
-      "action": "gasp",
-      "mood": "surprised",
-      "at": [
-       -1.2,
-       0.5
-      ],
-      "face": 20
-     },
-     "moss": {
-      "action": "scared",
-      "mood": "scared",
-      "at": [
-       0,
-       0.8
-      ],
-      "face": "camera"
-     },
-     "bolt": {
-      "action": "idle",
-      "mood": "surprised",
-      "at": [
-       1.2,
-       0.5
-      ],
-      "face": -20
-     }
+    {
+      "text": "A squeaky cart rolls past, piled with lost things!",
+      "prompt": "a cart full of jackets pushed down a dark hallway",
+      "motion": "pan_left",
+      "scene": {
+        "set": "school",
+        "time": "night",
+        "label": "Squeak... 😱",
+        "props": [
+          {
+            "type": "cookie_cart",
+            "at": [
+              0.4,
+              1.5
+            ],
+            "text": "LOST"
+          }
+        ],
+        "cast": {
+          "nia": {
+            "action": "peek",
+            "mood": "surprised",
+            "at": [
+              -2,
+              0.3
+            ],
+            "face": [
+              0.4,
+              1.5
+            ]
+          }
+        },
+        "shot": "wide",
+        "camera": "pan_left",
+        "shake": 0.05
+      }
     },
-    "shot": "medium",
-    "camera": "dolly_in",
-    "shake": 0.05
-   }
-  },
-  {
-   "text": "'A comet passes tonight! Once in fifty years!'",
-   "prompt": "{moss} pointing at a glowing comet in the night sky",
-   "motion": "zoom_in",
-   "scene": {
-    "set": "street",
-    "time": "night",
-    "cast": {
-     "moss": {
-      "action": "look_up",
-      "mood": "happy",
-      "at": [
-       0,
-       0.6
-      ],
-      "face": "camera",
-      "say": "A comet!"
-     }
+    {
+      "text": "Bolt's eyes light up. It's Mr. Ade, the quiet janitor!",
+      "prompt": "{bolt} shining light on {ade} pushing a cart",
+      "motion": "zoom_in",
+      "scene": {
+        "set": "school",
+        "time": "night",
+        "label": "Caught! 🔦",
+        "props": [
+          {
+            "type": "cookie_cart",
+            "at": [
+              1.0,
+              1.6
+            ],
+            "text": "LOST"
+          }
+        ],
+        "cast": {
+          "bolt": {
+            "action": "point",
+            "mood": "surprised",
+            "at": [
+              -1.4,
+              0.5
+            ],
+            "face": [
+              1.6,
+              1.4
+            ]
+          },
+          "ade": {
+            "action": "gasp",
+            "mood": "surprised",
+            "at": [
+              1.9,
+              1.4
+            ],
+            "face": "left"
+          }
+        },
+        "shot": "medium",
+        "camera": "dolly_in",
+        "focus": "ade"
+      }
     },
-    "shot": "low",
-    "camera": "crane_up",
-    "props": [
-     {
-      "type": "star",
-      "at": [
-       0.6,
-       2.5
-      ],
-      "z": 4,
-      "scale": 3
-     }
-    ]
-   }
-  },
-  {
-   "text": "Bright lights hide stars. He wanted everyone to see.",
-   "prompt": "dim stars glowing in dark sky above a street with lamps off",
-   "motion": "zoom_in",
-   "scene": {
-    "set": "street",
-    "time": "night",
-    "cast": {
-     "moss": {
-      "action": "explain",
-      "mood": "happy",
-      "at": [
-       0,
-       0.6
-      ],
-      "face": "camera"
-     }
+    {
+      "text": "But he just smiles and shows us his basement.",
+      "prompt": "{ade} smiling, opening a door, {nia} curious",
+      "motion": "zoom_in",
+      "scene": {
+        "set": "school",
+        "time": "night",
+        "props": [
+          {
+            "type": "door",
+            "at": [
+              0.6,
+              4.3
+            ]
+          }
+        ],
+        "cast": {
+          "ade": {
+            "action": "wave",
+            "mood": "happy",
+            "at": [
+              0.9,
+              2.0
+            ],
+            "face": "camera"
+          },
+          "nia": {
+            "action": "think",
+            "mood": "confused",
+            "at": [
+              -1.2,
+              0.6
+            ],
+            "face": [
+              0.9,
+              2
+            ]
+          }
+        },
+        "shot": "medium",
+        "camera": "static",
+        "focus": "ade"
+      }
     },
-    "shot": "low",
-    "camera": "dolly_in",
-    "props": [
-     {
-      "type": "stars",
-      "at": [
-       0,
-       2
-      ]
-     }
-    ]
-   }
-  },
-  {
-   "text": "Nobody listened, so he secretly switched them off.",
-   "prompt": "{moss} embarrassed scratching head beside {nia}",
-   "motion": "zoom_in",
-   "scene": {
-    "set": "street",
-    "time": "night",
-    "cast": {
-     "moss": {
-      "action": "scratch_head",
-      "mood": "blush",
-      "at": [
-       -0.8,
-       0.6
-      ],
-      "face": 20
-     },
-     "nia": {
-      "action": "think",
-      "mood": "confused",
-      "at": [
-       0.9,
-       0.6
-      ],
-      "face": -20
-     }
+    {
+      "text": "Every jacket washed and mended. A map of homes.",
+      "prompt": "{ade} holding a map in a cosy room with folded clothes",
+      "motion": "zoom_in",
+      "scene": {
+        "set": "living_room",
+        "time": "night",
+        "label": "The secret ✨",
+        "props": [
+          {
+            "type": "table",
+            "at": [
+              -0.6,
+              1.6
+            ]
+          },
+          {
+            "type": "crate",
+            "at": [
+              -0.6,
+              1.6
+            ],
+            "z": 0.9
+          },
+          {
+            "type": "bucket",
+            "at": [
+              1.8,
+              1.8
+            ]
+          },
+          {
+            "type": "sparkles",
+            "at": [
+              -0.6,
+              1.6
+            ],
+            "z": 1.4
+          }
+        ],
+        "cast": {
+          "ade": {
+            "action": "explain",
+            "mood": "proud",
+            "at": [
+              0.8,
+              0.9
+            ],
+            "face": "camera",
+            "hold": "map"
+          }
+        },
+        "shot": "medium",
+        "camera": "orbit_left",
+        "focus": "ade"
+      }
     },
-    "shot": "medium",
-    "camera": "dolly_in"
-   }
-  },
-  {
-   "text": "The whole street gasped at the shining comet!",
-   "prompt": "neighbors on a street looking up at a bright comet, sparkles",
-   "motion": "zoom_in",
-   "scene": {
-    "set": "street",
-    "time": "night",
-    "cast": {
-     "nia": {
-      "action": "look_up",
-      "mood": "surprised",
-      "at": [
-       -1.4,
-       0.5
-      ],
-      "face": "camera"
-     },
-     "moss": {
-      "action": "cheer",
-      "mood": "happy",
-      "at": [
-       0,
-       0.6
-      ],
-      "face": "camera"
-     },
-     "bolt": {
-      "action": "cheer",
-      "mood": "happy",
-      "at": [
-       1.4,
-       0.5
-      ],
-      "face": -20
-     }
+    {
+      "text": "'Kids lose things when life gets busy. I return them.'",
+      "prompt": "close up of kind {ade} talking",
+      "motion": "zoom_in",
+      "scene": {
+        "set": "living_room",
+        "time": "night",
+        "cast": {
+          "ade": {
+            "action": "talk",
+            "mood": "happy",
+            "at": [
+              0,
+              0.6
+            ],
+            "face": "camera",
+            "say": "I return them"
+          }
+        },
+        "speaker": "ade",
+        "shot": "close",
+        "camera": "dolly_in",
+        "focus": "ade"
+      }
     },
-    "shot": "wide",
-    "camera": "crane_up",
-    "props": [
-     {
-      "type": "star",
-      "at": [
-       0,
-       2.5
-      ],
-      "z": 4,
-      "scale": 3
-     },
-     {
-      "type": "sparkles",
-      "at": [
-       0,
-       1.5
-      ]
-     }
-    ],
-    "label": "The comet ☄️"
-   }
-  },
-  {
-   "text": "Case closed! And that's why Maple Street's lights",
-   "prompt": "{moss} smiling, {nia} and {bolt} high-fiving under the comet",
-   "motion": "zoom_in",
-   "scene": {
-    "set": "street",
-    "time": "night",
-    "cast": {
-     "nia": {
-      "action": "thumbs_up",
-      "mood": "proud",
-      "at": [
-       -1.2,
-       0.5
-      ],
-      "face": "camera"
-     },
-     "moss": {
-      "action": "wave",
-      "mood": "happy",
-      "at": [
-       0,
-       0.6
-      ],
-      "face": "camera"
-     },
-     "bolt": {
-      "action": "salute",
-      "mood": "happy",
-      "at": [
-       1.2,
-       0.5
-      ],
-      "face": -20
-     }
+    {
+      "text": "Next morning, every lost thing waits on its owner's doorstep.",
+      "prompt": "street at sunrise with a crate on each doorstep",
+      "motion": "zoom_in",
+      "scene": {
+        "set": "street",
+        "time": "sunrise",
+        "label": "Next morning",
+        "props": [
+          {
+            "type": "crate",
+            "at": [
+              -2,
+              1.5
+            ],
+            "scale": 0.6
+          },
+          {
+            "type": "crate",
+            "at": [
+              0.2,
+              1.5
+            ],
+            "scale": 0.6
+          },
+          {
+            "type": "crate",
+            "at": [
+              2.3,
+              1.5
+            ],
+            "scale": 0.6
+          },
+          {
+            "type": "thank_you_note",
+            "at": [
+              0.2,
+              1.1
+            ],
+            "text": "Found you"
+          }
+        ],
+        "cast": {
+          "nia": {
+            "action": "cheer",
+            "mood": "happy",
+            "at": [
+              -0.8,
+              0.3
+            ],
+            "face": "camera"
+          }
+        },
+        "shot": "wide",
+        "camera": "crane_down"
+      }
     },
-    "shot": "wide",
-    "camera": "dolly_out",
-    "props": [
-     {
-      "type": "star",
-      "at": [
-       0,
-       2.5
-      ],
-      "z": 4,
-      "scale": 3
-     }
-    ],
-    "label": "Case closed ✅"
-   }
-  }
- ]
+    {
+      "text": "And that's why every morning, our Lost and Found box is empty.",
+      "prompt": "{nia} and {bolt} smiling next to the empty box",
+      "motion": "zoom_out",
+      "scene": {
+        "set": "school",
+        "time": "day",
+        "label": "Case closed ✅",
+        "props": [
+          {
+            "type": "crate",
+            "at": [
+              0.6,
+              1.2
+            ],
+            "scale": 1.3
+          },
+          {
+            "type": "sign",
+            "at": [
+              0.6,
+              1.9
+            ],
+            "text": "LOST & FOUND"
+          }
+        ],
+        "cast": {
+          "nia": {
+            "action": "thumbs_up",
+            "mood": "happy",
+            "at": [
+              -1.0,
+              0.5
+            ],
+            "face": "camera"
+          },
+          "bolt": {
+            "action": "salute",
+            "mood": "happy",
+            "at": [
+              1.8,
+              0.6
+            ],
+            "face": -20
+          }
+        },
+        "speaker": "nia",
+        "shot": "medium",
+        "camera": "dolly_out"
+      }
+    }
+  ]
 }
