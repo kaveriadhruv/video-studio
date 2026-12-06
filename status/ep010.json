@@ -1,1 +1,36 @@
-{"replaces": "https://youtu.be/Aq8Md4MCer4"}
+{
+  "replaces": "https://youtu.be/Aq8Md4MCer4",
+  "time": "2026-12-06T04:05:33.577288Z",
+  "title": "Case #2: The Lost & Found Thief",
+  "renderer": "blender",
+  "checks": {
+    "width": 1080,
+    "height": 1920,
+    "duration": 58.333008,
+    "has_audio": true,
+    "brightness": [
+      148.7,
+      115.9,
+      177.7,
+      119.7,
+      90.8,
+      95.9,
+      113.0,
+      167.0
+    ],
+    "problems": [],
+    "warnings": []
+  },
+  "youtube": "https://youtu.be/GgEZWEdux0s",
+  "youtube_check": {
+    "found": true,
+    "uploadStatus": "processed",
+    "privacy": "private",
+    "processing": "succeeded",
+    "duration": "PT59S",
+    "ok": true
+  },
+  "done": true,
+  "run_id": "47600436372",
+  "artifact": "videos-47"
+}
