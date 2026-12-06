@@ -1,5 +1,5 @@
 {
-  "time": "2026-12-06T19:23:45.902043Z",
+  "time": "2026-12-06T19:28:46.761657Z",
   "title": "My Dog Dug Up Our Whole Yard... Here's Why",
   "renderer": "blender",
   "checks": {
@@ -10,7 +10,7 @@
     "brightness": [
       164.3,
       132.4,
-      138.3,
+      138.2,
       126.5,
       133.6,
       160.5,
@@ -20,7 +20,7 @@
     "problems": [],
     "warnings": []
   },
-  "youtube": "https://youtu.be/xUYeWxqMNoE",
+  "youtube": "https://youtu.be/3YQBnWfFt1o",
   "youtube_check": {
     "found": true,
     "uploadStatus": "processed",
@@ -30,6 +30,6 @@
     "ok": true
   },
   "done": true,
-  "run_id": "47687256177",
-  "artifact": "videos-50"
+  "run_id": "47687704212",
+  "artifact": "videos-51"
 }
