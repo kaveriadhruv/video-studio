@@ -1,7 +1,7 @@
 # Checker review
-Checked: 2026-12-06 09:42 IST (04:12 UTC)
+Checked: 2026-12-07 00:42 IST (19:12 UTC)
 
-Pipeline: Idle. No in-progress runs, no failures.
+Pipeline: Building ep011 for ~26 min (Kaggle queue/generation). No failures.
 
 - ep004 "Everyone Got Superpowers... I Got BUBBLES": OK https://youtu.be/-3oaZDJlvPs
 - ep005 "I'm The WORST Singer... But It Saved Everyone": OK https://youtu.be/GpSElv9G4o0
@@ -10,5 +10,7 @@ Pipeline: Idle. No in-progress runs, no failures.
 - ep008 "The Ghost That Dragged Us Out At 3 AM": v2 OK https://youtu.be/h_-610yt104; v4 rendered, HELD for review (not uploaded)
 - ep009 "I Couldn't Speak For A Whole Day... Here's Why": OK https://youtu.be/KNnZSb0L4W8
 - ep010 "Case #2: The Lost & Found Thief": v2 OK https://youtu.be/RSO_d3NQQVs (frames clear, captions fine)
+
+- ep011 "My Dog Dug Up Our Whole Yard... Here's Why": waiting (run in progress)
 
 Fixed: none.
